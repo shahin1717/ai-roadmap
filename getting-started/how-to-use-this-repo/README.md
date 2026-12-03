@@ -242,7 +242,7 @@ A small exercise to find your way around.
 1. Open the [Python Basics](../python-basics/README.md) lesson and scroll to the bottom. Find the **Previous / Next** links.
 2. In the same topic, open `notebook.ipynb`, and find the **Open in Colab** badge at the very top.
 3. Open `exercises/problems.md` and `exercises/solutions.md` side by side. Notice that they are separate files.
-4. Open the [Linear Algebra study order](../../math/linear-algebra/README.md) and find the first topic. Then open a topic from a course that has not been written yet (try [Limits and Continuity](../../math/calculus-and-optimization/limits-and-continuity/README.md)). Read the status line at the top: that is what a planned topic looks like.
+4. Open the [Linear Algebra study order](../../math/linear-algebra/README.md) and find the first topic. Then open a topic from a course that has not been written yet (try [Transformers](../../deep-learning/transformers/README.md)). Read the status line at the top: that is what a planned topic looks like.
 5. Open the [Vectors and Matrices](../../math/linear-algebra/vectors-and-matrices/README.md) lesson on GitHub and find a formula with a vector or a matrix in it. Check that the symbols are drawn properly, and find the matching entries in the table in section 6.
 
 <details>
