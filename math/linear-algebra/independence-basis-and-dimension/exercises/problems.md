@@ -18,7 +18,7 @@ Back to the [topic](../README.md).
 
 **5. A basis for a plane.** Find a basis for the plane $x - y + 2z = 0$ in $\mathbb{R}^3$ (hint: it is the nullspace of a $1 \times 3$ matrix) and state its dimension. Check that each basis vector satisfies the equation.
 
-**6. A basis from vectors.** Let $\mathbf{v}_1 = (1,1,0)$, $\mathbf{v}_2 = (2,2,0)$, $\mathbf{v}_3 = (3,4,1)$, $\mathbf{v}_4 = (1,0,-1)$. Row reduce the matrix with these columns, give a basis for their span and its dimension, and write each dependent vector as a combination of the basis vectors.
+**6. A basis from vectors.** Let $`\mathbf{v}_1 = (1,1,0)`$, $`\mathbf{v}_2 = (2,2,0)`$, $`\mathbf{v}_3 = (3,4,1)`$, $`\mathbf{v}_4 = (1,0,-1)`$. Row reduce the matrix with these columns, give a basis for their span and its dimension, and write each dependent vector as a combination of the basis vectors.
 
 ## The four subspaces
 

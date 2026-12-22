@@ -56,7 +56,7 @@ By the end of this topic you can:
 |---|---|
 | $f'(a)$, $\dfrac{dy}{dx}$, $\dfrac{d}{dx}f(x)$ | the derivative: the slope of $f$ at $a$ (Leibniz form: a tiny change in $y$ per tiny change in $x$) |
 | $f''(x)$, $f^{(n)}(x)$ | the derivative of $f'$, and the $n$-th derivative (differentiate $n$ times) |
-| $T_n(x)$, $R_n(x)$ | the degree-$n$ Taylor polynomial, and its error $R_n = f - T_n$ (the remainder) |
+| $T_n(x)$, $R_n(x)$ | the degree-$`n`$ Taylor polynomial, and its error $R_n = f - T_n$ (the remainder) |
 | $n!$, $\sum$ | $n$ factorial, $n(n-1)\cdots 2\cdot 1$ (so $4! = 24$, $0! = 1$), and a sum such as $\sum_{k=0}^{n} x^k = 1 + x + \dots + x^n$ |
 
 ### 1. From secant slopes to the derivative
@@ -71,7 +71,7 @@ Take $f(x) = x^2$ at $a = 3$. Then $f(3+h) - f(3) = 6h + h^2$, so the secant slo
 
 **Definition.** The **derivative** of $f$ at $a$ is $f'(a) = \displaystyle\lim_{h \to 0} \frac{f(a+h) - f(a)}{h}$ when the limit exists (from both sides, so $h$ may be negative), and then $f$ is **differentiable** at $a$. The tangent line is the line through $(a, f(a))$ with slope $f'(a)$. For $x^2$ at a general point, $\frac{(a+h)^2 - a^2}{h} = 2a + h \to 2a$. Doing the algebra at every point at once gives the **derivative function** $f'(x) = 2x$: slope $-4$ at $x=-2$, $0$ at the bottom of the bowl, $4$ at $x = 2$. Another one from the definition: for $f(x) = \frac1x$, the quotient is $\frac{-1}{x(x+h)} \to -\frac{1}{x^2}$, which at $x = 2$ is the $-\frac14$ you found in the limits topic.
 
-The names $f'(x)$, $y'$, $\frac{dy}{dx}$, and $\frac{d}{dx}f(x)$ all mean the same thing. Read $\frac{dy}{dx}$ as "change in $y$ per change in $x$" for tiny changes. It is not literally a fraction, but it behaves like one in the chain rule. The sign of $f'$ tells the direction: $f' > 0$ means rising, $f' < 0$ means falling, $f' = 0$ means a flat tangent.
+The names $f'(x)$, $y'$, $\frac{dy}{dx}$, and $\frac{d}{dx}f(x)$ all mean the same thing. Read $\frac{dy}{dx}$ as "change in $y$ per change in $`x`$" for tiny changes. It is not literally a fraction, but it behaves like one in the chain rule. The sign of $f'$ tells the direction: $f' > 0$ means rising, $f' < 0$ means falling, $f' = 0$ means a flat tangent.
 
 **Check yourself**
 1. From the definition, find $f'(2)$ for $f(x) = x^2 + x$.
@@ -118,8 +118,8 @@ Going back to the definition each time is slow. A short list covers almost every
 
 | Rule | Formula |
 |---|---|
-| Constant, power | $(c)' = 0$, and $(x^n)' = n\,x^{n-1}$ for any real $n$ |
-| Constant multiple, sum | $(c\,f)' = c\,f'$, and $(f + g)' = f' + g'$ |
+| Constant, power | $(c)' = 0$, and $`(x^n)' = n\,x^{n-1}`$ for any real $n$ |
+| Constant multiple, sum | $`(c\,f)' = c\,f'`$, and $(f + g)' = f' + g'$ |
 | Product | $(f g)' = f'g + f g'$ |
 | Quotient | $\left(\dfrac{f}{g}\right)' = \dfrac{f'g - f g'}{g^2}$ |
 | Exponential, logarithm | $(e^x)' = e^x$, and $(\ln x)' = \dfrac1x$ |
@@ -127,7 +127,7 @@ Going back to the definition each time is slow. A short list covers almost every
 
 A few reasons. For $n = 3$, $(x+h)^3 - x^3 = 3x^2h + 3xh^2 + h^3$; divide by $h$ and let $h \to 0$ to get $3x^2$. Negative and fractional $n$ work too: $\frac1x = x^{-1}$ has derivative $-x^{-2}$, and $\sqrt x = x^{1/2}$ has $\frac{1}{2\sqrt x}$. For the product rule, picture a rectangle with sides $f$ and $g$ that both grow slightly: the area gains a strip $f'g$ along one side, a strip $fg'$ along the other, and a corner too small to matter. The number $e$ is the base whose curve has slope equal to its height (the limit $\frac{e^h-1}{h} \to 1$ says so at $0$), and the sine rule rests on $\frac{\sin h}{h} \to 1$.
 
-- Sum and power: $\dfrac{d}{dx}(5x^3 - 4x + 7) = 15x^2 - 4$. Product: $\dfrac{d}{dx}\big(x^2 e^x\big) = 2x\,e^x + x^2 e^x = (x^2 + 2x)\,e^x$.
+- Sum and power: $\dfrac{d}{dx}(5x^3 - 4x + 7) = 15x^2 - 4$. Product: $`\dfrac{d}{dx}\big(x^2 e^x\big) = 2x\,e^x + x^2 e^x = (x^2 + 2x)\,e^x`$.
 - Quotient: $\dfrac{d}{dx}\dfrac{x}{x^2+1} = \dfrac{1\cdot(x^2+1) - x\cdot 2x}{(x^2+1)^2} = \dfrac{1 - x^2}{(x^2+1)^2}$. Log and product: $\dfrac{d}{dx}(x \ln x) = \ln x + 1$.
 
 **Check yourself**
@@ -149,19 +149,21 @@ $$\frac{d}{dx} f(g(x)) = f'(g(x))\cdot g'(x), \qquad\text{or}\qquad \frac{dy}{dx
 In words: differentiate the **outside** function (leaving the inside alone), then multiply by the derivative of the **inside**. Think of gears. If $u$ turns $3$ times as fast as $x$ and $y$ turns $2$ times as fast as $u$, then $y$ turns $6$ times as fast as $x$: rates multiply along the chain.
 
 - Two steps: $\dfrac{d}{dx}(3x+1)^5 = 5(3x+1)^4\cdot 3 = 15(3x+1)^4$. Likewise $\dfrac{d}{dx}\sin(x^2) = 2x\cos(x^2)$ and $\dfrac{d}{dx}e^{-x} = -e^{-x}$.
-- Three steps: $y = e^{\sin(x^2)}$ nests three functions, $u = x^2$, $v = \sin u$, $y = e^v$. Work outside in and multiply: $\dfrac{dy}{dx} = e^{v}\cdot\cos u\cdot 2x = 2x\cos(x^2)\,e^{\sin(x^2)}$, about $2.507$ at $x = 1$.
+- Three steps: $y = e^{\sin(x^2)}$ nests three functions, $u = x^2$, $v = \sin u$, $y = e^v$. Work outside in and multiply: $`\dfrac{dy}{dx} = e^{v}\cdot\cos u\cdot 2x = 2x\cos(x^2)\,e^{\sin(x^2)}`$, about $2.507$ at $x = 1$.
 
-**The sigmoid.** $\sigma(x) = \dfrac{1}{1+e^{-x}} = (1 + e^{-x})^{-1}$ squashes any number into $(0, 1)$ and is a classic network activation. The outside is "power $-1$", the inside is $1 + e^{-x}$ with derivative $-e^{-x}$:
+**The sigmoid.** $\sigma(x) = \dfrac{1}{1+e^{-x}} = (1 + e^{-x})^{-1}$ squashes any number into $(0, 1)$ and is a classic network activation. The outside is "power $`-1`$", the inside is $1 + e^{-x}$ with derivative $-e^{-x}$:
 
-$$\sigma'(x) = -(1+e^{-x})^{-2}\cdot(-e^{-x}) = \frac{e^{-x}}{(1+e^{-x})^2} = \sigma(x)\,\big(1 - \sigma(x)\big),$$
+```math
+\sigma'(x) = -(1+e^{-x})^{-2}\cdot(-e^{-x}) = \frac{e^{-x}}{(1+e^{-x})^2} = \sigma(x)\,\big(1 - \sigma(x)\big),
+```
 
 using $1 - \sigma(x) = \frac{e^{-x}}{1+e^{-x}}$. A product $s(1-s)$ with $0<s<1$ is largest at $s = \frac12$, so the biggest slope is $\sigma'(0) = \frac14$, and far from $0$ it is tiny ($\sigma'(4) \approx 0.018$).
 
 ![The sigmoid curve rising from 0 to 1 and its derivative, a bump with peak 0.25 at x = 0 and flat tails.](assets/sigmoid-and-derivative.png)
 
-*The slope of the sigmoid never exceeds $\frac14$ and nearly vanishes in both tails.*
+*The slope of the sigmoid never exceeds $`\frac14`$ and nearly vanishes in both tails.*
 
-Two short extras. **Implicit differentiation** handles a curve like $x^2 + y^2 = 25$ where $y$ has no formula: differentiate both sides in $x$, treating $y$ as a function of $x$ (the chain rule puts a factor $y'$ on each $y$-term). Then $2x + 2y\,y' = 0$, so $y' = -\frac{x}{y}$, and the slope at $(3, 4)$ is $-\frac34$. **Logarithmic differentiation** takes $\ln$ of both sides first to turn products and powers into sums: for $y = x^x$, $\ln y = x\ln x$ gives $y' = x^x(\ln x + 1)$.
+Two short extras. **Implicit differentiation** handles a curve like $x^2 + y^2 = 25$ where $y$ has no formula: differentiate both sides in $x$, treating $y$ as a function of $x$ (the chain rule puts a factor $y'$ on each $y$-term). Then $`2x + 2y\,y' = 0`$, so $y' = -\frac{x}{y}$, and the slope at $(3, 4)$ is $-\frac34$. **Logarithmic differentiation** takes $\ln$ of both sides first to turn products and powers into sums: for $y = x^x$, $\ln y = x\ln x$ gives $y' = x^x(\ln x + 1)$.
 
 **Check yourself**
 1. Differentiate $(x^2+1)^3$ and $\ln(1 + e^x)$.
@@ -169,26 +171,26 @@ Two short extras. **Implicit differentiation** handles a curve like $x^2 + y^2 =
 
 <details><summary>Answers</summary>
 
-1. $6x(x^2+1)^2$, and $\dfrac{e^x}{1+e^x}$ (which is $\sigma(x)$).
+1. $6x(x^2+1)^2$, and $\dfrac{e^x}{1+e^x}$ (which is $`\sigma(x)`$).
 2. $\frac{dy}{dx} = 2u\cdot 3\cdot\cos x$, and $u = 3\sin x$, so it is $18\sin x\cos x$.
 </details>
 
 ### 5. Linear approximation and rates of change
 
-Zoom in on a smooth curve and it looks like its tangent line, so near $a$ we can replace $f$ by the line $f(x) \approx L(x) = f(a) + f'(a)\,(x - a)$, the **linear approximation**. It trades a hard function for something you can evaluate in your head.
+Zoom in on a smooth curve and it looks like its tangent line, so near $a$ we can replace $f$ by the line $`f(x) \approx L(x) = f(a) + f'(a)\,(x - a)`$, the **linear approximation**. It trades a hard function for something you can evaluate in your head.
 
-Take $f(x) = \sqrt{x}$ at $a = 4$: $f(4) = 2$, $f'(x) = \frac{1}{2\sqrt x}$, so $f'(4) = \frac14$ and $L(x) = 2 + \frac{x-4}{4}$. For $\sqrt{4.1}$ this gives $2.025$ against the true $2.02485$, an error of about $1.5\times10^{-4}$. At $4.01$ the error is about $1.6\times10^{-6}$: ten times closer, a hundred times smaller. The error behaves like (distance)$^2$, and section 7 explains why. The code below shows the pattern.
+Take $f(x) = \sqrt{x}$ at $a = 4$: $f(4) = 2$, $f'(x) = \frac{1}{2\sqrt x}$, so $f'(4) = \frac14$ and $L(x) = 2 + \frac{x-4}{4}$. For $\sqrt{4.1}$ this gives $2.025$ against the true $2.02485$, an error of about $1.5\times10^{-4}$. At $4.01$ the error is about $1.6\times10^{-6}$: ten times closer, a hundred times smaller. The error behaves like (distance)$`^2`$, and section 7 explains why. The code below shows the pattern.
 
-**Rates of change.** The derivative is an instantaneous rate, in output units per input unit. If $s(t)$ is position, $s'$ is velocity and $s''$ is acceleration: for a falling ball $s(t) = 4.9t^2$ metres, $s'(2) = 19.6$ m/s. A population $P(t) = 100\,e^{0.03t}$ has $P' = 0.03\,P$, growing in proportion to its size. **Related rates** tie two changing quantities together through the chain rule: a sphere has $V = \frac43\pi r^3$, so $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$, and a balloon of radius $10$ cm growing $0.5$ cm/s gains volume at $4\pi\cdot100\cdot0.5 \approx 628$ cm$^3$/s.
+**Rates of change.** The derivative is an instantaneous rate, in output units per input unit. If $s(t)$ is position, $s'$ is velocity and $s''$ is acceleration: for a falling ball $s(t) = 4.9t^2$ metres, $s'(2) = 19.6$ m/s. A population $`P(t) = 100\,e^{0.03t}`$ has $`P' = 0.03\,P`$, growing in proportion to its size. **Related rates** tie two changing quantities together through the chain rule: a sphere has $V = \frac43\pi r^3$, so $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$, and a balloon of radius $10$ cm growing $0.5$ cm/s gains volume at $4\pi\cdot100\cdot0.5 \approx 628$ cm$`^3`$/s.
 
 **Check yourself**
 1. Linearize $e^x$ at $a = 0$ and estimate $e^{0.05}$.
-2. For $P(t) = 200\,e^{0.05t}$, how fast does $P$ grow at $t = 0$, and when $P = 400$?
+2. For $`P(t) = 200\,e^{0.05t}`$, how fast does $P$ grow at $t = 0$, and when $P = 400$?
 
 <details><summary>Answers</summary>
 
 1. $f(0) = f'(0) = 1$, so $L(x) = 1 + x$ and $e^{0.05} \approx 1.05$ (true value $1.05127$).
-2. $P' = 0.05\,P$: that is $10$ per unit time at $t = 0$ and $20$ when $P = 400$.
+2. $`P' = 0.05\,P`$: that is $10$ per unit time at $t = 0$ and $20$ when $P = 400$.
 </details>
 
 ### 6. Critical points, derivative tests, and curvature
@@ -343,7 +345,7 @@ degree-2 error at x = 0.1: 1.71e-04   (x^3/6 = 1.67e-04)
 
 ## Why this matters for AI/ML
 
-- **Training follows a derivative.** A model has a **loss**, a number scoring how wrong it is, and training nudges each weight in the direction that lowers it. The slope of the loss in a weight says which way that is and how much the loss changes per unit step. For one prediction $\hat y$ and target $y$, the squared error $L = (\hat y - y)^2$ has $\frac{dL}{d\hat y} = 2(\hat y - y)$: the error itself, scaled. For a probability $p = \sigma(z)$ and a target $y \in \{0, 1\}$, the logistic loss $L = -[y\ln p + (1-y)\ln(1-p)]$ has, by the chain rule with $\sigma' = p(1-p)$, $\frac{dL}{dz} = \left(-\frac yp + \frac{1-y}{1-p}\right)p(1-p) = p - y$. The $p(1-p)$ cancels, so a confidently wrong prediction still gets a large signal even where the sigmoid is flat. Many weights turn the slope into the gradient of [multivariable calculus](../multivariable-calculus/README.md), and the stepping rule is [gradient descent](../gradient-descent-and-its-variants/README.md).
+- **Training follows a derivative.** A model has a **loss**, a number scoring how wrong it is, and training nudges each weight in the direction that lowers it. The slope of the loss in a weight says which way that is and how much the loss changes per unit step. For one prediction $\hat y$ and target $y$, the squared error $L = (\hat y - y)^2$ has $\frac{dL}{d\hat y} = 2(\hat y - y)$: the error itself, scaled. For a probability $p = \sigma(z)$ and a target $`y \in \{0, 1\}`$, the logistic loss $L = -[y\ln p + (1-y)\ln(1-p)]$ has, by the chain rule with $\sigma' = p(1-p)$, $\frac{dL}{dz} = \left(-\frac yp + \frac{1-y}{1-p}\right)p(1-p) = p - y$. The $p(1-p)$ cancels, so a confidently wrong prediction still gets a large signal even where the sigmoid is flat. Many weights turn the slope into the gradient of [multivariable calculus](../multivariable-calculus/README.md), and the stepping rule is [gradient descent](../gradient-descent-and-its-variants/README.md).
 - **The chain rule is backpropagation.** A network is a chain of simple functions, and the derivative of the loss in an early weight is a product of local derivatives along the chain, as in section 4. [Backpropagation](../../../deep-learning/backpropagation/README.md) computes that product efficiently.
 - **Activation slopes shape learning.** The sigmoid's slope is at most $\frac14$, so a signal sent back through $k$ sigmoid layers is scaled by at most $(\frac14)^k$ from the activations alone, about $10^{-6}$ for $10$ layers. Large weights can offset this, but the tendency to shrink is the **vanishing gradient** problem. ReLU has slope $0$ or $1$, so on active paths nothing shrinks. The price is the **dead ReLU**: a unit whose input is negative for every example has slope $0$ everywhere, so its weights stop updating. See [neural network basics](../../../deep-learning/neural-network-basics/README.md).
 
@@ -385,7 +387,7 @@ print(f"value {out.val:.6f}   autodiff {out.der:.6f}   sympy {exact:.6f}   finit
 value 2.319777   autodiff 2.506762   sympy 2.506762   finite difference 2.506761
 ```
 
-Now a tiny "network", $y = w_2\,\mathrm{relu}(w_1 x)$ with loss $L = (y - t)^2$. The chain is $w_1 \to z_1 = w_1x \to \mathrm{relu}(z_1) \to y \to L$, and the chain rule multiplies one local slope per link, working back from the loss. Writing $\mathbb{1}[z_1 > 0]$ for ReLU's slope ($1$ if the condition holds, else $0$), and $\partial$ for a derivative in one input with the others held fixed: $\frac{\partial L}{\partial w_2} = 2(y-t)\,\mathrm{relu}(z_1)$ and $\frac{\partial L}{\partial w_1} = 2(y-t)\,w_2\,\mathbb{1}[z_1 > 0]\,x$. The code compares these formulas with the dual numbers (seeding one weight with derivative $1$ asks how the loss moves if only that weight moves):
+Now a tiny "network", $`y = w_2\,\mathrm{relu}(w_1 x)`$ with loss $L = (y - t)^2$. The chain is $w_1 \to z_1 = w_1x \to \mathrm{relu}(z_1) \to y \to L$, and the chain rule multiplies one local slope per link, working back from the loss. Writing $\mathbb{1}[z_1 > 0]$ for ReLU's slope ($1$ if the condition holds, else $0$), and $\partial$ for a derivative in one input with the others held fixed: $`\frac{\partial L}{\partial w_2} = 2(y-t)\,\mathrm{relu}(z_1)`$ and $`\frac{\partial L}{\partial w_1} = 2(y-t)\,w_2\,\mathbb{1}[z_1 > 0]\,x`$. The code compares these formulas with the dual numbers (seeding one weight with derivative $1$ asks how the loss moves if only that weight moves):
 
 ```python
 x_in, t, w1, w2 = 1.5, 2.0, 0.8, -0.5              # input, target, two weights
@@ -408,7 +410,7 @@ Forward mode needs one pass per weight, which is hopeless for millions of weight
 
 ### Taylor models: why steps are small and why Newton exists
 
-Near $a$ the linear model says $f(a + s) \approx f(a) + f'(a)\,s$, which predicts that a step of any length downhill keeps lowering $f$. That holds only while the line still resembles the curve. Gradient descent steps by $s = -\eta f'(a)$, where $\eta$ is the **learning rate**, and you can read $\eta$ as "how far you trust the linear approximation". The line's error grows like $s^2$ (section 5), so a small $\eta$ stays where the line is right and a large one leaves it and can overshoot. The quadratic model adds the curvature, and its lowest point $s = -\frac{f'(a)}{f''(a)}$ has a step length chosen by the function itself. Here is the picture for $f(x) = e^x - 2x$ at $a = 0$:
+Near $a$ the linear model says $`f(a + s) \approx f(a) + f'(a)\,s`$, which predicts that a step of any length downhill keeps lowering $f$. That holds only while the line still resembles the curve. Gradient descent steps by $s = -\eta f'(a)$, where $\eta$ is the **learning rate**, and you can read $\eta$ as "how far you trust the linear approximation". The line's error grows like $s^2$ (section 5), so a small $\eta$ stays where the line is right and a large one leaves it and can overshoot. The quadratic model adds the curvature, and its lowest point $s = -\frac{f'(a)}{f''(a)}$ has a step length chosen by the function itself. Here is the picture for $f(x) = e^x - 2x$ at $a = 0$:
 
 ![The curve e to the x minus 2x with its tangent line and its quadratic model at zero; the model's lowest point is at x = 1 and the true lowest point at x = 0.69.](assets/quadratic-model.png)
 

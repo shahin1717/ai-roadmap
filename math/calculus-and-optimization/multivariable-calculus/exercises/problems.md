@@ -8,11 +8,11 @@ Back to the [topic](../README.md).
 
 **1. Partials by hand.** Find all first partial derivatives.
 
-(a) $f(x, y) = 3x^2y - y^3 + 5x$, and evaluate both partials at $(1, 2)$  (b) $g(x, y) = x\,e^{2y}$  (c) $h(x, y, z) = xyz + z^2$
+(a) $f(x, y) = 3x^2y - y^3 + 5x$, and evaluate both partials at $(1, 2)$  (b) $`g(x, y) = x\,e^{2y}`$  (c) $h(x, y, z) = xyz + z^2$
 
 (d) For $f(x, y) = xy^2$, use the limit definition $\displaystyle\lim_{h\to0}\frac{f(1, 2+h) - f(1, 2)}{h}$ to find $f_y(1, 2)$.
 
-**2. Mixed partials.** For $g(x, y) = x\,e^{y^2} + \cos(xy)$ compute $g_{xy}$ and $g_{yx}$ and show they agree. Then check at the point $(0.5, 1.2)$ with finite differences, taking the two differences in both orders.
+**2. Mixed partials.** For $`g(x, y) = x\,e^{y^2} + \cos(xy)`$ compute $g_{xy}$ and $g_{yx}$ and show they agree. Then check at the point $(0.5, 1.2)$ with finite differences, taking the two differences in both orders.
 
 ## The chain rule
 
@@ -26,7 +26,7 @@ Back to the [topic](../README.md).
 
 **4. Gradient and directional derivative.** Let $f(x, y) = x^2y + y^2$ at the point $(1, 2)$. (a) Find $\nabla f$. (b) Find the slope in the direction of $(3, 4)$. (c) In which direction does $f$ increase fastest, and at what rate? (d) Give a direction in which $f$ does not change at that point.
 
-**5. A Jacobian.** Let $F(x, y) = (e^x\cos y,\; e^x\sin y)$. (a) Find $J_F$ and its determinant, and evaluate both at $(0, \pi/2)$. (b) Let $G(u, v) = u^2 + v^2$. Use $J_G\,J_F$ to find the gradient of $G(F(x, y))$, and compare with differentiating $G(F(x, y))$ directly after simplifying.
+**5. A Jacobian.** Let $`F(x, y) = (e^x\cos y,\; e^x\sin y)`$. (a) Find $J_F$ and its determinant, and evaluate both at $(0, \pi/2)$. (b) Let $G(u, v) = u^2 + v^2$. Use $`J_G\,J_F`$ to find the gradient of $G(F(x, y))$, and compare with differentiating $G(F(x, y))$ directly after simplifying.
 
 ## Hessian and approximation
 
@@ -36,9 +36,9 @@ Back to the [topic](../README.md).
 
 ## Double integrals
 
-**8. Iterated integrals.** (a) Compute $\iint f\,dA$ for $f = 3x^2 + 2xy$ over the rectangle $[0, 1]\times[0, 2]$. (b) Let $R$ be the region between the curves $y = x^2$ and $y = x$ for $0 \le x \le 1$. Compute $\iint_R xy\,dA$ by integrating in $y$ first, then swap the order and check.
+**8. Iterated integrals.** (a) Compute $`\iint f\,dA`$ for $f = 3x^2 + 2xy$ over the rectangle $[0, 1]\times[0, 2]$. (b) Let $R$ be the region between the curves $y = x^2$ and $y = x$ for $0 \le x \le 1$. Compute $`\iint_R xy\,dA`$ by integrating in $y$ first, then swap the order and check.
 
-**9. Polar coordinates.** (a) Compute $\iint e^{-(x^2+y^2)}\,dA$ over the disc $x^2 + y^2 \le 4$. (b) What is the average value of $x^2 + y^2$ over the unit disc? (c) Compute $\iint xy\,dA$ over the part of the unit disc in the first quadrant.
+**9. Polar coordinates.** (a) Compute $`\iint e^{-(x^2+y^2)}\,dA`$ over the disc $x^2 + y^2 \le 4$. (b) What is the average value of $x^2 + y^2$ over the unit disc? (c) Compute $`\iint xy\,dA`$ over the part of the unit disc in the first quadrant.
 
 ## Code
 

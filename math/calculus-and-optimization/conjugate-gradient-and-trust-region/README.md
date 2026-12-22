@@ -8,7 +8,7 @@ Gradient descent is cheap but crawls down narrow valleys, and Newton's method is
 
 By the end of this topic you can:
 
-- turn "minimise a quadratic with a symmetric positive definite matrix" into "solve $A\mathbf{x} = \mathbf{b}$" and back, and read the residual as the negative gradient;
+- turn "minimise a quadratic with a symmetric positive definite matrix" into "solve $`A\mathbf{x} = \mathbf{b}`$" and back, and read the residual as the negative gradient;
 - check whether two directions are conjugate ($A$-orthogonal), and explain why exact searches along $n$ conjugate directions finish in at most $n$ steps;
 - run conjugate gradient by hand on a $2\times2$ system and write it in NumPy with only matrix-vector products;
 - predict how the condition number, clustered eigenvalues, and a diagonal preconditioner change the speed of CG;
@@ -55,8 +55,8 @@ By the end of this topic you can:
 |---|---|
 | $A$, $\mathbf{b}$ | the symmetric positive definite matrix and right-hand side of $A\mathbf{x} = \mathbf{b}$. For $f = \frac12\mathbf{x}^\top A\mathbf{x} - \mathbf{b}^\top\mathbf{x}$, $A$ is the Hessian |
 | $\mathbf{r} = \mathbf{b} - A\mathbf{x}$ | the residual: how far $\mathbf{x}$ is from solving the system. It equals $-\nabla f$ |
-| $\mathbf{p}_k$, $\alpha_k$, $\beta_k$ | the $k$-th search direction, the step length along it, and the weight that mixes the old direction into the new one. Directions are **conjugate** if $\mathbf{p}_i^\top A\mathbf{p}_j = 0$ |
-| $\lVert\mathbf{e}\rVert_A = \sqrt{\mathbf{e}^\top A\mathbf{e}}$ | the "energy" size of an error $\mathbf{e} = \mathbf{x} - \mathbf{x}^*$. The bowl is $\frac12\lVert\mathbf{e}\rVert_A^2$ above its bottom |
+| $`\mathbf{p}_k`$, $\alpha_k$, $\beta_k$ | the $k$-th search direction, the step length along it, and the weight that mixes the old direction into the new one. Directions are **conjugate** if $`\mathbf{p}_i^\top A\mathbf{p}_j = 0`$ |
+| $\lVert\mathbf{e}\rVert_A = \sqrt{\mathbf{e}^\top A\mathbf{e}}$ | the "energy" size of an error $`\mathbf{e} = \mathbf{x} - \mathbf{x}^*`$. The bowl is $\frac12\lVert\mathbf{e}\rVert_A^2$ above its bottom |
 | $M$ | a preconditioner: a cheap matrix that roughly imitates $A$ |
 | $\Delta$, $B$, $m(\mathbf{p})$ | the trust-region radius, the Hessian (or an approximation), and the quadratic model $m(\mathbf{p}) = f + \mathbf{g}^\top\mathbf{p} + \frac12\mathbf{p}^\top B\mathbf{p}$ |
 | $\rho$, $\mathbf{p}^U$, $\mathbf{p}^B$ | actual divided by predicted reduction of a step; the best point on the steepest-descent line; the full Newton point |
@@ -71,28 +71,28 @@ The cleanest bowl in optimisation is $f(\mathbf{x}) = \frac12\mathbf{x}^\top A\m
 A = \begin{pmatrix} 4 & 1 \\ 1 & 3 \end{pmatrix}, \qquad f(x, y) = 2x^2 + xy + 1.5y^2 - x - 2y.
 ```
 
-At $\mathbf{x}_0 = \mathbf{0}$ the gradient is $(-1, -2)$, so $\mathbf{r}_0 = (1, 2)$. The bottom is at $\mathbf{x}^* = (1/11, 7/11)$, since $A\mathbf{x}^* = (4/11 + 7/11,\ 1/11 + 21/11) = (1, 2)$. Along any direction $\mathbf{p}$ the function $f(\mathbf{x} + \alpha\mathbf{p})$ is a parabola in $\alpha$ with slope $-\mathbf{r}^\top\mathbf{p}$ and curvature $\mathbf{p}^\top A\mathbf{p}$ at $\alpha = 0$, so the exact best step is $\alpha = \mathbf{r}^\top\mathbf{p}\,/\,\mathbf{p}^\top A\mathbf{p}$. Steepest descent uses $\mathbf{p} = \mathbf{r}$ every time, and when $\kappa$ is large it zig-zags across the valley, as in [gradient descent](../gradient-descent-and-its-variants/README.md#3-valleys-the-condition-number-and-feature-scaling). The picture shows a cure: two steps along well-chosen directions.
+At $`\mathbf{x}_0 = \mathbf{0}`$ the gradient is $(-1, -2)$, so $`\mathbf{r}_0 = (1, 2)`$. The bottom is at $`\mathbf{x}^* = (1/11, 7/11)`$, since $`A\mathbf{x}^* = (4/11 + 7/11,\ 1/11 + 21/11) = (1, 2)`$. Along any direction $\mathbf{p}$ the function $f(\mathbf{x} + \alpha\mathbf{p})$ is a parabola in $\alpha$ with slope $-\mathbf{r}^\top\mathbf{p}$ and curvature $\mathbf{p}^\top A\mathbf{p}$ at $\alpha = 0$, so the exact best step is $`\alpha = \mathbf{r}^\top\mathbf{p}\,/\,\mathbf{p}^\top A\mathbf{p}`$. Steepest descent uses $\mathbf{p} = \mathbf{r}$ every time, and when $\kappa$ is large it zig-zags across the valley, as in [gradient descent](../gradient-descent-and-its-variants/README.md#3-valleys-the-condition-number-and-feature-scaling). The picture shows a cure: two steps along well-chosen directions.
 
 ![Contours of a stretched bowl. An orange path of twelve steepest-descent steps zig-zags toward the minimum, while a blue path of two conjugate gradient steps lands on it.](assets/zigzag-vs-cg.png)
 *Both paths take the same first step. The second CG step lands exactly on the minimum.*
 
 **Check yourself**
 
-1. For $A = \operatorname{diag}(2, 8)$ and $\mathbf{b} = (4, 8)$, find the minimiser and the residual at $\mathbf{x}_0 = \mathbf{0}$.
+1. For $A = \operatorname{diag}(2, 8)$ and $\mathbf{b} = (4, 8)$, find the minimiser and the residual at $`\mathbf{x}_0 = \mathbf{0}`$.
 2. If $A$ had an eigenvalue $-1$, would $f$ still have a minimum?
 
 <details>
 <summary>Answers</summary>
 
-1. $A\mathbf{x} = \mathbf{b}$ gives $\mathbf{x}^* = (2, 1)$. The residual at $\mathbf{0}$ is $\mathbf{b} = (4, 8)$, and the gradient is $(-4, -8)$.
+1. $A\mathbf{x} = \mathbf{b}$ gives $`\mathbf{x}^* = (2, 1)`$. The residual at $\mathbf{0}$ is $\mathbf{b} = (4, 8)$, and the gradient is $(-4, -8)$.
 2. No. Along that eigenvector $f$ behaves like $-\frac12 t^2$ plus a linear term and falls forever. $A\mathbf{x} = \mathbf{b}$ still has a solution, but it is a saddle point.
 </details>
 
 ### 2. Conjugate directions
 
-Two directions $\mathbf{u}, \mathbf{v}$ are **conjugate** ($A$-orthogonal) when $\mathbf{u}^\top A\mathbf{v} = 0$. For $A = I$ that is the ordinary dot product, so conjugate means perpendicular. For our matrix, $\mathbf{u} = (1, 0)$ and $\mathbf{v} = (-1, 4)$ qualify: $A\mathbf{v} = (0, 11)$ and $\mathbf{u}^\top A\mathbf{v} = 0$, although $\mathbf{u}\cdot\mathbf{v} = -1$. Minimise exactly along $\mathbf{u}$ and then $\mathbf{v}$ from $\mathbf{0}$. First $\alpha = 1/4$, so $\mathbf{x}_1 = (0.25, 0)$ and $\mathbf{r}_1 = (0, 1.75)$. Then $\alpha = \mathbf{r}_1^\top\mathbf{v}/\mathbf{v}^\top A\mathbf{v} = 7/44$ and $\mathbf{x}_2 = (0.25 - 7/44,\ 28/44) = (1/11, 7/11)$.
+Two directions $\mathbf{u}, \mathbf{v}$ are **conjugate** ($A$-orthogonal) when $\mathbf{u}^\top A\mathbf{v} = 0$. For $A = I$ that is the ordinary dot product, so conjugate means perpendicular. For our matrix, $\mathbf{u} = (1, 0)$ and $\mathbf{v} = (-1, 4)$ qualify: $A\mathbf{v} = (0, 11)$ and $\mathbf{u}^\top A\mathbf{v} = 0$, although $\mathbf{u}\cdot\mathbf{v} = -1$. Minimise exactly along $\mathbf{u}$ and then $\mathbf{v}$ from $\mathbf{0}$. First $\alpha = 1/4$, so $`\mathbf{x}_1 = (0.25, 0)`$ and $`\mathbf{r}_1 = (0, 1.75)`$. Then $`\alpha = \mathbf{r}_1^\top\mathbf{v}/\mathbf{v}^\top A\mathbf{v} = 7/44`$ and $`\mathbf{x}_2 = (0.25 - 7/44,\ 28/44) = (1/11, 7/11)`$.
 
-**Why it works.** With $\mathbf{e} = \mathbf{x} - \mathbf{x}^*$, we have $f(\mathbf{x}) = f(\mathbf{x}^*) + \frac12\mathbf{e}^\top A\mathbf{e}$. Conjugate directions $\mathbf{p}_0, \dots, \mathbf{p}_{n-1}$ form a basis, so $\mathbf{e} = \sum_j c_j\mathbf{p}_j$, and every cross term $c_ic_j\,\mathbf{p}_i^\top A\mathbf{p}_j$ vanishes, leaving $\tfrac12\mathbf{e}^\top A\mathbf{e} = \tfrac12\sum_j c_j^2\,\mathbf{p}_j^\top A\mathbf{p}_j$. The bowl splits into $n$ separate parabolas. An exact search along $\mathbf{p}_j$ removes the term $c_j\mathbf{p}_j$ from the error and leaves the others alone, so after $n$ searches the error is zero. The same fact has a picture. Stretch space with $\mathbf{y} = A^{1/2}\mathbf{x}$ (scale by $\sqrt{\lambda}$ along each eigenvector of $A$). The level sets become circles, and the dot product of $A^{1/2}\mathbf{u}$ and $A^{1/2}\mathbf{v}$ equals $\mathbf{u}^\top A\mathbf{v}$. Conjugate directions are the ordinary perpendicular ones in the stretched geometry.
+**Why it works.** With $`\mathbf{e} = \mathbf{x} - \mathbf{x}^*`$, we have $`f(\mathbf{x}) = f(\mathbf{x}^*) + \frac12\mathbf{e}^\top A\mathbf{e}`$. Conjugate directions $`\mathbf{p}_0, \dots, \mathbf{p}_{n-1}`$ form a basis, so $`\mathbf{e} = \sum_j c_j\mathbf{p}_j`$, and every cross term $`c_ic_j\,\mathbf{p}_i^\top A\mathbf{p}_j`$ vanishes, leaving $`\tfrac12\mathbf{e}^\top A\mathbf{e} = \tfrac12\sum_j c_j^2\,\mathbf{p}_j^\top A\mathbf{p}_j`$. The bowl splits into $n$ separate parabolas. An exact search along $`\mathbf{p}_j`$ removes the term $`c_j\mathbf{p}_j`$ from the error and leaves the others alone, so after $n$ searches the error is zero. The same fact has a picture. Stretch space with $\mathbf{y} = A^{1/2}\mathbf{x}$ (scale by $\sqrt{\lambda}$ along each eigenvector of $A$). The level sets become circles, and the dot product of $A^{1/2}\mathbf{u}$ and $A^{1/2}\mathbf{v}$ equals $\mathbf{u}^\top A\mathbf{v}$. Conjugate directions are the ordinary perpendicular ones in the stretched geometry.
 
 ![Two panels. Left: elliptical contours with two conjugate arrows that do not meet at a right angle. Right: circular contours after stretching, where the same two arrows are perpendicular.](assets/conjugate-directions.png)
 *The same two directions in the original coordinates and in the whitened ones.*
@@ -108,7 +108,7 @@ For contrast, [Gram-Schmidt](../../linear-algebra/orthogonality-and-gram-schmidt
 <summary>Answers</summary>
 
 1. $A(0, 1) = (1, 2)$ and $(1, 0)\cdot(1, 2) = 1 \ne 0$, so no: perpendicular but not conjugate. $A(1, -2) = (0, -3)$ and $(1, 0)\cdot(0, -3) = 0$, so yes.
-2. Five. Ordinary perpendicular directions generally leave cross terms $\mathbf{p}_i^\top A\mathbf{p}_j \ne 0$, so a search along one direction disturbs the others.
+2. Five. Ordinary perpendicular directions generally leave cross terms $`\mathbf{p}_i^\top A\mathbf{p}_j \ne 0`$, so a search along one direction disturbs the others.
 </details>
 
 ### 3. The conjugate gradient algorithm
@@ -130,23 +130,23 @@ conjugate gradient for A x = b   (A symmetric positive definite)
 
 Each pass costs one product $A\mathbf{p}$ plus a few vector operations and stores four vectors. The matrix is never factored or inverted: CG only needs a function that returns $A\mathbf{v}$. For a huge sparse $A$ (a few nonzeros per row) that product is cheap, which is where CG shines. [Direct solvers](../../linear-algebra/matrix-operations-and-lu-decomposition/README.md) cost on the order of $n^3$ and fill in the zeros.
 
-*Worked example* on $`A = \begin{pmatrix}4&1\\1&3\end{pmatrix}`$, $\mathbf{b} = (1, 2)$, $\mathbf{x}_0 = \mathbf{0}$. Start with $\mathbf{r}_0 = \mathbf{p}_0 = (1, 2)$, $A\mathbf{p}_0 = (6, 7)$, $\mathbf{p}_0^\top A\mathbf{p}_0 = 20$.
+*Worked example* on $`A = \begin{pmatrix}4&1\\1&3\end{pmatrix}`$, $\mathbf{b} = (1, 2)$, $`\mathbf{x}_0 = \mathbf{0}`$. Start with $`\mathbf{r}_0 = \mathbf{p}_0 = (1, 2)`$, $`A\mathbf{p}_0 = (6, 7)`$, $`\mathbf{p}_0^\top A\mathbf{p}_0 = 20`$.
 
-- Step 0: $\alpha_0 = 5/20 = 0.25$, so $\mathbf{x}_1 = (0.25, 0.5)$ and $\mathbf{r}_1 = (1, 2) - 0.25(6, 7) = (-0.5, 0.25)$. Then $\beta_0 = 0.3125/5 = 0.0625$ and $\mathbf{p}_1 = (-0.5, 0.25) + 0.0625(1, 2) = (-0.4375, 0.375)$.
-- Step 1: $A\mathbf{p}_1 = (-1.375, 0.6875)$ and $\mathbf{p}_1^\top A\mathbf{p}_1 = 0.859375$, so $\alpha_1 = 0.3125/0.859375 = 4/11$. Then $\mathbf{x}_2 = (0.25, 0.5) + \frac{4}{11}(-0.4375, 0.375) = (1/11, 7/11)$ and $\mathbf{r}_2 = \mathbf{0}$.
+- Step 0: $\alpha_0 = 5/20 = 0.25$, so $`\mathbf{x}_1 = (0.25, 0.5)`$ and $`\mathbf{r}_1 = (1, 2) - 0.25(6, 7) = (-0.5, 0.25)`$. Then $\beta_0 = 0.3125/5 = 0.0625$ and $`\mathbf{p}_1 = (-0.5, 0.25) + 0.0625(1, 2) = (-0.4375, 0.375)`$.
+- Step 1: $`A\mathbf{p}_1 = (-1.375, 0.6875)`$ and $`\mathbf{p}_1^\top A\mathbf{p}_1 = 0.859375`$, so $\alpha_1 = 0.3125/0.859375 = 4/11$. Then $`\mathbf{x}_2 = (0.25, 0.5) + \frac{4}{11}(-0.4375, 0.375) = (1/11, 7/11)`$ and $`\mathbf{r}_2 = \mathbf{0}`$.
 
-CG reached the exact solution in two steps. Two checks: $\mathbf{p}_0^\top A\mathbf{p}_1 = -1.375 + 1.375 = 0$, and $\mathbf{r}_0\cdot\mathbf{r}_1 = 0$ (CG's residuals are perpendicular). Steepest descent shares step 0, then takes $\mathbf{p} = \mathbf{r}_1$ with $\alpha = 1/3$ and lands on $(0.083, 0.583)$: close, not exact.
+CG reached the exact solution in two steps. Two checks: $`\mathbf{p}_0^\top A\mathbf{p}_1 = -1.375 + 1.375 = 0`$, and $`\mathbf{r}_0\cdot\mathbf{r}_1 = 0`$ (CG's residuals are perpendicular). Steepest descent shares step 0, then takes $`\mathbf{p} = \mathbf{r}_1`$ with $\alpha = 1/3$ and lands on $(0.083, 0.583)$: close, not exact.
 
 **Check yourself**
 
-1. Run CG by hand on $`A = \begin{pmatrix}2&1\\1&2\end{pmatrix}`$, $\mathbf{b} = (3, 0)$ from $\mathbf{0}$. Give $\alpha_0$, $\mathbf{x}_1$, and the final $\mathbf{x}$.
+1. Run CG by hand on $`A = \begin{pmatrix}2&1\\1&2\end{pmatrix}`$, $\mathbf{b} = (3, 0)$ from $\mathbf{0}$. Give $\alpha_0$, $`\mathbf{x}_1`$, and the final $\mathbf{x}$.
 2. For the same $A$ and $\mathbf{b} = (1, 1)$, how many steps does CG need, and why?
 
 <details>
 <summary>Answers</summary>
 
-1. $\mathbf{r}_0 = \mathbf{p}_0 = (3, 0)$, $A\mathbf{p}_0 = (6, 3)$, so $\alpha_0 = 9/18 = 1/2$ and $\mathbf{x}_1 = (1.5, 0)$. Then $\mathbf{r}_1 = (0, -1.5)$, $\beta_0 = 0.25$, $\mathbf{p}_1 = (0.75, -1.5)$, $\alpha_1 = 2/3$, and $\mathbf{x}_2 = (2, -1)$. Check: $A\mathbf{x}_2 = (3, 0)$.
-2. One. $(1, 1)$ is an eigenvector of $A$ (eigenvalue $3$), so $A\mathbf{p}_0 = 3\mathbf{p}_0$ and the first step lands on $(1/3, 1/3)$.
+1. $`\mathbf{r}_0 = \mathbf{p}_0 = (3, 0)`$, $`A\mathbf{p}_0 = (6, 3)`$, so $\alpha_0 = 9/18 = 1/2$ and $`\mathbf{x}_1 = (1.5, 0)`$. Then $`\mathbf{r}_1 = (0, -1.5)`$, $\beta_0 = 0.25$, $`\mathbf{p}_1 = (0.75, -1.5)`$, $\alpha_1 = 2/3$, and $`\mathbf{x}_2 = (2, -1)`$. Check: $`A\mathbf{x}_2 = (3, 0)`$.
+2. One. $(1, 1)$ is an eigenvector of $A$ (eigenvalue $3$), so $`A\mathbf{p}_0 = 3\mathbf{p}_0`$ and the first step lands on $(1/3, 1/3)$.
 </details>
 
 ### 4. How fast, and what can go wrong
@@ -157,9 +157,9 @@ $$\lVert\mathbf{e}_k\rVert_A \le 2\left(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\
 
 In plain words, CG pays $\sqrt\kappa$ where steepest descent pays $\kappa$. For $\kappa = 100$ the factors are $0.82$ against $0.98$ per step, so shrinking the error about $100$ times takes roughly $23$ steps against $230$. For $\kappa = 10^4$ it is about $230$ against $23{,}000$.
 
-The bound sees only $\lambda_{\min}$ and $\lambda_{\max}$. CG does better when eigenvalues are **clustered**: with $d$ distinct eigenvalues it finishes in at most $d$ steps, and a few tight clusters behave almost like a few values. After $k$ steps the iterate is the best point in $\mathbf{x}_0 + \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, \dots, A^{k-1}\mathbf{r}_0\}$, a **Krylov subspace**, so more steps never hurt. **Round-off:** floating-point numbers carry finite precision, so the recurrences drift and the directions slowly lose conjugacy. The "at most $n$ steps" promise is about exact arithmetic. In practice you stop when $\lVert\mathbf{r}\rVert$ drops below a tolerance times $\lVert\mathbf{b}\rVert$, which for ill-conditioned problems can take more than $n$ steps.
+The bound sees only $\lambda_{\min}$ and $\lambda_{\max}$. CG does better when eigenvalues are **clustered**: with $d$ distinct eigenvalues it finishes in at most $d$ steps, and a few tight clusters behave almost like a few values. After $k$ steps the iterate is the best point in $`\mathbf{x}_0 + \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, \dots, A^{k-1}\mathbf{r}_0\}`$, a **Krylov subspace**, so more steps never hurt. **Round-off:** floating-point numbers carry finite precision, so the recurrences drift and the directions slowly lose conjugacy. The "at most $n$ steps" promise is about exact arithmetic. In practice you stop when $\lVert\mathbf{r}\rVert$ drops below a tolerance times $\lVert\mathbf{b}\rVert$, which for ill-conditioned problems can take more than $n$ steps.
 
-**Preconditioning.** When $\kappa$ is large, change the problem. A **preconditioner** $M$ is a symmetric positive definite matrix that roughly imitates $A$ and is cheap to invert, so CG behaves as if the matrix were $M^{-1}A$, with a smaller $\kappa$. Three lines change: $\mathbf{z} = M^{-1}\mathbf{r}$, then $\alpha = \mathbf{r}^\top\mathbf{z}/\mathbf{p}^\top A\mathbf{p}$ and $\beta = \mathbf{r}_{\text{new}}^\top\mathbf{z}_{\text{new}}/\mathbf{r}^\top\mathbf{z}$, with $\mathbf{p} = \mathbf{z}_{\text{new}} + \beta\mathbf{p}$. The simplest choice is **Jacobi**, $M = \operatorname{diag}(A)$. For $`A = \begin{pmatrix}100&1\\1&1\end{pmatrix}`$ we have $\kappa \approx 101$. Scaling by the diagonal gives $`\begin{pmatrix}1&0.1\\0.1&1\end{pmatrix}`$, with eigenvalues $0.9$ and $1.1$, so $\kappa \approx 1.22$. $M = A$ would be perfect but pointless, because applying $M^{-1}$ would mean solving the original problem.
+**Preconditioning.** When $\kappa$ is large, change the problem. A **preconditioner** $M$ is a symmetric positive definite matrix that roughly imitates $A$ and is cheap to invert, so CG behaves as if the matrix were $M^{-1}A$, with a smaller $\kappa$. Three lines change: $\mathbf{z} = M^{-1}\mathbf{r}$, then $\alpha = \mathbf{r}^\top\mathbf{z}/\mathbf{p}^\top A\mathbf{p}$ and $`\beta = \mathbf{r}_{\text{new}}^\top\mathbf{z}_{\text{new}}/\mathbf{r}^\top\mathbf{z}`$, with $`\mathbf{p} = \mathbf{z}_{\text{new}} + \beta\mathbf{p}`$. The simplest choice is **Jacobi**, $M = \operatorname{diag}(A)$. For $`A = \begin{pmatrix}100&1\\1&1\end{pmatrix}`$ we have $\kappa \approx 101$. Scaling by the diagonal gives $`\begin{pmatrix}1&0.1\\0.1&1\end{pmatrix}`$, with eigenvalues $0.9$ and $1.1$, so $\kappa \approx 1.22$. $M = A$ would be perfect but pointless, because applying $M^{-1}$ would mean solving the original problem.
 
 **Check yourself**
 
@@ -175,7 +175,7 @@ The bound sees only $\lambda_{\min}$ and $\lambda_{\max}$. CG does better when e
 
 ### 5. Nonlinear conjugate gradient
 
-Most functions are not quadratic, but near a minimum they look like one. **Nonlinear CG** keeps the structure and replaces the parts that needed $A$. The residual becomes the negative gradient $-\mathbf{g}$. The step length comes from a line search that enforces the Wolfe conditions (from the [previous topic](../newton-and-quasi-newton-methods/README.md)), because no formula with $A$ is available. And $\beta$ is built from gradients alone, with $\mathbf{g}$ the old gradient and $\mathbf{g}_{\text{new}}$ the new one:
+Most functions are not quadratic, but near a minimum they look like one. **Nonlinear CG** keeps the structure and replaces the parts that needed $A$. The residual becomes the negative gradient $-\mathbf{g}$. The step length comes from a line search that enforces the Wolfe conditions (from the [previous topic](../newton-and-quasi-newton-methods/README.md)), because no formula with $A$ is available. And $\beta$ is built from gradients alone, with $\mathbf{g}$ the old gradient and $`\mathbf{g}_{\text{new}}`$ the new one:
 
 $$\beta^{FR} = \frac{\mathbf{g}_{\text{new}}\cdot\mathbf{g}_{\text{new}}}{\mathbf{g}\cdot\mathbf{g}}\ \ \text{(Fletcher-Reeves)}, \qquad \beta^{PR} = \frac{\mathbf{g}_{\text{new}}\cdot(\mathbf{g}_{\text{new}} - \mathbf{g})}{\mathbf{g}\cdot\mathbf{g}}\ \ \text{(Polak-Ribiere)}.$$
 
@@ -194,11 +194,11 @@ nonlinear CG (Polak-Ribiere+)
 
 On a quadratic with exact line searches both formulas give the $\beta$ of section 3. In our example it is $0.0625$ either way, because the gradients are perpendicular. In general $\beta^{FR}$ is large when the gradient has not shrunk, and $\beta^{PR}$ is near zero when two successive gradients are almost equal (progress has stalled), which restarts with steepest descent. The "+" clips a negative $\beta$ to zero. Many codes also restart every $n$ steps.
 
-Memory decides who wins at scale. Gradient descent and nonlinear CG store $O(n)$ numbers and use only gradients, but CG converges far better in valleys. L-BFGS keeps a few recent gradient differences ($O(mn)$ with $m$ around $5$ to $20$), BFGS a dense $n \times n$ matrix ($O(n^2)$), and Newton needs the Hessian and a linear solve. So nonlinear CG sits between gradient descent and BFGS: no Hessian, no stored matrix, much faster than plain descent.
+Memory decides who wins at scale. Gradient descent and nonlinear CG store $O(n)$ numbers and use only gradients, but CG converges far better in valleys. L-BFGS keeps a few recent gradient differences ($O(mn)$ with $m$ around $5$ to $20$), BFGS a dense $n \times n$ matrix ($`O(n^2)`$), and Newton needs the Hessian and a linear solve. So nonlinear CG sits between gradient descent and BFGS: no Hessian, no stored matrix, much faster than plain descent.
 
 **Check yourself**
 
-1. With $\mathbf{g} = (2, 0)$ and $\mathbf{g}_{\text{new}} = (1, 1)$, compute $\beta^{FR}$ and $\beta^{PR}$.
+1. With $\mathbf{g} = (2, 0)$ and $`\mathbf{g}_{\text{new}} = (1, 1)`$, compute $\beta^{FR}$ and $\beta^{PR}$.
 2. Why can nonlinear CG not use $\alpha = \mathbf{r}^\top\mathbf{p}/\mathbf{p}^\top A\mathbf{p}$?
 
 <details>
@@ -238,9 +238,9 @@ trust region (radius Delta, maximum Delta_max, threshold rho_min such as 0.15; c
 
 ### 7. The Cauchy point and the dogleg
 
-Solving the subproblem exactly is hard work, so practical methods settle for a good approximate answer. Two cheap ones come with a picture. Along the steepest-descent line the model is a parabola in the step length $t$: $m(-t\mathbf{g}) = f - t\,\lVert\mathbf{g}\rVert^2 + \frac12t^2\,\mathbf{g}^\top B\mathbf{g}$. If $\mathbf{g}^\top B\mathbf{g} > 0$ its bottom is the point $\mathbf{p}^U = -\frac{\mathbf{g}^\top\mathbf{g}}{\mathbf{g}^\top B\mathbf{g}}\mathbf{g}$. The **Cauchy point** is $\mathbf{p}^U$ if it lies inside the circle of radius $\Delta$, otherwise the spot where the line leaves the circle. If $\mathbf{g}^\top B\mathbf{g} \le 0$ the parabola never turns up, so go all the way to the circle.
+Solving the subproblem exactly is hard work, so practical methods settle for a good approximate answer. Two cheap ones come with a picture. Along the steepest-descent line the model is a parabola in the step length $t$: $`m(-t\mathbf{g}) = f - t\,\lVert\mathbf{g}\rVert^2 + \frac12t^2\,\mathbf{g}^\top B\mathbf{g}`$. If $\mathbf{g}^\top B\mathbf{g} > 0$ its bottom is the point $\mathbf{p}^U = -\frac{\mathbf{g}^\top\mathbf{g}}{\mathbf{g}^\top B\mathbf{g}}\mathbf{g}$. The **Cauchy point** is $\mathbf{p}^U$ if it lies inside the circle of radius $\Delta$, otherwise the spot where the line leaves the circle. If $\mathbf{g}^\top B\mathbf{g} \le 0$ the parabola never turns up, so go all the way to the circle.
 
-The **dogleg** (a bent golf hole) does better when $B$ is positive definite. It walks from the current point to $\mathbf{p}^U$, then straight toward the full Newton point $\mathbf{p}^B = -B^{-1}\mathbf{g}$, and stops where the path meets the circle. If $\lVert\mathbf{p}^B\rVert \le \Delta$ it takes the Newton step. If $\lVert\mathbf{p}^U\rVert \ge \Delta$ it takes the Cauchy step $-\Delta\,\mathbf{g}/\lVert\mathbf{g}\rVert$. Otherwise it takes $\mathbf{p}^U + \tau(\mathbf{p}^B - \mathbf{p}^U)$ with $\tau \in [0, 1]$ set so the length is exactly $\Delta$, a quadratic equation in $\tau$.
+The **dogleg** (a bent golf hole) does better when $B$ is positive definite. It walks from the current point to $\mathbf{p}^U$, then straight toward the full Newton point $\mathbf{p}^B = -B^{-1}\mathbf{g}$, and stops where the path meets the circle. If $\lVert\mathbf{p}^B\rVert \le \Delta$ it takes the Newton step. If $\lVert\mathbf{p}^U\rVert \ge \Delta$ it takes the Cauchy step $`-\Delta\,\mathbf{g}/\lVert\mathbf{g}\rVert`$. Otherwise it takes $\mathbf{p}^U + \tau(\mathbf{p}^B - \mathbf{p}^U)$ with $\tau \in [0, 1]$ set so the length is exactly $\Delta$, a quadratic equation in $\tau$.
 
 ![Contours of a quadratic model, a dashed circle of radius Delta, and a blue bent path from the current point through the Cauchy point toward the Newton point, ending on the circle at the dogleg step.](assets/trust-region-dogleg.png)
 *The dogleg blends the safe steepest-descent move with the ambitious Newton move, and the radius decides where to stop.*
@@ -255,7 +255,7 @@ The **dogleg** (a bent golf hole) does better when $B$ is positive definite. It 
 <details>
 <summary>Answers</summary>
 
-1. $\lVert\mathbf{p}^U\rVert = 2.26 > 2$, so the Cauchy step: $-2\,(4, 4)/\lVert(4, 4)\rVert = (-1.414, -1.414)$.
+1. $\lVert\mathbf{p}^U\rVert = 2.26 > 2$, so the Cauchy step: $`-2\,(4, 4)/\lVert(4, 4)\rVert = (-1.414, -1.414)`$.
 2. It uses $\mathbf{p}^B = -B^{-1}\mathbf{g}$, which minimises the model only when $B$ is positive definite, and it divides by $\mathbf{g}^\top B\mathbf{g}$, which must be positive.
 </details>
 
@@ -407,7 +407,7 @@ CG needed about a fifth of the number of unknowns, with no inverse and no $X^\to
 
 ### A dogleg trust region from scratch
 
-This reuses `dogleg` and the section 6 rules, runs on Rosenbrock (a curved valley with its minimum at $(1, 1)$) from $(-1.2, 1)$ with the exact Hessian, and is checked against SciPy. The `dogleg`, `trust-ncg` (Steihaug-CG), and `trust-exact` methods need the Hessian, and `CG` is nonlinear CG.
+This reuses `dogleg` and the section 6 rules, runs on Rosenbrock (a curved valley with its minimum at $`(1, 1)`$) from $(-1.2, 1)$ with the exact Hessian, and is checked against SciPy. The `dogleg`, `trust-ncg` (Steihaug-CG), and `trust-exact` methods need the Hessian, and `CG` is nonlinear CG.
 
 ```python
 from scipy.optimize import minimize, rosen, rosen_der, rosen_hess
@@ -450,7 +450,7 @@ The radius dropped to $0.125$ and recovered, the rejection and recovery of secti
 ## Summary
 
 - Minimising $\frac12\mathbf{x}^\top A\mathbf{x} - \mathbf{b}^\top\mathbf{x}$ with $A$ symmetric positive definite is the same as solving $A\mathbf{x} = \mathbf{b}$, and the residual is the negative gradient.
-- Directions with $\mathbf{p}_i^\top A\mathbf{p}_j = 0$ split the bowl into independent parabolas, so $n$ exact searches finish the job. CG builds them with one matrix-vector product per step and tiny memory, and its error shrinks like $\bigl(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\bigr)^k$, helped by clustered eigenvalues and preconditioning.
+- Directions with $`\mathbf{p}_i^\top A\mathbf{p}_j = 0`$ split the bowl into independent parabolas, so $n$ exact searches finish the job. CG builds them with one matrix-vector product per step and tiny memory, and its error shrinks like $\bigl(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\bigr)^k$, helped by clustered eigenvalues and preconditioning.
 - A trust-region method fixes a radius $\Delta$, minimises a quadratic model inside it (Cauchy point, dogleg, or Steihaug-CG), and adjusts $\Delta$ from $\rho$. It copes with indefinite Hessians where plain Newton heads for saddles. In AI, CG solves ridge and sparse systems and powers Hessian-free training, and trust regions limit policy changes in TRPO.
 
 ## Further reading

@@ -33,7 +33,7 @@ b = rng.normal(size=m * m)
 2. **Write CG.** Write `cg(matvec, b, tol, precond=None)` from scratch. It must use $A$ only through `matvec`, stop when $\lVert\mathbf{r}\rVert \le \text{tol}\cdot\lVert\mathbf{b}\rVert$, count calls to `matvec`, and return the solution and the list of residual norms. The preconditioner is a function applying $M^{-1}$.
 3. **Solve it twice.** With `tol = 1e-8`, solve with no preconditioner and with the Jacobi preconditioner $M = \operatorname{diag}(A)$. Report iterations, matrix-vector products, and the final relative residual of each. Compare both answers with `scipy.sparse.linalg.spsolve` and with `scipy.sparse.linalg.cg`, using `np.allclose`.
 4. **Plot.** Draw the relative residual norm against the iteration (log scale) for both runs on one figure.
-5. **Predict.** The lesson's bound suggests about $\tfrac12\sqrt\kappa\,\ln(2/\varepsilon)$ iterations to shrink the error by $\varepsilon$. Compute it for $\varepsilon = 10^{-8}$, with $\kappa$ of $A$ and with $\kappa$ of the scaled matrix $D^{-1/2}AD^{-1/2}$, $D = \operatorname{diag}(A)$. Compare with your measured counts.
+5. **Predict.** The lesson's bound suggests about $`\tfrac12\sqrt\kappa\,\ln(2/\varepsilon)`$ iterations to shrink the error by $\varepsilon$. Compute it for $\varepsilon = 10^{-8}$, with $\kappa$ of $A$ and with $\kappa$ of the scaled matrix $D^{-1/2}AD^{-1/2}$, $D = \operatorname{diag}(A)$. Compare with your measured counts.
 
 ## Part B: a test function with four valleys
 

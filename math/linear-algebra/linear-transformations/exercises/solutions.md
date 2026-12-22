@@ -8,7 +8,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 (b) Not linear: $T(0, 0) = (1, 0) \ne (0, 0)$. It is a shift.
 
-(c) Not linear: $T(2, 2) = (4, 2)$ but $2\,T(1, 1) = 2\,(1, 1) = (2, 2)$. The product $xy$ breaks scaling.
+(c) Not linear: $T(2, 2) = (4, 2)$ but $`2\,T(1, 1) = 2\,(1, 1) = (2, 2)`$. The product $xy$ breaks scaling.
 
 (d) Linear, from $\mathbb{R}^3$ to $\mathbb{R}^2$. Its matrix has rows $(0, 0, 1)$ and $(1, 1, 1)$, and it is $2 \times 3$.
 
@@ -53,7 +53,7 @@ $$
 T(1, 0) = \tfrac12[(3, 1) + (1, 5)] = (2, 3), \qquad T(0, 1) = \tfrac12[(3, 1) - (1, 5)] = (1, -2).
 $$
 
-So the matrix has columns $(2, 3)$ and $(1, -2)$, that is, rows $(2, 1)$ and $(3, -2)$. Then $T(5, -2) = 5\,(2, 3) - 2\,(1, -2) = (10 - 2,\ 15 + 4) = (8, 19)$.
+So the matrix has columns $(2, 3)$ and $(1, -2)$, that is, rows $(2, 1)$ and $(3, -2)$. Then $`T(5, -2) = 5\,(2, 3) - 2\,(1, -2) = (10 - 2,\ 15 + 4) = (8, 19)`$.
 
 ```python
 A = np.array([[2.0, 1.0],
@@ -73,7 +73,7 @@ print(A @ [5, -2])
 
 (b) Rotation by $45^\circ$ has columns $(\cos 45^\circ, \sin 45^\circ) = (\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2})$ and $(-\sin 45^\circ, \cos 45^\circ) = (-\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2})$.
 
-(c) $T(\mathbf{e}_1) = (1, \tfrac12)$ and $T(\mathbf{e}_2) = (0, 1)$, so the columns are $(1, 0.5)$ and $(0, 1)$.
+(c) $`T(\mathbf{e}_1) = (1, \tfrac12)`$ and $`T(\mathbf{e}_2) = (0, 1)`$, so the columns are $(1, 0.5)$ and $(0, 1)$.
 
 ```math
 \text{(a)}\ \begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix}, \qquad
@@ -146,7 +146,7 @@ ranks: 1 1
 
 Row reduce: row 3 equals row 1 plus row 2, so the third row becomes zero and there are two pivots, in columns 1 and 2. Column 3 is free. Solving $A\mathbf{x} = \mathbf{0}$ with $x_3 = 1$ gives $x_2 = -1$ and then $x_1 = -2x_2 - 3x_3 = -1$. So the kernel has the basis $(-1, -1, 1)$, of dimension 1. The range is spanned by the pivot columns $(1, 0, 1)$ and $(2, 1, 3)$ (the third column is their sum), a plane of dimension 2. Check: $1 + 2 = 3$.
 
-$T$ is not invertible, because the kernel is not $\{\mathbf{0}\}$. The left nullspace relation row 3 = row 1 + row 2 says that every output satisfies $b_3 = b_1 + b_2$. For $(1, 1, 2)$ we have $2 = 1 + 1$, so it is in the range. For $(1, 1, 3)$ we have $3 \ne 2$, so it is not.
+$T$ is not invertible, because the kernel is not $`\{\mathbf{0}\}`$. The left nullspace relation row 3 = row 1 + row 2 says that every output satisfies $b_3 = b_1 + b_2$. For $(1, 1, 2)$ we have $2 = 1 + 1$, so it is in the range. For $(1, 1, 3)$ we have $3 \ne 2$, so it is not.
 
 ```python
 from scipy.linalg import null_space
@@ -171,7 +171,7 @@ A @ (-1, -1, 1) = [0. 0. 0.]
 
 ## 6. Differentiate and integrate
 
-(a) $J$ sends $1 \mapsto x$, $x \mapsto \tfrac12x^2$, $x^2 \mapsto \tfrac13x^3$. In coordinates $(a_0, a_1, a_2, a_3)$ these are the columns $(0, 1, 0, 0)$, $(0, 0, \tfrac12, 0)$, $(0, 0, 0, \tfrac13)$. Applying $D$ to $1, x, x^2, x^3$ gives $0, 1, 2x, 3x^2$, which in $\mathcal{P}_2$ coordinates are the columns $(0, 0, 0)$, $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$.
+(a) $J$ sends $1 \mapsto x$, $x \mapsto \tfrac12x^2$, $x^2 \mapsto \tfrac13x^3$. In coordinates $(a_0, a_1, a_2, a_3)$ these are the columns $(0, 1, 0, 0)$, $(0, 0, \tfrac12, 0)$, $(0, 0, 0, \tfrac13)$. Applying $D$ to $1, x, x^2, x^3$ gives $0, 1, 2x, 3x^2$, which in $`\mathcal{P}_2`$ coordinates are the columns $(0, 0, 0)$, $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$.
 
 ```math
 J = \begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & \tfrac12 & 0 \\ 0 & 0 & \tfrac13 \end{bmatrix}, \qquad
@@ -206,9 +206,9 @@ J D =
 
 ## 7. A diagonalizing basis
 
-(a) $A\mathbf{m}_1 = (4 + 1,\ 2 + 3) = (5, 5) = 5\,\mathbf{m}_1$ and $A\mathbf{m}_2 = (4 - 2,\ 2 - 6) = (2, -4) = 2\,\mathbf{m}_2$. In the new basis $\mathbf{m}_1$ is stretched by 5 and $\mathbf{m}_2$ by 2, so $B = \operatorname{diag}(5, 2)$.
+(a) $`A\mathbf{m}_1 = (4 + 1,\ 2 + 3) = (5, 5) = 5\,\mathbf{m}_1`$ and $`A\mathbf{m}_2 = (4 - 2,\ 2 - 6) = (2, -4) = 2\,\mathbf{m}_2`$. In the new basis $`\mathbf{m}_1`$ is stretched by 5 and $`\mathbf{m}_2`$ by 2, so $B = \operatorname{diag}(5, 2)$.
 
-(b) Here $M$ has rows $(1, 1)$ and $(1, -2)$, with $\det M = -3$ and $`M^{-1} = \tfrac13\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}`$. Then $A^3 = M\,\operatorname{diag}(125, 8)\,M^{-1}$ and
+(b) Here $M$ has rows $(1, 1)$ and $(1, -2)$, with $\det M = -3$ and $`M^{-1} = \tfrac13\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}`$. Then $`A^3 = M\,\operatorname{diag}(125, 8)\,M^{-1}`$ and
 
 ```math
 A^3 = \begin{bmatrix} 125 & 8 \\ 125 & -16 \end{bmatrix}\cdot\frac13\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix} = \frac13\begin{bmatrix} 258 & 117 \\ 234 & 141 \end{bmatrix} = \begin{bmatrix} 86 & 39 \\ 78 & 47 \end{bmatrix}.

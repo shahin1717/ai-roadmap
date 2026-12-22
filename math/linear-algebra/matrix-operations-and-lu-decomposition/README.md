@@ -71,7 +71,7 @@ flowchart LR
 
 Adding matrices of the same shape, and multiplying a matrix by a number, work entry by entry, as for vectors. Multiplication has more structure. These laws hold for any matrices whose shapes fit:
 
-- **Associative:** $(AB)C = A(BC)$. Both mean "apply $C$ first, then $B$, then $A$", so you may group the product as you like.
+- **Associative:** $(AB)C = A(BC)$. Both mean "apply $C$ first, then $B$, then $`A`$", so you may group the product as you like.
 - **Distributive:** $A(B + C) = AB + AC$ and $(A + B)C = AC + BC$.
 - **Identity:** $AI = IA = A$.
 - **Powers:** for a square matrix, $A^2 = AA$, $A^3 = AAA$, and $A^pA^q = A^{p+q}$.
@@ -94,13 +94,13 @@ A consequence: $(A + B)^2 = A^2 + AB + BA + B^2$, which is not $A^2 + 2AB + B^2$
 
 ![The letter F, then the F after a shear followed by a quarter turn, then after a quarter turn followed by a shear. The last two shapes differ.](assets/order-matters.png)
 
-*Shear then turn gives a different shape from turn then shear, so $RS \ne SR$. The matrix nearest the shape acts first.*
+*Shear then turn gives a different shape from turn then shear, so $`RS \ne SR`$. The matrix nearest the shape acts first.*
 
 **Four ways to see one product.** Take $`A = \begin{bmatrix}1&2\\3&4\end{bmatrix}`$ and $`B = \begin{bmatrix}5&6\\7&8\end{bmatrix}`$. All four recipes give the same $AB$:
 
-1. **Entries.** Each entry is a dot product of a row of $A$ with a column of $B$: $(AB)_{11} = 1\cdot5 + 2\cdot7 = 19$.
-2. **Columns.** Each column of $AB$ is $A$ times a column of $B$: the first column is $A\,(5,7) = 5\,(1,3) + 7\,(2,4) = (19, 43)$.
-3. **Rows.** Each row of $AB$ is a row of $A$ times $B$: the first row is $(1,2)\,B = 1\,(5,6) + 2\,(7,8) = (19, 22)$.
+1. **Entries.** Each entry is a dot product of a row of $A$ with a column of $B$: $`(AB)_{11} = 1\cdot5 + 2\cdot7 = 19`$.
+2. **Columns.** Each column of $AB$ is $A$ times a column of $B$: the first column is $`A\,(5,7) = 5\,(1,3) + 7\,(2,4) = (19, 43)`$.
+3. **Rows.** Each row of $AB$ is a row of $A$ times $B$: the first row is $`(1,2)\,B = 1\,(5,6) + 2\,(7,8) = (19, 22)`$.
 4. **Column times row.** Add up (column $k$ of $A$) times (row $k$ of $B$), each of which is a whole grid:
 
 ```math
@@ -228,7 +228,7 @@ $$
 
 where $U$ is the upper triangular result of elimination and $L$ is a **lower** triangular matrix (zeros above the diagonal, ones on the diagonal) that holds the multipliers.
 
-**Where $L$ comes from.** In the last topic, three elementary matrices did the elimination: $E_{32}E_{31}E_{21}A = U$. Move them to the other side by inverting. Each $E^{-1}$ simply *adds back* what $E$ subtracted, so $A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}\,U$, and the matrix in front is $L$. For that example the multipliers were $\ell_{21} = 2$, $\ell_{31} = -1$, $\ell_{32} = 3$:
+**Where $L$ comes from.** In the last topic, three elementary matrices did the elimination: $E_{32}E_{31}E_{21}A = U$. Move them to the other side by inverting. Each $E^{-1}$ simply *adds back* what $E$ subtracted, so $`A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}\,U`$, and the matrix in front is $L$. For that example the multipliers were $\ell_{21} = 2$, $\ell_{31} = -1$, $\ell_{32} = 3$:
 
 ```math
 A = \begin{bmatrix} 2 & 1 & -1 \\ 4 & 3 & 1 \\ -2 & 2 & 5 \end{bmatrix}
@@ -257,7 +257,7 @@ The vector $\mathbf{c}$ is the same $\mathbf{c} = (3, 5, -5)$ that elimination p
 <details>
 <summary>Answers</summary>
 
-1. $`A = \begin{bmatrix} 2 & 1 \\ 6 & 6 \end{bmatrix}`$ (row 2 is $3\,(2,1) + (0,3)$). Forward: $c_1 = 4$, $c_2 = 18 - 3\cdot4 = 6$. Back: $3y = 6$ gives $y = 2$, then $2x + 2 = 4$ gives $x = 1$. So $\mathbf{x} = (1, 2)$.
+1. $`A = \begin{bmatrix} 2 & 1 \\ 6 & 6 \end{bmatrix}`$ (row 2 is $`3\,(2,1) + (0,3)`$). Forward: $c_1 = 4$, $c_2 = 18 - 3\cdot4 = 6$. Back: $3y = 6$ gives $y = 2$, then $2x + 2 = 4$ gives $x = 1$. So $\mathbf{x} = (1, 2)$.
 2. The expensive elimination happens once. Each new right-hand side then needs only a forward and a back substitution, which cost about $n^2$ instead of about $n^3/3$.
 
 </details>

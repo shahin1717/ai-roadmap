@@ -100,7 +100,7 @@ That is, how much of each column of $A$ must we mix to produce $\mathbf{b}$? It 
 
 ![Left: two lines crossing at the point (1, 2). Right: one copy of the first column of A followed by two copies of the second column, reaching the vector b.](assets/row-and-column-picture.png)
 
-*Both pictures give $x = 1$, $y = 2$. Left: where the lines cross. Right: one copy of the first column plus two copies of the second reach $\mathbf{b}$.*
+*Both pictures give $`x = 1`$, $`y = 2`$. Left: where the lines cross. Right: one copy of the first column plus two copies of the second reach $`\mathbf{b}`$.*
 
 Check: $1\cdot(1,3) + 2\cdot(2,4) = (1+4,\ 3+8) = (5, 11)$.
 
@@ -171,12 +171,12 @@ The number we divided by to find the multiplier is the **pivot**: the first coef
 
 Work with the right-hand side attached, and go column by column. In column 1 the pivot is $2$.
 
-1. Row 2 minus $2\times$ row 1 (multiplier $4/2 = 2$): $(4,3,1\mid 11) - 2\,(2,1,-1\mid 3) = (0, 1, 3 \mid 5)$.
+1. Row 2 minus $2\times$ row 1 (multiplier $4/2 = 2$): $`(4,3,1\mid 11) - 2\,(2,1,-1\mid 3) = (0, 1, 3 \mid 5)`$.
 2. Row 3 minus $(-1)\times$ row 1 (multiplier $-2/2 = -1$), which means adding row 1: $(-2,2,5\mid 7) + (2,1,-1\mid 3) = (0, 3, 4 \mid 10)$.
 
 Now column 1 is clear below the pivot. In column 2 the pivot is $1$ (from the new row 2).
 
-3. Row 3 minus $3\times$ row 2 (multiplier $3/1 = 3$): $(0,3,4\mid 10) - 3\,(0,1,3\mid 5) = (0, 0, -5 \mid -5)$.
+3. Row 3 minus $3\times$ row 2 (multiplier $3/1 = 3$): $`(0,3,4\mid 10) - 3\,(0,1,3\mid 5) = (0, 0, -5 \mid -5)`$.
 
 The system is now upper triangular, with pivots $2$, $1$, and $-5$:
 
@@ -237,7 +237,7 @@ $$
 
 There is no pivot in column 3. What this means depends on $b_3$:
 
-- If $b_3 = 9$, the last equation reads $0 = 0$. It carries no information, and there are infinitely many solutions (the unknown $z$ can be anything, and $x$ and $y$ follow from it: $(z,\ 3 - 2z,\ z)$).
+- If $b_3 = 9$, the last equation reads $0 = 0$. It carries no information, and there are infinitely many solutions (the unknown $z$ can be anything, and $x$ and $y$ follow from it: $`(z,\ 3 - 2z,\ z)`$).
 - If $b_3 = 10$, the last equation reads $0 = 1$. That is impossible, so there is no solution.
 
 So a missing pivot signals that the matrix is **singular**: the equations are not independent of each other, as in the singular examples of section 1. Which of the two cases you are in is decided by the right-hand side. Describing all the solutions in the first case properly, with free variables and the nullspace, is the business of [vector spaces and subspaces](../vector-spaces-and-subspaces/README.md). For now, remember that a missing pivot is a warning, and not a bug in your arithmetic.
@@ -272,7 +272,7 @@ E_{21} A = \begin{bmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
 \begin{bmatrix} 2 & 1 & -1 \\ 0 & 1 & 3 \\ -2 & 2 & 5 \end{bmatrix}.
 ```
 
-Why does it work? Use the row view of a product: each row of $E_{21}A$ is a combination of the rows of $A$, with the coefficients taken from the matching row of $E_{21}$. Row 2 of $E_{21}$ is $(-2, 1, 0)$, so row 2 of the result is $-2\,(\text{row 1}) + 1\,(\text{row 2}) + 0\,(\text{row 3})$. Rows 1 and 3 have coefficients $(1,0,0)$ and $(0,0,1)$, so they are copied unchanged.
+Why does it work? Use the row view of a product: each row of $E_{21}A$ is a combination of the rows of $A$, with the coefficients taken from the matching row of $E_{21}$. Row 2 of $E_{21}$ is $(-2, 1, 0)$, so row 2 of the result is $`-2\,(\text{row 1}) + 1\,(\text{row 2}) + 0\,(\text{row 3})`$. Rows 1 and 3 have coefficients $(1,0,0)$ and $(0,0,1)$, so they are copied unchanged.
 
 The other two steps are $E_{31}$, which has $+1$ in row 3, column 1 (adding row 1 to row 3), and $E_{32}$, which has $-3$ in row 3, column 2. Apply all three in order:
 
@@ -280,7 +280,7 @@ The other two steps are $E_{31}$, which has $+1$ in row 3, column 1 (adding row 
 E_{32}\,E_{31}\,E_{21}\,A = U = \begin{bmatrix} 2 & 1 & -1 \\ 0 & 1 & 3 \\ 0 & 0 & -5 \end{bmatrix}.
 ```
 
-The product of the three $E$'s is one matrix that carries $A$ all the way to the triangular $U$. The same product applied to $\mathbf{b}$ gives $\mathbf{c} = (3, 5, -5)$, the right-hand side we found by hand. Writing the steps with matrices is the key to the next topic, where they become a factorization.
+The product of the three $`E`$'s is one matrix that carries $A$ all the way to the triangular $U$. The same product applied to $\mathbf{b}$ gives $\mathbf{c} = (3, 5, -5)$, the right-hand side we found by hand. Writing the steps with matrices is the key to the next topic, where they become a factorization.
 
 The order of the matrices is the order of the steps, with the first step nearest $A$. It matters, for the same reason $AB \ne BA$.
 
@@ -374,7 +374,7 @@ The notebook goes further: it writes elimination from scratch with a printed tra
 ## Common mistakes
 
 - **Forgetting the right-hand side.** Every row operation on $A$ must be done to $\mathbf{b}$ too. Using the augmented matrix avoids this.
-- **Sign errors in the multiplier.** The step is "row $i$ minus $\ell$ times row $j$", where $\ell = (\text{entry to remove}) / \text{pivot}$. When the entry is negative, subtracting a negative multiple means adding. Check your row against one original equation.
+- **Sign errors in the multiplier.** The step is "row $i$ minus $\ell$ times row $`j`$", where $\ell = (\text{entry to remove}) / \text{pivot}$. When the entry is negative, subtracting a negative multiple means adding. Check your row against one original equation.
 - **Dividing by a zero pivot.** If the pivot is zero, look below it for a nonzero entry and swap rows. If there is none, stop: the matrix is singular.
 - **Mixing up the position in $E_{ij}$.** The extra entry $-\ell_{ij}$ goes in row $i$ (the row being changed) and column $j$ (the pivot row).
 - **Thinking a row swap changes the answer.** It does not. The solution of the system is the same; only the order of the equations changed.
@@ -384,7 +384,7 @@ The notebook goes further: it writes elimination from scratch with a printed tra
 
 - **Unknown weights are a linear system.** Many models have unknown numbers (weights) that must satisfy equations built from data. When each equation is linear in the unknowns, finding the weights is solving $A\mathbf{x} = \mathbf{b}$.
 - **Fitting a polynomial through points.** To find a quadratic $a + bt + ct^2$ through the points $(0, 1)$, $(1, 4)$, $(2, 11)$, each point gives one linear equation in the unknowns $a$, $b$, $c$. The coefficient matrix has rows $(1, t, t^2)$ (a **Vandermonde matrix**), and the NumPy block above solves it: $a = 1$, $b = 1$, $c = 2$.
-- **More equations than unknowns.** Real data gives many equations (one per example) and few unknowns (the weights). Usually no exact solution exists, so we ask for the best compromise. The standard answer, **least squares**, leads to a smaller square system called the *normal equations*, $A^\top A\,\hat{\mathbf{x}} = A^\top \mathbf{b}$ (the small $\top$ is the transpose, covered in the next topic). Solving that system is exactly the elimination of this page. See [projections and least squares](../projections-and-least-squares/README.md) and [linear regression](../../../machine-learning/linear-regression/README.md).
+- **More equations than unknowns.** Real data gives many equations (one per example) and few unknowns (the weights). Usually no exact solution exists, so we ask for the best compromise. The standard answer, **least squares**, leads to a smaller square system called the *normal equations*, $`A^\top A\,\hat{\mathbf{x}} = A^\top \mathbf{b}`$ (the small $\top$ is the transpose, covered in the next topic). Solving that system is exactly the elimination of this page. See [projections and least squares](../projections-and-least-squares/README.md) and [linear regression](../../../machine-learning/linear-regression/README.md).
 - **Why libraries do not form the inverse.** The formula $\mathbf{x} = A^{-1}\mathbf{b}$ looks neat, but finding $A^{-1}$ takes extra work and usually gains nothing in accuracy. Routines such as `numpy.linalg.solve` run elimination with row exchanges and never build the inverse. Use `solve` unless you truly need $A^{-1}$ itself.
 - **A building block under bigger routines.** Elimination-style solvers sit inside least-squares fitting, and inside methods such as Gaussian processes, which have to solve a large linear system built from the data. You will not write these solvers yourself, but you will rely on them, and knowing what they do helps you read their error messages.
 

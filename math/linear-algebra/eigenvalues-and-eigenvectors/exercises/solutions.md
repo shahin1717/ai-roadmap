@@ -4,7 +4,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 ## 1. Is it an eigenvector?
 
-$A(1,2) = (4 - 2,\ 2 + 2) = (2, 4) = 2\,(1,2)$: yes, with eigenvalue $2$. $A(1,1) = (3, 3) = 3\,(1,1)$: yes, with eigenvalue $3$. $A(1,0) = (4, 2)$ is not a multiple of $(1,0)$: no.
+$`A(1,2) = (4 - 2,\ 2 + 2) = (2, 4) = 2\,(1,2)`$: yes, with eigenvalue $2$. $`A(1,1) = (3, 3) = 3\,(1,1)`$: yes, with eigenvalue $3$. $A(1,0) = (4, 2)$ is not a multiple of $(1,0)$: no.
 
 ```python
 import numpy as np
@@ -82,7 +82,7 @@ print(np.linalg.eigvals(np.array([[0.0, -1.0], [1.0, 0.0]])))
 
 ## 6. Diagonalize
 
-The trace is $7$ and the determinant is $5\cdot2 - 4\cdot1 = 6$, so $\lambda^2 - 7\lambda + 6 = 0$ and $\lambda = 6$ or $\lambda = 1$. For $\lambda = 6$, $A - 6I$ has rows $(-1, 4)$ and $(1, -4)$, with nullspace spanned by $(4, 1)$. For $\lambda = 1$, $A - I$ has rows $(4, 4)$ and $(1, 1)$, with nullspace spanned by $(1, -1)$. So $S$ has columns $(4,1)$ and $(1,-1)$, and $\Lambda = \operatorname{diag}(6, 1)$. Then $A^3 = S\,\operatorname{diag}(216, 1)\,S^{-1}$, which gives the matrix with rows $(173, 172)$ and $(43, 44)$.
+The trace is $7$ and the determinant is $5\cdot2 - 4\cdot1 = 6$, so $\lambda^2 - 7\lambda + 6 = 0$ and $\lambda = 6$ or $\lambda = 1$. For $\lambda = 6$, $A - 6I$ has rows $(-1, 4)$ and $(1, -4)$, with nullspace spanned by $(4, 1)$. For $\lambda = 1$, $A - I$ has rows $(4, 4)$ and $(1, 1)$, with nullspace spanned by $(1, -1)$. So $S$ has columns $(4,1)$ and $(1,-1)$, and $\Lambda = \operatorname{diag}(6, 1)$. Then $`A^3 = S\,\operatorname{diag}(216, 1)\,S^{-1}`$, which gives the matrix with rows $(173, 172)$ and $(43, 44)$.
 
 ```python
 A6 = np.array([[5.0, 4.0], [1.0, 2.0]])
@@ -138,7 +138,7 @@ The huge condition number of the eigenvector matrix that NumPy returns for $D$ i
 
 ## 9. The spectral theorem
 
-The eigenvalues of $C$ are $3$ (eigenvector $(1,1)$) and $1$ (eigenvector $(1,-1)$). Normalizing, $\mathbf{q}_1 = (1,1)/\sqrt2$ and $\mathbf{q}_2 = (1,-1)/\sqrt2$, so $Q$ has those columns and $\Lambda = \operatorname{diag}(3, 1)$. Then $`\mathbf{q}_1\mathbf{q}_1^\top = \tfrac12\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}`$ and $`\mathbf{q}_2\mathbf{q}_2^\top = \tfrac12\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}`$, and $3\mathbf{q}_1\mathbf{q}_1^\top + \mathbf{q}_2\mathbf{q}_2^\top$ has diagonal $\tfrac32 + \tfrac12 = 2$ and off-diagonal $\tfrac32 - \tfrac12 = 1$, which is $C$. Both eigenvalues are positive, so $C$ is positive definite. For $\mathbf{x} = (1,-1)$, $C\mathbf{x} = (1,-1)$ and $\mathbf{x}^\top C\mathbf{x} = 2 > 0$. The matrix with rows $(1,2)$ and $(2,1)$ has eigenvalues $3$ and $-1$, so it is not positive definite.
+The eigenvalues of $C$ are $3$ (eigenvector $`(1,1)`$) and $1$ (eigenvector $`(1,-1)`$). Normalizing, $`\mathbf{q}_1 = (1,1)/\sqrt2`$ and $`\mathbf{q}_2 = (1,-1)/\sqrt2`$, so $Q$ has those columns and $\Lambda = \operatorname{diag}(3, 1)$. Then $`\mathbf{q}_1\mathbf{q}_1^\top = \tfrac12\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}`$ and $`\mathbf{q}_2\mathbf{q}_2^\top = \tfrac12\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}`$, and $`3\mathbf{q}_1\mathbf{q}_1^\top + \mathbf{q}_2\mathbf{q}_2^\top`$ has diagonal $\tfrac32 + \tfrac12 = 2$ and off-diagonal $\tfrac32 - \tfrac12 = 1$, which is $C$. Both eigenvalues are positive, so $C$ is positive definite. For $\mathbf{x} = (1,-1)$, $C\mathbf{x} = (1,-1)$ and $\mathbf{x}^\top C\mathbf{x} = 2 > 0$. The matrix with rows $(1,2)$ and $(2,1)$ has eigenvalues $3$ and $-1$, so it is not positive definite.
 
 ```python
 C = np.array([[2.0, 1.0], [1.0, 2.0]])

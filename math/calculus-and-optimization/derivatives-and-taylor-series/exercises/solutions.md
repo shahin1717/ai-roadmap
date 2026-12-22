@@ -6,7 +6,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 (a) $f(2+h) - f(2) = 3(4 + 4h + h^2) - (2 + h) - 10 = 11h + 3h^2$, so the quotient is $11 + 3h \to 11$. With $f(2) = 10$ the tangent line is $y = 10 + 11(x - 2)$.
 
-(b) Multiply by the conjugate: $\dfrac{\sqrt{4+h} - 2}{h} = \dfrac{(4+h) - 4}{h\,(\sqrt{4+h} + 2)} = \dfrac{1}{\sqrt{4+h} + 2} \to \dfrac14$. With $f(4) = 2$ the tangent line is $y = 2 + \frac14(x - 4)$.
+(b) Multiply by the conjugate: $`\dfrac{\sqrt{4+h} - 2}{h} = \dfrac{(4+h) - 4}{h\,(\sqrt{4+h} + 2)} = \dfrac{1}{\sqrt{4+h} + 2} \to \dfrac14`$. With $f(4) = 2$ the tangent line is $y = 2 + \frac14(x - 4)$.
 
 ```python
 import numpy as np
@@ -66,7 +66,7 @@ for label, e in exprs.items():
 
 (a) Write $\sigma = (1 + e^{-x})^{-1}$. The outside is $u^{-1}$ with derivative $-u^{-2}$ and the inside is $u = 1 + e^{-x}$ with derivative $-e^{-x}$, so $\sigma' = \dfrac{e^{-x}}{(1+e^{-x})^2}$. Since $\sigma = \frac{1}{1+e^{-x}}$ and $1 - \sigma = \frac{e^{-x}}{1+e^{-x}}$, this is $\sigma(1-\sigma)$. At $0$ it is $\frac12\cdot\frac12 = 0.25$, and at $\pm 3$ it is about $0.0452$ (the slope is an even function of $x$).
 
-(b) $\frac{d}{dx}\big[2\sigma(2x) - 1\big] = 2\cdot\sigma'(2x)\cdot 2 = 4\,\sigma(2x)\big(1 - \sigma(2x)\big)$. Let $t = \tanh x = 2\sigma(2x) - 1$. Then $\sigma(2x) = \frac{1+t}{2}$ and $1 - \sigma(2x) = \frac{1-t}{2}$, so the derivative is $4\cdot\frac{1+t}{2}\cdot\frac{1-t}{2} = 1 - t^2$.
+(b) $`\frac{d}{dx}\big[2\sigma(2x) - 1\big] = 2\cdot\sigma'(2x)\cdot 2 = 4\,\sigma(2x)\big(1 - \sigma(2x)\big)`$. Let $t = \tanh x = 2\sigma(2x) - 1$. Then $\sigma(2x) = \frac{1+t}{2}$ and $1 - \sigma(2x) = \frac{1-t}{2}$, so the derivative is $4\cdot\frac{1+t}{2}\cdot\frac{1-t}{2} = 1 - t^2$.
 
 (c) Each slope is at most $\frac14$, so the product is at most $\left(\frac14\right)^{10} \approx 9.5\times10^{-7}$.
 

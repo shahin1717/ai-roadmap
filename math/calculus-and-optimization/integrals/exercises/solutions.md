@@ -4,9 +4,9 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 ## 1. A Riemann sum by hand
 
-(a) The strip width is $\Delta x = 2/4 = 0.5$ and the edges are $0, 0.5, 1, 1.5, 2$. Left sum: $0.5\,(0 + 0.25 + 1 + 2.25) = 1.75$. Right sum: $0.5\,(0.25 + 1 + 2.25 + 4) = 3.75$.
+(a) The strip width is $\Delta x = 2/4 = 0.5$ and the edges are $0, 0.5, 1, 1.5, 2$. Left sum: $`0.5\,(0 + 0.25 + 1 + 2.25) = 1.75`$. Right sum: $`0.5\,(0.25 + 1 + 2.25 + 4) = 3.75`$.
 
-(b) $\int_0^2 x^2\,dx = \left[\frac{x^3}{3}\right]_0^2 = \frac83 \approx 2.667$, which lies between $1.75$ and $3.75$.
+(b) $`\int_0^2 x^2\,dx = \left[\frac{x^3}{3}\right]_0^2 = \frac83 \approx 2.667`$, which lies between $1.75$ and $3.75$.
 
 (c) Each strip has width $2/n$ and $f$ rises by $f(2) - f(0) = 4$ in total, so the gap is $\frac{2}{n}\cdot 4 = \frac8n$. We need $\frac8n < 0.01$, so $n > 800$: $n = 801$ strips work, while $n = 800$ gives a gap of exactly $0.01$.
 
@@ -35,7 +35,7 @@ gap for n strips: 0.01 at n = 800; 0.009987515605493134 at n = 801
 
 ## 2. Antiderivatives
 
-(a) Term by term with the table: $\int 4x^3\,dx = x^4$, $\int -\frac3x\,dx = -3\ln\lvert x\rvert$, $\int 2e^x\,dx = 2e^x$, $\int -\sin x\,dx = \cos x$. So the answer is $x^4 - 3\ln\lvert x\rvert + 2e^x + \cos x + C$ (SymPy writes `log(x)` and drops the $C$).
+(a) Term by term with the table: $`\int 4x^3\,dx = x^4`$, $`\int -\frac3x\,dx = -3\ln\lvert x\rvert`$, $`\int 2e^x\,dx = 2e^x`$, $`\int -\sin x\,dx = \cos x`$. So the answer is $x^4 - 3\ln\lvert x\rvert + 2e^x + \cos x + C$ (SymPy writes `log(x)` and drops the $C$).
 
 (b) $f(x) = \sin x + 3x^2 + C$, and $f(0) = 0 + 0 + C = 2$ gives $C = 2$, so $f(x) = \sin x + 3x^2 + 2$.
 
@@ -60,9 +60,9 @@ print("(b) f(x) =", f + sol)
 
 (a) By Part 1 of the fundamental theorem, the derivative of an area function with respect to its upper limit is the integrand evaluated there: $e^{-x^2}$. (There is no elementary antiderivative, and none is needed.)
 
-(b) Let $A(u) = \int_0^u \cos t\,dt$. The expression is $A(x^2)$, so the chain rule gives $A'(x^2)\cdot 2x = \cos(x^2)\cdot 2x$. Check: the integral is $\sin(x^2)$, whose derivative is the same.
+(b) Let $`A(u) = \int_0^u \cos t\,dt`$. The expression is $A(x^2)$, so the chain rule gives $A'(x^2)\cdot 2x = \cos(x^2)\cdot 2x$. Check: the integral is $\sin(x^2)$, whose derivative is the same.
 
-(c) $\int_1^4 \sqrt x\,dx = \left[\frac23 x^{3/2}\right]_1^4 = \frac23(8 - 1) = \frac{14}{3}$. And $\int_0^3 (x-1)\,dx = \left[\frac{x^2}{2} - x\right]_0^3 = \frac92 - 3 = \frac32$.
+(c) $`\int_1^4 \sqrt x\,dx = \left[\frac23 x^{3/2}\right]_1^4 = \frac23(8 - 1) = \frac{14}{3}`$. And $`\int_0^3 (x-1)\,dx = \left[\frac{x^2}{2} - x\right]_0^3 = \frac92 - 3 = \frac32`$.
 
 (d) The graph of $x - 1$ is below the axis on $[0, 1]$ (a triangle of area $\frac12$) and above it on $[1, 3]$ (a triangle of area $2$). The signed integral is $-\frac12 + 2 = \frac32$, while the unsigned area is $\frac12 + 2 = \frac52$. The part below the axis counts negative in the integral and positive in the total area.
 
@@ -95,7 +95,9 @@ print("(d) unsigned area:", unsigned, "| numeric:", quad(lambda s: abs(s - 1), 0
 
 The curves cross where $x^2 = 8 - x^2$, that is $x^2 = 4$, at $x = -2$ and $x = 2$. At $x = 0$ the curve $8 - x^2$ is at $8$ and $x^2$ is at $0$, so $8 - x^2$ is on top between the crossings:
 
-$$\int_{-2}^{2}\big((8 - x^2) - x^2\big)\,dx = \int_{-2}^{2}(8 - 2x^2)\,dx = \left[8x - \frac{2x^3}{3}\right]_{-2}^{2} = \left(16 - \frac{16}{3}\right)\cdot 2 = \frac{64}{3}.$$
+```math
+\int_{-2}^{2}\big((8 - x^2) - x^2\big)\,dx = \int_{-2}^{2}(8 - 2x^2)\,dx = \left[8x - \frac{2x^3}{3}\right]_{-2}^{2} = \left(16 - \frac{16}{3}\right)\cdot 2 = \frac{64}{3}.
+```
 
 ```python
 import sympy as sp
@@ -113,9 +115,9 @@ top curve at x = 0 is 8 - x^2: True
 
 ## 5. Average value and a volume
 
-(a) The area is $\int_0^2 3x^2\,dx = [x^3]_0^2 = 8$, so the average value is $\frac{8}{2} = 4$. Solving $3c^2 = 4$ gives $c = \frac{2}{\sqrt3} \approx 1.155$ (the positive root, which lies in $[0, 2]$).
+(a) The area is $`\int_0^2 3x^2\,dx = [x^3]_0^2 = 8`$, so the average value is $\frac{8}{2} = 4$. Solving $3c^2 = 4$ gives $c = \frac{2}{\sqrt3} \approx 1.155$ (the positive root, which lies in $[0, 2]$).
 
-(b) $V = \pi\int_1^4 \left(\frac1x\right)^2dx = \pi\left[-\frac1x\right]_1^4 = \pi\left(1 - \frac14\right) = \frac{3\pi}{4} \approx 2.356$. The sum of many thin discs agrees.
+(b) $`V = \pi\int_1^4 \left(\frac1x\right)^2dx = \pi\left[-\frac1x\right]_1^4 = \pi\left(1 - \frac14\right) = \frac{3\pi}{4} \approx 2.356`$. The sum of many thin discs agrees.
 
 ```python
 import numpy as np
@@ -138,11 +140,11 @@ sum of discs: 2.356194489960407 | close: True
 
 ## 6. Substitution
 
-(a) Let $u = x^3$, so $du = 3x^2\,dx$ and the integral is $\int e^u\,du = e^{x^3} + C$.
+(a) Let $u = x^3$, so $`du = 3x^2\,dx`$ and the integral is $`\int e^u\,du = e^{x^3} + C`$.
 
-(b) Let $u = \sin x$, so $du = \cos x\,dx$ and the integral is $\int u^3\,du = \frac{u^4}{4} + C = \frac{\sin^4 x}{4} + C$.
+(b) Let $u = \sin x$, so $`du = \cos x\,dx`$ and the integral is $`\int u^3\,du = \frac{u^4}{4} + C = \frac{\sin^4 x}{4} + C`$.
 
-(c) Let $u = x^2 + 1$, so $x\,dx = \frac{du}{2}$. The limits become $u = 1$ (at $x = 0$) and $u = 2$ (at $x = 1$): $\frac12\int_1^2 u^{-2}\,du = \frac12\left[-\frac1u\right]_1^2 = \frac12\left(1 - \frac12\right) = \frac14$.
+(c) Let $u = x^2 + 1$, so $`x\,dx = \frac{du}{2}`$. The limits become $u = 1$ (at $x = 0$) and $u = 2$ (at $x = 1$): $`\frac12\int_1^2 u^{-2}\,du = \frac12\left[-\frac1u\right]_1^2 = \frac12\left(1 - \frac12\right) = \frac14`$.
 
 ```python
 import sympy as sp
@@ -162,9 +164,9 @@ print("(c) in x:", sp.integrate(x / (x**2 + 1)**2, (x, 0, 1)), "| in u, limits 1
 
 ## 7. Integration by parts
 
-(a) First pass: $u = x^2$, $dv = e^x\,dx$, so $du = 2x\,dx$ and $v = e^x$: $\int x^2e^x\,dx = x^2e^x - 2\int xe^x\,dx$. The remaining integral is the README example, $\int xe^x\,dx = (x-1)e^x$ (a second pass with $u = x$). So the answer is $x^2e^x - 2(x-1)e^x + C = (x^2 - 2x + 2)e^x + C$.
+(a) First pass: $u = x^2$, $`dv = e^x\,dx`$, so $`du = 2x\,dx`$ and $v = e^x$: $`\int x^2e^x\,dx = x^2e^x - 2\int xe^x\,dx`$. The remaining integral is the README example, $`\int xe^x\,dx = (x-1)e^x`$ (a second pass with $u = x$). So the answer is $x^2e^x - 2(x-1)e^x + C = (x^2 - 2x + 2)e^x + C$.
 
-(b) With $u = x$, $dv = \sin x\,dx$, $v = -\cos x$: $\int x\sin x\,dx = -x\cos x + \int\cos x\,dx = -x\cos x + \sin x$. Then $[-x\cos x + \sin x]_0^\pi = (\pi + 0) - (0 + 0) = \pi$.
+(b) With $u = x$, $`dv = \sin x\,dx`$, $v = -\cos x$: $`\int x\sin x\,dx = -x\cos x + \int\cos x\,dx = -x\cos x + \sin x`$. Then $`[-x\cos x + \sin x]_0^\pi = (\pi + 0) - (0 + 0) = \pi`$.
 
 ```python
 import sympy as sp
@@ -184,11 +186,11 @@ print("(b)", sp.integrate(x * sp.sin(x), (x, 0, sp.pi)), "| antiderivative:", sp
 
 (a) $p = 3 > 1$, so it converges: $\frac{1}{p - 1} = \frac12$.
 
-(b) $\int_0^b 3e^{-3x}\,dx = 1 - e^{-3b} \to 1$. It converges to $1$ (this is the exponential density with $\lambda = 3$).
+(b) $`\int_0^b 3e^{-3x}\,dx = 1 - e^{-3b} \to 1`$. It converges to $1$ (this is the exponential density with $\lambda = 3$).
 
-(c) $p = \frac12 < 1$, so it diverges. Directly, $\int_1^b x^{-1/2}\,dx = 2\sqrt b - 2$, which grows without bound (about $1998$ already at $b = 10^6$).
+(c) $p = \frac12 < 1$, so it diverges. Directly, $`\int_1^b x^{-1/2}\,dx = 2\sqrt b - 2`$, which grows without bound (about $1998$ already at $b = 10^6$).
 
-(d) By parts, $\int xe^{-x}\,dx = -xe^{-x} - e^{-x}$, so $\int_0^b xe^{-x}\,dx = 1 - (b + 1)e^{-b}$. Since $(b+1)e^{-b} \to 0$ (the exponential beats every power), the value is $1$.
+(d) By parts, $`\int xe^{-x}\,dx = -xe^{-x} - e^{-x}`$, so $`\int_0^b xe^{-x}\,dx = 1 - (b + 1)e^{-b}`$. Since $(b+1)e^{-b} \to 0$ (the exponential beats every power), the value is $1$.
 
 ```python
 import numpy as np
@@ -212,9 +214,9 @@ print("(c) integral from 1 to b:", sp.simplify(sp.integrate(1 / sp.sqrt(x), (x, 
 
 ## 9. A density
 
-(a) The total area is $c\int_0^1 (1 - x^2)\,dx = c\left(1 - \frac13\right) = \frac{2c}{3}$, so $c = \frac32$. Then $E[X] = \frac32\int_0^1 (x - x^3)\,dx = \frac32\left(\frac12 - \frac14\right) = \frac38$, and $P(X \le \tfrac12) = \frac32\left[x - \frac{x^3}{3}\right]_0^{1/2} = \frac32\cdot\frac{11}{24} = \frac{11}{16}$. Since $f$ is larger near $0$, a mean below $\frac12$ and a probability above $\frac12$ for the left half make sense.
+(a) The total area is $`c\int_0^1 (1 - x^2)\,dx = c\left(1 - \frac13\right) = \frac{2c}{3}`$, so $c = \frac32$. Then $`E[X] = \frac32\int_0^1 (x - x^3)\,dx = \frac32\left(\frac12 - \frac14\right) = \frac38`$, and $`P(X \le \tfrac12) = \frac32\left[x - \frac{x^3}{3}\right]_0^{1/2} = \frac32\cdot\frac{11}{24} = \frac{11}{16}`$. Since $f$ is larger near $0$, a mean below $\frac12$ and a probability above $\frac12$ for the left half make sense.
 
-(b) $\int_0^b \lambda e^{-\lambda x}\,dx = 1 - e^{-\lambda b} \to 1$, so the total area is $1$. By parts and a limit, $E[X] = \int_0^\infty x\lambda e^{-\lambda x}\,dx = \frac1\lambda$. The probability is the area up to $a$: $P(X \le a) = 1 - e^{-\lambda a}$, which is the CDF (and its derivative $\lambda e^{-\lambda a}$ is the density, as Part 1 of the fundamental theorem says).
+(b) $`\int_0^b \lambda e^{-\lambda x}\,dx = 1 - e^{-\lambda b} \to 1`$, so the total area is $1$. By parts and a limit, $`E[X] = \int_0^\infty x\lambda e^{-\lambda x}\,dx = \frac1\lambda`$. The probability is the area up to $a$: $P(X \le a) = 1 - e^{-\lambda a}$, which is the CDF (and its derivative $\lambda e^{-\lambda a}$ is the density, as Part 1 of the fundamental theorem says).
 
 ```python
 import numpy as np
@@ -240,9 +242,9 @@ numeric check, lambda = 2: total 0.9999999999999999 mean 0.4999999999999997
 
 ## 10. Numerical rules in code
 
-(a) and (b) The trapezoid error falls by a factor close to $4$ each time $n$ doubles, since it is proportional to $h^2$. Simpson's error falls by a factor close to $16$, since it is proportional to $h^4$. The first Simpson ratio is a little above $16$ because $n$ is still small, so the check uses a tolerance of $10\%$.
+(a) and (b) The trapezoid error falls by a factor close to $4$ each time $n$ doubles, since it is proportional to $h^2$. Simpson's error falls by a factor close to $16$, since it is proportional to $h^4$. The first Simpson ratio is a little above $16$ because $n$ is still small, so the check uses a tolerance of $`10\%`$.
 
-(c) `quad` returns the value together with an estimate of its own error, far smaller than anything the fixed-$n$ rules reach here. Always compare floats with `np.isclose`, never with `==`.
+(c) `quad` returns the value together with an estimate of its own error, far smaller than anything the fixed-$`n`$ rules reach here. Always compare floats with `np.isclose`, never with `==`.
 
 ```python
 import numpy as np

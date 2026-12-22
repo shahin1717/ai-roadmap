@@ -6,7 +6,7 @@ Titles, authors, chapter pointers, and free links only. Items marked *(library)*
 
 | Source | Where to look | Covers |
 |---|---|---|
-| Deisenroth, Faisal & Ong, *Mathematics for Machine Learning* ([free PDF](https://mml-book.com)) | Ch. 4.5 (Singular Value Decomposition); Ch. 4.6 (Matrix Approximation) | The SVD and its geometry, the rank-$k$ approximation, and why it is the best one, with ML in mind |
+| Deisenroth, Faisal & Ong, *Mathematics for Machine Learning* ([free PDF](https://mml-book.com)) | Ch. 4.5 (Singular Value Decomposition); Ch. 4.6 (Matrix Approximation) | The SVD and its geometry, the rank-$`k`$ approximation, and why it is the best one, with ML in mind |
 | Strang, *Introduction to Linear Algebra*, 5th ed. *(library)* | Ch. 7.1 (Image Processing by Linear Algebra); Ch. 7.2 (Bases and Matrices in the SVD); Ch. 7.3 (Principal Component Analysis (PCA by the SVD)); Ch. 7.4 (The Geometry of the SVD) | Low-rank images, the four subspaces from the SVD, PCA, the rotate-stretch-rotate picture, and the pseudoinverse |
 | Strang, *Introduction to Linear Algebra*, 6th ed. *(library)* | Ch. 7.1 (Singular Values and Singular Vectors); Ch. 7.2 (Image Processing by Linear Algebra); Ch. 7.3 (Principal Component Analysis (PCA by the SVD)); Ch. 4.5 (The Pseudoinverse of a Matrix) | The newer edition, with the pseudoinverse in its own section |
 | Strang, *Linear Algebra and Learning from Data* *(library)* | Part I, Section I.8 (Singular Values and Singular Vectors in the SVD); Section I.9 (Principal Components and the Best Low Rank Matrix); Part III, Section III.3 (Rapidly Decaying Singular Values) | A short account aimed at machine learning, including the best low-rank matrix |

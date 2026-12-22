@@ -60,7 +60,7 @@ flowchart LR
 |---|---|
 | $\mathbf{v} \perp \mathbf{w}$ | $\mathbf{v}$ and $\mathbf{w}$ are orthogonal: $\mathbf{v}\cdot\mathbf{w} = 0$ |
 | $V^\perp$ | the **orthogonal complement** of a subspace $V$: all vectors perpendicular to every vector in $V$ (read "V perp") |
-| $\mathbf{q}_1, \mathbf{q}_2, \dots$ | orthonormal vectors: perpendicular to each other and each of length $1$ |
+| $`\mathbf{q}_1, \mathbf{q}_2, \dots`$ | orthonormal vectors: perpendicular to each other and each of length $1$ |
 | $Q$ | a matrix whose columns are orthonormal, so $Q^\top Q = I$ |
 | $R$ | an upper triangular matrix, in the factorization $A = QR$ |
 
@@ -68,17 +68,17 @@ flowchart LR
 
 Two vectors are **orthogonal** (perpendicular) when their dot product is $0$. For example, $(3,4)\cdot(-4,3) = -12 + 12 = 0$. The zero vector is orthogonal to everything. Orthogonal vectors obey Pythagoras, and in fact only they do. Expanding the squared length of a sum gives
 
-$$
+```math
 \|\mathbf{v} + \mathbf{w}\|^2 = \|\mathbf{v}\|^2 + 2\,\mathbf{v}\cdot\mathbf{w} + \|\mathbf{w}\|^2,
-$$
+```
 
-so $\|\mathbf{v} + \mathbf{w}\|^2 = \|\mathbf{v}\|^2 + \|\mathbf{w}\|^2$ exactly when $\mathbf{v}\cdot\mathbf{w} = 0$. Check with the example: $\mathbf{v} + \mathbf{w} = (-1, 7)$ has squared length $50$, and $25 + 25 = 50$.
+so $`\|\mathbf{v} + \mathbf{w}\|^2 = \|\mathbf{v}\|^2 + \|\mathbf{w}\|^2`$ exactly when $\mathbf{v}\cdot\mathbf{w} = 0$. Check with the example: $\mathbf{v} + \mathbf{w} = (-1, 7)$ has squared length $50$, and $25 + 25 = 50$.
 
 **Orthogonal subspaces.** Two subspaces $V$ and $W$ are orthogonal if **every** vector in $V$ is orthogonal to **every** vector in $W$. The $xy$-plane and the $z$-axis in $\mathbb{R}^3$ are orthogonal. Two planes through the origin in $\mathbb{R}^3$ never are, because they meet in a line, and a nonzero vector on that line would have to be orthogonal to itself. Orthogonal subspaces can share only the zero vector.
 
 **The four subspaces come in perpendicular pairs.** Here is the proof, and it is short.
 
-- **Row space $\perp$ nullspace.** If $A\mathbf{x} = \mathbf{0}$, then each row of $A$ has dot product $0$ with $\mathbf{x}$. A vector in the row space is a combination $c_1\,\text{row}_1 + c_2\,\text{row}_2 + \dots$, so its dot product with $\mathbf{x}$ is $c_1\cdot 0 + c_2\cdot 0 + \dots = 0$.
+- **Row space $\perp$ nullspace.** If $A\mathbf{x} = \mathbf{0}$, then each row of $A$ has dot product $0$ with $\mathbf{x}$. A vector in the row space is a combination $`c_1\,\text{row}_1 + c_2\,\text{row}_2 + \dots`$, so its dot product with $\mathbf{x}$ is $c_1\cdot 0 + c_2\cdot 0 + \dots = 0$.
 - **Column space $\perp$ left nullspace.** If $\mathbf{y}^\top A = \mathbf{0}$, then $\mathbf{y}$ has dot product $0$ with every column of $A$, and so with every combination of the columns.
 
 **Orthogonal complements.** The **orthogonal complement** $V^\perp$ of a subspace $V$ is the set of all vectors orthogonal to every vector in $V$. It is a subspace, and for $V$ inside $\mathbb{R}^n$,
@@ -91,13 +91,13 @@ For example, if $V$ is the $z$-axis in $\mathbb{R}^3$, then $V^\perp$ is the $xy
 
 > The nullspace is **exactly** the orthogonal complement of the row space, and the left nullspace is exactly the orthogonal complement of the column space.
 
-Why "exactly"? Suppose $\mathbf{x}$ is orthogonal to the whole row space. Then it is orthogonal to each row, so every row gives $\text{row}_i\cdot\mathbf{x} = 0$, which is the statement $A\mathbf{x} = \mathbf{0}$. So $\mathbf{x}$ is in the nullspace. (The dimensions agree too: $r + (n - r) = n$.) The consequence is a clean splitting: every $\mathbf{x}$ in $\mathbb{R}^n$ is a sum of a row-space part and a nullspace part, $\mathbf{x} = \mathbf{x}_r + \mathbf{x}_n$, and every $\mathbf{b}$ in $\mathbb{R}^m$ is a sum of a column-space part and a left-nullspace part.
+Why "exactly"? Suppose $\mathbf{x}$ is orthogonal to the whole row space. Then it is orthogonal to each row, so every row gives $`\text{row}_i\cdot\mathbf{x} = 0`$, which is the statement $A\mathbf{x} = \mathbf{0}$. So $\mathbf{x}$ is in the nullspace. (The dimensions agree too: $r + (n - r) = n$.) The consequence is a clean splitting: every $\mathbf{x}$ in $\mathbb{R}^n$ is a sum of a row-space part and a nullspace part, $`\mathbf{x} = \mathbf{x}_r + \mathbf{x}_n`$, and every $\mathbf{b}$ in $\mathbb{R}^m$ is a sum of a column-space part and a left-nullspace part.
 
 ![Two panels. Left: R to the n split into a row space and a perpendicular nullspace, with a vector as the sum of its two parts. Right: R to the m split into a column space and a perpendicular left nullspace.](assets/orthogonal-subspaces.png)
 
 *Each space splits into a pair of perpendicular subspaces whose dimensions add up to the dimension of the whole space. A vector is the sum of its two perpendicular parts.*
 
-A small example. Take the $2 \times 3$ matrix $B$ with rows $(1,1,1)$ and $(1,2,3)$. Its row space is a plane in $\mathbb{R}^3$, and its nullspace is the line through $(1,-2,1)$. Check: $(1,1,1)\cdot(1,-2,1) = 0$ and $(1,2,3)\cdot(1,-2,1) = 1 - 4 + 3 = 0$. The vector $\mathbf{x} = (2, 0, 1)$ splits as $\mathbf{x}_r = (1.5, 1, 0.5)$ in the row space (it equals $2\,(1,1,1) - 0.5\,(1,2,3)$) plus $\mathbf{x}_n = (0.5, -1, 0.5)$ in the nullspace, and the two parts are orthogonal: $0.75 - 1 + 0.25 = 0$. How to find such a split is the subject of the [next topic](../projections-and-least-squares/README.md).
+A small example. Take the $2 \times 3$ matrix $B$ with rows $(1,1,1)$ and $(1,2,3)$. Its row space is a plane in $\mathbb{R}^3$, and its nullspace is the line through $(1,-2,1)$. Check: $(1,1,1)\cdot(1,-2,1) = 0$ and $(1,2,3)\cdot(1,-2,1) = 1 - 4 + 3 = 0$. The vector $\mathbf{x} = (2, 0, 1)$ splits as $`\mathbf{x}_r = (1.5, 1, 0.5)`$ in the row space (it equals $`2\,(1,1,1) - 0.5\,(1,2,3)`$) plus $`\mathbf{x}_n = (0.5, -1, 0.5)`$ in the nullspace, and the two parts are orthogonal: $0.75 - 1 + 0.25 = 0$. How to find such a split is the subject of the [next topic](../projections-and-least-squares/README.md).
 
 **Check yourself**
 
@@ -114,8 +114,8 @@ A small example. Take the $2 \times 3$ matrix $B$ with rows $(1,1,1)$ and $(1,2,
 
 ### 2. Orthonormal bases and orthogonal matrices
 
-Vectors $\mathbf{q}_1, \dots, \mathbf{q}_k$ are **orthonormal** if they are perpendicular to each other and each has length $1$:
-$\mathbf{q}_i\cdot\mathbf{q}_j = 0$ for $i \ne j$, and $\mathbf{q}_i\cdot\mathbf{q}_i = 1$. Put them as the columns of a matrix $Q$. The entries of $Q^\top Q$ are exactly these dot products, so
+Vectors $`\mathbf{q}_1, \dots, \mathbf{q}_k`$ are **orthonormal** if they are perpendicular to each other and each has length $1$:
+$`\mathbf{q}_i\cdot\mathbf{q}_j = 0`$ for $i \ne j$, and $`\mathbf{q}_i\cdot\mathbf{q}_i = 1`$. Put them as the columns of a matrix $Q$. The entries of $Q^\top Q$ are exactly these dot products, so
 
 $$
 Q^\top Q = I.
@@ -123,13 +123,13 @@ $$
 
 Orthonormal vectors are automatically independent, so $k$ of them in $\mathbb{R}^k$ form an **orthonormal basis**.
 
-**Coordinates become dot products.** In a general basis, finding the coordinates of $\mathbf{v}$ meant solving a system. In an orthonormal basis it is one dot product each. If $\mathbf{v} = c_1\mathbf{q}_1 + \dots + c_n\mathbf{q}_n$, take the dot product with $\mathbf{q}_i$: every term vanishes except $c_i\,\mathbf{q}_i\cdot\mathbf{q}_i = c_i$. So
+**Coordinates become dot products.** In a general basis, finding the coordinates of $\mathbf{v}$ meant solving a system. In an orthonormal basis it is one dot product each. If $`\mathbf{v} = c_1\mathbf{q}_1 + \dots + c_n\mathbf{q}_n`$, take the dot product with $`\mathbf{q}_i`$: every term vanishes except $`c_i\,\mathbf{q}_i\cdot\mathbf{q}_i = c_i`$. So
 
-$$
+```math
 c_i = \mathbf{q}_i \cdot \mathbf{v}, \qquad \mathbf{v} = (\mathbf{q}_1\cdot\mathbf{v})\,\mathbf{q}_1 + \dots + (\mathbf{q}_n\cdot\mathbf{v})\,\mathbf{q}_n.
-$$
+```
 
-Example: $\mathbf{q}_1 = (0.6, 0.8)$ and $\mathbf{q}_2 = (-0.8, 0.6)$ are orthonormal ($0.6\cdot(-0.8) + 0.8\cdot0.6 = 0$, and $0.36 + 0.64 = 1$). For $\mathbf{v} = (7, 1)$: $c_1 = 4.2 + 0.8 = 5$ and $c_2 = -5.6 + 0.6 = -5$. Check: $5\,(0.6, 0.8) - 5\,(-0.8, 0.6) = (3 + 4,\ 4 - 3) = (7, 1)$.
+Example: $`\mathbf{q}_1 = (0.6, 0.8)`$ and $`\mathbf{q}_2 = (-0.8, 0.6)`$ are orthonormal ($0.6\cdot(-0.8) + 0.8\cdot0.6 = 0$, and $0.36 + 0.64 = 1$). For $\mathbf{v} = (7, 1)$: $c_1 = 4.2 + 0.8 = 5$ and $c_2 = -5.6 + 0.6 = -5$. Check: $`5\,(0.6, 0.8) - 5\,(-0.8, 0.6) = (3 + 4,\ 4 - 3) = (7, 1)`$.
 
 **Orthogonal matrices.** A **square** matrix $Q$ with orthonormal columns is called an **orthogonal matrix**. Then $Q^\top Q = I$ says that the transpose is the inverse:
 
@@ -139,11 +139,11 @@ $$
 
 Inverting such a matrix costs nothing: just transpose it. And $Q$ preserves length and angle, because for any $\mathbf{x}$ and $\mathbf{y}$,
 
-$$
+```math
 (Q\mathbf{x})\cdot(Q\mathbf{y}) = \mathbf{x}^\top Q^\top Q\,\mathbf{y} = \mathbf{x}\cdot\mathbf{y}.
-$$
+```
 
-Taking $\mathbf{y} = \mathbf{x}$ gives $\|Q\mathbf{x}\| = \|\mathbf{x}\|$, and equal dot products with equal lengths mean equal angles. Examples:
+Taking $\mathbf{y} = \mathbf{x}$ gives $`\|Q\mathbf{x}\| = \|\mathbf{x}\|`$, and equal dot products with equal lengths mean equal angles. Examples:
 
 - A **rotation** by angle $\theta$:
 ```math
@@ -170,13 +170,13 @@ The product of two orthogonal matrices is orthogonal: $(Q_1Q_2)^\top(Q_1Q_2) = Q
 
 ### 3. The Gram-Schmidt process and QR
 
-Suppose you have independent vectors $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ that are not perpendicular. **Gram-Schmidt** produces orthonormal $\mathbf{q}_1, \mathbf{q}_2, \mathbf{q}_3$ that span the same space, one vector at a time:
+Suppose you have independent vectors $`\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3`$ that are not perpendicular. **Gram-Schmidt** produces orthonormal $`\mathbf{q}_1, \mathbf{q}_2, \mathbf{q}_3`$ that span the same space, one vector at a time:
 
-1. $\mathbf{q}_1$ is $\mathbf{a}_1$ scaled to length $1$.
-2. Take $\mathbf{a}_2$ and subtract its part along $\mathbf{q}_1$, which is $(\mathbf{q}_1\cdot\mathbf{a}_2)\,\mathbf{q}_1$. What is left is perpendicular to $\mathbf{q}_1$. Scale it to length $1$ to get $\mathbf{q}_2$.
-3. Take $\mathbf{a}_3$ and subtract its parts along $\mathbf{q}_1$ **and** $\mathbf{q}_2$. Scale what is left to get $\mathbf{q}_3$.
+1. $`\mathbf{q}_1`$ is $`\mathbf{a}_1`$ scaled to length $1$.
+2. Take $`\mathbf{a}_2`$ and subtract its part along $`\mathbf{q}_1`$, which is $`(\mathbf{q}_1\cdot\mathbf{a}_2)\,\mathbf{q}_1`$. What is left is perpendicular to $`\mathbf{q}_1`$. Scale it to length $1$ to get $`\mathbf{q}_2`$.
+3. Take $`\mathbf{a}_3`$ and subtract its parts along $`\mathbf{q}_1`$ **and** $`\mathbf{q}_2`$. Scale what is left to get $`\mathbf{q}_3`$.
 
-In general: for each $j$, subtract from $\mathbf{a}_j$ its component along every $\mathbf{q}$ already found, then normalize.
+In general: for each $j$, subtract from $`\mathbf{a}_j`$ its component along every $\mathbf{q}$ already found, then normalize.
 
 ```text
 for j = 1 to n:
@@ -190,25 +190,25 @@ for j = 1 to n:
 
 ![Two arrows a1 and a2, the part of a2 along the unit vector q1, and the perpendicular left-over piece.](assets/gram-schmidt-step.png)
 
-*One step: the green piece is the part of $\mathbf{a}_2$ along $\mathbf{q}_1$. Subtracting it leaves the red piece, perpendicular to $\mathbf{q}_1$.*
+*One step: the green piece is the part of $`\mathbf{a}_2`$ along $`\mathbf{q}_1`$. Subtracting it leaves the red piece, perpendicular to $`\mathbf{q}_1`$.*
 
-**A worked example.** Take $\mathbf{a}_1 = (1,1,0)$, $\mathbf{a}_2 = (1,0,1)$, $\mathbf{a}_3 = (0,1,1)$.
+**A worked example.** Take $`\mathbf{a}_1 = (1,1,0)`$, $`\mathbf{a}_2 = (1,0,1)`$, $`\mathbf{a}_3 = (0,1,1)`$.
 
-- $\mathbf{q}_1 = (1,1,0)/\sqrt2 \approx (0.707, 0.707, 0)$.
-- $\mathbf{q}_1\cdot\mathbf{a}_2 = 1/\sqrt2$. Subtract: $(1,0,1) - \tfrac{1}{\sqrt2}\mathbf{q}_1 = (1,0,1) - (\tfrac12,\tfrac12,0) = (\tfrac12,-\tfrac12,1)$. Its length is $\sqrt{1.5} \approx 1.225$, so $\mathbf{q}_2 = (1,-1,2)/\sqrt6 \approx (0.408,-0.408,0.816)$.
-- $\mathbf{q}_1\cdot\mathbf{a}_3 = 1/\sqrt2$ and $\mathbf{q}_2\cdot\mathbf{a}_3 = 1/\sqrt6$. Subtract both: $(0,1,1) - (\tfrac12,\tfrac12,0) - \tfrac16(1,-1,2) = (-\tfrac23,\tfrac23,\tfrac23)$. Its length is $2/\sqrt3 \approx 1.155$, so $\mathbf{q}_3 = (-1,1,1)/\sqrt3$.
+- $`\mathbf{q}_1 = (1,1,0)/\sqrt2 \approx (0.707, 0.707, 0)`$.
+- $`\mathbf{q}_1\cdot\mathbf{a}_2 = 1/\sqrt2`$. Subtract: $`(1,0,1) - \tfrac{1}{\sqrt2}\mathbf{q}_1 = (1,0,1) - (\tfrac12,\tfrac12,0) = (\tfrac12,-\tfrac12,1)`$. Its length is $\sqrt{1.5} \approx 1.225$, so $`\mathbf{q}_2 = (1,-1,2)/\sqrt6 \approx (0.408,-0.408,0.816)`$.
+- $`\mathbf{q}_1\cdot\mathbf{a}_3 = 1/\sqrt2`$ and $`\mathbf{q}_2\cdot\mathbf{a}_3 = 1/\sqrt6`$. Subtract both: $(0,1,1) - (\tfrac12,\tfrac12,0) - \tfrac16(1,-1,2) = (-\tfrac23,\tfrac23,\tfrac23)$. Its length is $2/\sqrt3 \approx 1.155$, so $`\mathbf{q}_3 = (-1,1,1)/\sqrt3`$.
 
-Check: $\mathbf{q}_2\cdot\mathbf{q}_3 = (-1 - 1 + 2)/\sqrt{18} = 0$ and $\mathbf{q}_1\cdot\mathbf{q}_3 = (-1 + 1 + 0)/\sqrt6 = 0$.
+Check: $`\mathbf{q}_2\cdot\mathbf{q}_3 = (-1 - 1 + 2)/\sqrt{18} = 0`$ and $`\mathbf{q}_1\cdot\mathbf{q}_3 = (-1 + 1 + 0)/\sqrt6 = 0`$.
 
-**What if the input is dependent?** If $\mathbf{a}_3$ were a combination of $\mathbf{a}_1$ and $\mathbf{a}_2$, subtracting its components along $\mathbf{q}_1$ and $\mathbf{q}_2$ would leave **the zero vector**, which cannot be scaled to length $1$. A zero vector in the process is the signal that the columns are dependent.
+**What if the input is dependent?** If $`\mathbf{a}_3`$ were a combination of $`\mathbf{a}_1`$ and $`\mathbf{a}_2`$, subtracting its components along $`\mathbf{q}_1`$ and $`\mathbf{q}_2`$ would leave **the zero vector**, which cannot be scaled to length $1$. A zero vector in the process is the signal that the columns are dependent.
 
-**The QR factorization.** Every number we computed has a home. Since $\mathbf{a}_j$ equals its parts along $\mathbf{q}_1, \dots, \mathbf{q}_j$, it is a combination of only the first $j$ of the $\mathbf{q}$'s:
+**The QR factorization.** Every number we computed has a home. Since $`\mathbf{a}_j`$ equals its parts along $`\mathbf{q}_1, \dots, \mathbf{q}_j`$, it is a combination of only the first $j$ of the $`\mathbf{q}`$'s:
 
 $$
 A = QR, \qquad r_{ij} = \mathbf{q}_i\cdot\mathbf{a}_j \ \ (i < j), \qquad r_{jj} = \text{the length of what was left}.
 $$
 
-$Q$ has orthonormal columns, and $R$ is **upper triangular** (the entry $r_{ij}$ is zero for $i > j$, since $\mathbf{a}_j$ never involves later $\mathbf{q}$'s). For the example,
+$Q$ has orthonormal columns, and $R$ is **upper triangular** (the entry $r_{ij}$ is zero for $i > j$, since $`\mathbf{a}_j`$ never involves later $`\mathbf{q}`$'s). For the example,
 
 ```math
 R = \begin{bmatrix} \sqrt2 & 1/\sqrt2 & 1/\sqrt2 \\ 0 & \sqrt{3/2} & 1/\sqrt6 \\ 0 & 0 & 2/\sqrt3 \end{bmatrix}
@@ -217,18 +217,18 @@ R = \begin{bmatrix} \sqrt2 & 1/\sqrt2 & 1/\sqrt2 \\ 0 & \sqrt{3/2} & 1/\sqrt6 \\
 
 **Why QR matters.** To solve $A\mathbf{x} = \mathbf{b}$ with $A = QR$, multiply by $Q^\top$: since $Q^\top Q = I$, the system becomes $R\mathbf{x} = Q^\top\mathbf{b}$, which back substitution solves. No elimination is needed, and no inverse is formed. For a tall $A$ with more rows than columns, the same recipe gives the best-fit answer, and $QQ^\top\mathbf{b}$ is the closest point to $\mathbf{b}$ in the column space (the next topic explains both).
 
-**Classical versus modified.** The steps above are the *classical* Gram-Schmidt process. In exact arithmetic it is perfect, but computers round every number. When the input columns are nearly dependent, small rounding errors in each subtraction add up, and the computed $\mathbf{q}$'s can stop being perpendicular. The **modified** version subtracts each component from all the remaining vectors immediately, and loses far less accuracy. In practice, libraries use **Householder QR**, built from reflections, which stays orthogonal to within rounding error. That is what `numpy.linalg.qr` runs. The notebook shows the difference on a hard example.
+**Classical versus modified.** The steps above are the *classical* Gram-Schmidt process. In exact arithmetic it is perfect, but computers round every number. When the input columns are nearly dependent, small rounding errors in each subtraction add up, and the computed $`\mathbf{q}`$'s can stop being perpendicular. The **modified** version subtracts each component from all the remaining vectors immediately, and loses far less accuracy. In practice, libraries use **Householder QR**, built from reflections, which stays orthogonal to within rounding error. That is what `numpy.linalg.qr` runs. The notebook shows the difference on a hard example.
 
 **Check yourself**
 
-1. Run Gram-Schmidt on $\mathbf{a}_1 = (3,4)$ and $\mathbf{a}_2 = (1,7)$. Give $\mathbf{q}_1$, $\mathbf{q}_2$, and the diagonal of $R$.
-2. What happens in Gram-Schmidt if $\mathbf{a}_2 = 2\mathbf{a}_1$?
+1. Run Gram-Schmidt on $`\mathbf{a}_1 = (3,4)`$ and $`\mathbf{a}_2 = (1,7)`$. Give $`\mathbf{q}_1`$, $`\mathbf{q}_2`$, and the diagonal of $R$.
+2. What happens in Gram-Schmidt if $`\mathbf{a}_2 = 2\mathbf{a}_1`$?
 
 <details>
 <summary>Answers</summary>
 
-1. $\mathbf{q}_1 = (0.6, 0.8)$. Then $\mathbf{q}_1\cdot\mathbf{a}_2 = 0.6 + 5.6 = 6.2$, and $\mathbf{a}_2 - 6.2\,\mathbf{q}_1 = (1 - 3.72,\ 7 - 4.96) = (-2.72, 2.04)$, of length $3.4$, so $\mathbf{q}_2 = (-0.8, 0.6)$. The diagonal of $R$ is $5$ and $3.4$.
-2. The part of $\mathbf{a}_2$ along $\mathbf{q}_1$ is all of $\mathbf{a}_2$, so the left-over is the zero vector. The columns are dependent, and the process cannot continue.
+1. $`\mathbf{q}_1 = (0.6, 0.8)`$. Then $`\mathbf{q}_1\cdot\mathbf{a}_2 = 0.6 + 5.6 = 6.2`$, and $`\mathbf{a}_2 - 6.2\,\mathbf{q}_1 = (1 - 3.72,\ 7 - 4.96) = (-2.72, 2.04)`$, of length $3.4$, so $`\mathbf{q}_2 = (-0.8, 0.6)`$. The diagonal of $R$ is $5$ and $3.4$.
+2. The part of $`\mathbf{a}_2`$ along $`\mathbf{q}_1`$ is all of $`\mathbf{a}_2`$, so the left-over is the zero vector. The columns are dependent, and the process cannot continue.
 
 </details>
 
@@ -334,8 +334,8 @@ True True
 ## Common mistakes
 
 - **Treating "orthogonal" and "orthonormal" as the same.** Orthogonal means perpendicular. Orthonormal also demands length $1$. A matrix with orthogonal columns of different lengths is *not* an orthogonal matrix.
-- **Forgetting to subtract the components along *all* earlier vectors.** In step 3 of Gram-Schmidt, subtract the parts along both $\mathbf{q}_1$ and $\mathbf{q}_2$.
-- **Using the unnormalized vector in the dot product.** The formula $(\mathbf{q}_1\cdot\mathbf{a}_2)\,\mathbf{q}_1$ needs $\mathbf{q}_1$ to have length $1$. Normalize before you subtract.
+- **Forgetting to subtract the components along *all* earlier vectors.** In step 3 of Gram-Schmidt, subtract the parts along both $`\mathbf{q}_1`$ and $`\mathbf{q}_2`$.
+- **Using the unnormalized vector in the dot product.** The formula $`(\mathbf{q}_1\cdot\mathbf{a}_2)\,\mathbf{q}_1`$ needs $`\mathbf{q}_1`$ to have length $1$. Normalize before you subtract.
 - **Expecting $QQ^\top = I$ for a non-square $Q$.** Only $Q^\top Q = I$ holds. $QQ^\top = I$ needs a square $Q$.
 - **Comparing floats with `==`.** After computing $Q^\top Q$ on a computer, the off-diagonal entries are tiny numbers like $10^{-17}$, not exactly $0$. Test with `np.allclose`.
 
@@ -347,7 +347,7 @@ True True
 
 ![Histograms of the cosine between two random vectors for dimensions 2, 10, 100, and 1000. The histogram gets narrower and taller near zero as the dimension grows.](assets/random-vectors-cosines.png)
 
-*The cosine of the angle between two random vectors, 5,000 pairs per dimension. The higher the dimension, the more the values bunch near $0$.*
+*The cosine of the angle between two random vectors, 5,000 pairs per dimension. The higher the dimension, the more the values bunch near $`0`$.*
 
 - **Rotations in modern models.** Rotation matrices, the orthogonal matrices described above, sit at the heart of rotary position embeddings in Transformers, which we only name here. See [Transformers](../../../deep-learning/transformers/README.md).
 - **QR is how libraries solve least squares.** Fitting a linear model by least squares can be done with QR instead of by forming and inverting a big matrix, and it is more accurate. See [projections and least squares](../projections-and-least-squares/README.md) and [linear regression](../../../machine-learning/linear-regression/README.md).

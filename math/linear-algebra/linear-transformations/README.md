@@ -65,10 +65,10 @@ flowchart LR
 |---|---|
 | $T:\mathbb{R}^n \to \mathbb{R}^m$ | a **transformation** (a function) that takes a vector with $n$ entries and returns a vector with $m$ entries |
 | $T(\mathbf{v})$ | the output of $T$ for the input $\mathbf{v}$, also called the **image** of $\mathbf{v}$ |
-| $\mathbf{e}_j$ | the $j$-th standard basis vector: a $1$ in position $j$ and $0$ elsewhere |
+| $`\mathbf{e}_j`$ | the $j$-th standard basis vector: a $1$ in position $j$ and $0$ elsewhere |
 | $\ker T$ | the **kernel** of $T$: all inputs that $T$ sends to $\mathbf{0}$ |
 | $\operatorname{range} T$ | the **range** of $T$: all outputs $T(\mathbf{v})$ |
-| $\mathcal{P}_3$ | the vector space of polynomials of degree at most 3 |
+| $`\mathcal{P}_3`$ | the vector space of polynomials of degree at most 3 |
 | $M$ | a matrix whose columns are a new basis, written in the old coordinates |
 | $B = M^{-1}AM$ | the matrix of the same transformation in the new basis; $A$ and $B$ are called **similar** |
 
@@ -82,9 +82,9 @@ Think of the plane as a sheet of graph paper. A transformation moves every point
 
 That picture has an exact form. A transformation $T$ is **linear** if it obeys two rules for all vectors $\mathbf{u}, \mathbf{v}$ and all numbers $c$:
 
-$$
+```math
 T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\,\mathbf{v}) = c\,T(\mathbf{v}).
-$$
+```
 
 In words: adding first and transforming, or transforming first and adding, give the same answer; and scaling first or transforming first give the same answer. The two rules combine into one that you will use constantly. Linear maps carry combinations to combinations:
 
@@ -92,18 +92,18 @@ $$
 T(c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k) = c_1T(\mathbf{v}_1) + \dots + c_kT(\mathbf{v}_k).
 $$
 
-Two consequences follow at once. Take $c = 0$ in the second rule: $T(\mathbf{0}) = T(0\cdot\mathbf{v}) = 0\cdot T(\mathbf{v}) = \mathbf{0}$, so **a linear map always sends the origin to the origin**. And a straight line $\mathbf{p} + t\mathbf{d}$ goes to the straight line $T(\mathbf{p}) + t\,T(\mathbf{d})$, which is why grid lines stay straight (the image is a line, or a single point if $T(\mathbf{d}) = \mathbf{0}$).
+Two consequences follow at once. Take $c = 0$ in the second rule: $T(\mathbf{0}) = T(0\cdot\mathbf{v}) = 0\cdot T(\mathbf{v}) = \mathbf{0}$, so **a linear map always sends the origin to the origin**. And a straight line $\mathbf{p} + t\mathbf{d}$ goes to the straight line $`T(\mathbf{p}) + t\,T(\mathbf{d})`$, which is why grid lines stay straight (the image is a line, or a single point if $T(\mathbf{d}) = \mathbf{0}$).
 
-**A numeric check.** Let $T(x, y) = (2x + y,\ x - 3y)$. Take $\mathbf{u} = (1, 2)$ and $\mathbf{v} = (3, -1)$. Then $T(\mathbf{u}) = (4, -5)$ and $T(\mathbf{v}) = (5, 6)$, so $T(\mathbf{u}) + T(\mathbf{v}) = (9, 1)$. Adding first: $\mathbf{u} + \mathbf{v} = (4, 1)$ and $T(4, 1) = (9, 1)$. The same. For scaling, $T(2\mathbf{u}) = T(2, 4) = (8, -10) = 2\,T(\mathbf{u})$. A few numbers are only evidence, not a proof. To prove linearity you check the rules for general $\mathbf{u}$, $\mathbf{v}$, $c$, and here the formula $T = $ "multiply by a matrix" does it (see below).
+**A numeric check.** Let $T(x, y) = (2x + y,\ x - 3y)$. Take $\mathbf{u} = (1, 2)$ and $\mathbf{v} = (3, -1)$. Then $T(\mathbf{u}) = (4, -5)$ and $T(\mathbf{v}) = (5, 6)$, so $T(\mathbf{u}) + T(\mathbf{v}) = (9, 1)$. Adding first: $\mathbf{u} + \mathbf{v} = (4, 1)$ and $T(4, 1) = (9, 1)$. The same. For scaling, $`T(2\mathbf{u}) = T(2, 4) = (8, -10) = 2\,T(\mathbf{u})`$. A few numbers are only evidence, not a proof. To prove linearity you check the rules for general $\mathbf{u}$, $\mathbf{v}$, $c$, and here the formula $`T =`$ "multiply by a matrix" does it (see below).
 
 **Non-examples.** One failure is enough to disqualify a rule.
 
 - **A shift** $T(\mathbf{v}) = \mathbf{v} + \mathbf{b}$ with $\mathbf{b} \ne \mathbf{0}$ moves the origin: $T(\mathbf{0}) = \mathbf{b} \ne \mathbf{0}$. The same goes for any rule that adds a constant. This is why the high-school "linear function" $y = 3x + 1$ is not linear in our sense: $T(0) = 1$. It is called **affine**, and section 5 shows how to handle it.
-- **Squaring the entries**, $T(x, y) = (x^2, y^2)$, passes $T(\mathbf{0}) = \mathbf{0}$ but fails scaling: $T(2, 2) = (4, 4)$ while $2\,T(1, 1) = (2, 2)$. So $T(\mathbf{0}) = \mathbf{0}$ is necessary, never sufficient.
+- **Squaring the entries**, $T(x, y) = (x^2, y^2)$, passes $T(\mathbf{0}) = \mathbf{0}$ but fails scaling: $T(2, 2) = (4, 4)$ while $`2\,T(1, 1) = (2, 2)`$. So $T(\mathbf{0}) = \mathbf{0}$ is necessary, never sufficient.
 
 **Every matrix is a linear map.** For a matrix $A$, define $T(\mathbf{v}) = A\mathbf{v}$. The rules $A(\mathbf{u} + \mathbf{v}) = A\mathbf{u} + A\mathbf{v}$ and $A(c\mathbf{v}) = cA\mathbf{v}$ are the distributive law of matrix algebra. The $T$ above is $A\mathbf{v}$ with $A$ having rows $(2, 1)$ and $(1, -3)$, so it was linear all along. Section 3 shows the converse: every linear map from $\mathbb{R}^n$ to $\mathbb{R}^m$ is a matrix.
 
-**Vectors that are not columns.** The two rules only need addition and scaling, so they work in any vector space. Let $\mathcal{P}_3$ be the polynomials of degree at most 3, like $2 + 5x - x^2 + 4x^3$. You can add them and scale them, so they are vectors, and the list $1, x, x^2, x^3$ is a basis, so the dimension is 4. The derivative $D$ is a linear map from $\mathcal{P}_3$ to itself, because $(p + q)' = p' + q'$ and $(cp)' = c\,p'$. For $p = 2 + 5x - x^2 + 4x^3$ we get $D(p) = 5 - 2x + 12x^2$. With $q = x^3 - 3$: $D(p + q) = D(-1 + 5x - x^2 + 5x^3) = 5 - 2x + 15x^2$, and $D(p) + D(q) = (5 - 2x + 12x^2) + 3x^2$ is the same.
+**Vectors that are not columns.** The two rules only need addition and scaling, so they work in any vector space. Let $`\mathcal{P}_3`$ be the polynomials of degree at most 3, like $2 + 5x - x^2 + 4x^3$. You can add them and scale them, so they are vectors, and the list $1, x, x^2, x^3$ is a basis, so the dimension is 4. The derivative $D$ is a linear map from $`\mathcal{P}_3`$ to itself, because $(p + q)' = p' + q'$ and $`(cp)' = c\,p'`$. For $p = 2 + 5x - x^2 + 4x^3$ we get $D(p) = 5 - 2x + 12x^2$. With $q = x^3 - 3$: $D(p + q) = D(-1 + 5x - x^2 + 5x^3) = 5 - 2x + 15x^2$, and $D(p) + D(q) = (5 - 2x + 12x^2) + 3x^2$ is the same.
 
 **Check yourself**
 
@@ -114,13 +114,13 @@ Two consequences follow at once. Take $c = 0$ in the second rule: $T(\mathbf{0})
 <summary>Answers</summary>
 
 1. The first is not linear: $T(0, 0) = (0, 2) \ne (0, 0)$. The second is: it is multiplication by the matrix with rows $(0, 3)$ and $(-1, 0)$.
-2. $T(0, 0) = (0, 0)$ always. And $T(3, 0) = 3\,T(1, 0) = (6, 3)$ by the scaling rule.
+2. $T(0, 0) = (0, 0)$ always. And $`T(3, 0) = 3\,T(1, 0) = (6, 3)`$ by the scaling rule.
 
 </details>
 
 ### 2. Kernel, range, and invertibility
 
-Two questions describe what a linear map does to space. Which inputs get crushed to zero? And which outputs can be reached at all? The set of inputs sent to $\mathbf{0}$ is the **kernel**, $\ker T = \{\mathbf{v} : T(\mathbf{v}) = \mathbf{0}\}$. The set of all outputs is the **range**, $\operatorname{range} T = \{T(\mathbf{v})\}$. The kernel lives in the input space and the range lives in the output space, so never mix them up. Both are subspaces: if $T(\mathbf{u}) = T(\mathbf{v}) = \mathbf{0}$ then $T(\mathbf{u} + \mathbf{v}) = \mathbf{0}$ and $T(c\mathbf{u}) = \mathbf{0}$, and the range is closed under addition and scaling for the same reason.
+Two questions describe what a linear map does to space. Which inputs get crushed to zero? And which outputs can be reached at all? The set of inputs sent to $\mathbf{0}$ is the **kernel**, $`\ker T = \{\mathbf{v} : T(\mathbf{v}) = \mathbf{0}\}`$. The set of all outputs is the **range**, $`\operatorname{range} T = \{T(\mathbf{v})\}`$. The kernel lives in the input space and the range lives in the output space, so never mix them up. Both are subspaces: if $T(\mathbf{u}) = T(\mathbf{v}) = \mathbf{0}$ then $T(\mathbf{u} + \mathbf{v}) = \mathbf{0}$ and $T(c\mathbf{u}) = \mathbf{0}$, and the range is closed under addition and scaling for the same reason.
 
 **You already know these.** For the map $T(\mathbf{v}) = A\mathbf{v}$, solving $A\mathbf{v} = \mathbf{0}$ is finding the nullspace, and $A\mathbf{v}$ is always a combination of the columns of $A$:
 
@@ -132,9 +132,9 @@ The dimension counts carry over unchanged, so rank-nullity reads $\dim\ker T + \
 
 **Worked example.** Take $T(\mathbf{v}) = A\mathbf{v}$ with $A$ having rows $(1, 2)$ and $(2, 4)$. The second column is twice the first, so the range is the line through $(1, 2)$: every output is a multiple of it. The kernel is the line through $(2, -1)$, since $A(2, -1) = (2 - 2,\ 4 - 4) = (0, 0)$. The dimensions are $1 + 1 = 2$. This map loses information: $A(1, 0) = (1, 2)$ and $A(-1, 1) = (-1 + 2,\ -2 + 4) = (1, 2)$, two different inputs with one output. In general $T(\mathbf{u}) = T(\mathbf{v})$ exactly when $\mathbf{u} - \mathbf{v}$ is in the kernel, here a multiple of $(2, -1)$. So the kernel is the list of directions the map cannot see.
 
-**The derivative again.** $D$ sends every constant to $0$, and only constants, so $\ker D$ is the constants, of dimension 1. Its range is all polynomials of degree at most 2, of dimension 3 (every such polynomial is the derivative of something). Check: $1 + 3 = 4 = \dim \mathcal{P}_3$.
+**The derivative again.** $D$ sends every constant to $0$, and only constants, so $\ker D$ is the constants, of dimension 1. Its range is all polynomials of degree at most 2, of dimension 3 (every such polynomial is the derivative of something). Check: $`1 + 3 = 4 = \dim \mathcal{P}_3`$.
 
-**Invertible transformations.** $T$ is **invertible** if some map $T^{-1}$ undoes it: $T^{-1}(T(\mathbf{v})) = \mathbf{v}$ for every $\mathbf{v}$. That needs every output to come from exactly one input, which means two things: the kernel is only $\{\mathbf{0}\}$ (nothing is crushed, so no two inputs collide) and the range is the whole output space (nothing is missed). For a map from $\mathbb{R}^n$ to $\mathbb{R}^n$ the matrix has $n$ pivots, its determinant is not zero, and the matrix of $T^{-1}$ is $A^{-1}$.
+**Invertible transformations.** $T$ is **invertible** if some map $T^{-1}$ undoes it: $T^{-1}(T(\mathbf{v})) = \mathbf{v}$ for every $\mathbf{v}$. That needs every output to come from exactly one input, which means two things: the kernel is only $`\{\mathbf{0}\}`$ (nothing is crushed, so no two inputs collide) and the range is the whole output space (nothing is missed). For a map from $\mathbb{R}^n$ to $\mathbb{R}^n$ the matrix has $n$ pivots, its determinant is not zero, and the matrix of $T^{-1}$ is $A^{-1}$.
 
 - A rotation is invertible: rotate back by the opposite angle. So is a shear (shear the other way) and any reflection (reflect again).
 - A projection onto a line is not: the direction perpendicular to the line is crushed to $\mathbf{0}$, and after the fact you cannot tell where a point came from.
@@ -150,18 +150,18 @@ A non-invertible map loses exactly $\dim\ker T$ dimensions of information, and i
 <details>
 <summary>Answers</summary>
 
-1. The kernel is the $y$-axis (those points go to $(0, 0)$) and the range is the $x$-axis. Dimensions $1 + 1 = 2$.
+1. The kernel is the $y$-axis (those points go to $`(0, 0)`$) and the range is the $x$-axis. Dimensions $1 + 1 = 2$.
 2. The matrix is $3 \times 5$ and the input space has dimension 5, so $\dim\ker T = 5 - 3 = 2$. It cannot be invertible: with a nonzero kernel, different inputs collide (and the spaces have different dimensions).
 
 </details>
 
 ### 3. The matrix of a linear transformation
 
-**A linear map is completely decided by what it does to the basis vectors.** Any $\mathbf{v} = (x_1, x_2)$ equals $x_1\mathbf{e}_1 + x_2\mathbf{e}_2$, so by the combination rule
+**A linear map is completely decided by what it does to the basis vectors.** Any $\mathbf{v} = (x_1, x_2)$ equals $`x_1\mathbf{e}_1 + x_2\mathbf{e}_2`$, so by the combination rule
 
-$$
+```math
 T(\mathbf{v}) = x_1\,T(\mathbf{e}_1) + x_2\,T(\mathbf{e}_2).
-$$
+```
 
 That is a combination of two known vectors, and a matrix-vector product is exactly such a combination of columns. So put the images of the basis vectors in the columns:
 
@@ -175,11 +175,11 @@ If $T$ goes from $\mathbb{R}^n$ to $\mathbb{R}^m$, there are $n$ columns (one pe
 
 *Follow the two arrows. Where the basis vectors land tells you the matrix, and the whole letter follows because every point is a combination of them.*
 
-For the map in the picture, $T(\mathbf{e}_1) = (1, 0.5)$ and $T(\mathbf{e}_2) = (1, 1.5)$. Then $T(2, 3) = 2\,(1, 0.5) + 3\,(1, 1.5) = (5, 5.5)$, and nothing else about $T$ was needed.
+For the map in the picture, $`T(\mathbf{e}_1) = (1, 0.5)`$ and $`T(\mathbf{e}_2) = (1, 1.5)`$. Then $`T(2, 3) = 2\,(1, 0.5) + 3\,(1, 1.5) = (5, 5.5)`$, and nothing else about $T$ was needed.
 
 **A catalogue for the plane.** To write the matrix of a familiar map, ask where the two basis vectors go:
 
-| Map | $T(\mathbf{e}_1)$ | $T(\mathbf{e}_2)$ |
+| Map | $`T(\mathbf{e}_1)`$ | $`T(\mathbf{e}_2)`$ |
 |---|---|---|
 | rotation by angle $\theta$ | $(\cos\theta,\ \sin\theta)$ | $(-\sin\theta,\ \cos\theta)$ |
 | reflection in the $x$-axis | $(1, 0)$ | $(0, -1)$ |
@@ -198,9 +198,9 @@ R_\theta = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \
 P = \begin{bmatrix} 0.36 & 0.48 \\ 0.48 & 0.64 \end{bmatrix}.
 ```
 
-For $\theta = 90^\circ$ the columns are $(0, 1)$ and $(-1, 0)$, so a quarter turn sends $(3, 4)$ to $3\,(0, 1) + 4\,(-1, 0) = (-4, 3)$, as in the orthogonality topic. That topic explained why rotations and reflections keep lengths and angles; here we only note that they are linear maps. The projection matrix is the one from the projections topic, found there with a formula and found here by asking where $\mathbf{e}_1$ and $\mathbf{e}_2$ land. A map between different dimensions works the same way: $T(x, y, z) = (x + y,\ y + z)$ sends $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ to $(1, 0), (1, 1), (0, 1)$, so its matrix is $2 \times 3$.
+For $\theta = 90^\circ$ the columns are $(0, 1)$ and $(-1, 0)$, so a quarter turn sends $(3, 4)$ to $`3\,(0, 1) + 4\,(-1, 0) = (-4, 3)`$, as in the orthogonality topic. That topic explained why rotations and reflections keep lengths and angles; here we only note that they are linear maps. The projection matrix is the one from the projections topic, found there with a formula and found here by asking where $`\mathbf{e}_1`$ and $`\mathbf{e}_2`$ land. A map between different dimensions works the same way: $T(x, y, z) = (x + y,\ y + z)$ sends $`\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3`$ to $(1, 0), (1, 1), (0, 1)$, so its matrix is $2 \times 3$.
 
-**Composition is matrix multiplication.** Do $S$ first and then $T$, with matrices $A$ (for $S$) and $B$ (for $T$). A vector $\mathbf{v}$ becomes $A\mathbf{v}$, then $B(A\mathbf{v}) = (BA)\mathbf{v}$. So the matrix of "$S$ then $T$" is the product $BA$, with the **first** map **nearest the vector**. Products are read right to left, like function notation $T(S(\mathbf{v}))$. Column $j$ of $BA$ says: take $\mathbf{e}_j$, send it through $A$, then send that through $B$. This is why matrix multiplication is defined the way it is.
+**Composition is matrix multiplication.** Do $S$ first and then $T$, with matrices $A$ (for $S$) and $B$ (for $T$). A vector $\mathbf{v}$ becomes $A\mathbf{v}$, then $B(A\mathbf{v}) = (BA)\mathbf{v}$. So the matrix of "$`S`$ then $`T`$" is the product $BA$, with the **first** map **nearest the vector**. Products are read right to left, like function notation $T(S(\mathbf{v}))$. Column $j$ of $BA$ says: take $`\mathbf{e}_j`$, send it through $A$, then send that through $B$. This is why matrix multiplication is defined the way it is.
 
 Order matters because the two maps need not commute. Let $A$ be the shear and $B$ the quarter turn $R_{90^\circ}$. Then
 
@@ -209,9 +209,9 @@ BA = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 0 & 1
 AB = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} = \begin{bmatrix} 1 & -1 \\ 1 & 0 \end{bmatrix} \quad\text{(turn, then shear)}.
 ```
 
-Follow $\mathbf{e}_1 = (1, 0)$: the shear leaves it alone and the turn sends it to $(0, 1)$, which is column 1 of $BA$. In the other order the turn sends it to $(0, 1)$ and the shear sends that to $(1, 1)$, which is column 1 of $AB$. Different answers, so $AB \ne BA$. You saw the same effect on the letter F in the [matrix operations topic](../matrix-operations-and-lu-decomposition/README.md). Rotations in the plane are a lucky exception: turning by $\beta$ and then by $\alpha$ is the same as turning by $\alpha + \beta$, in either order.
+Follow $`\mathbf{e}_1 = (1, 0)`$: the shear leaves it alone and the turn sends it to $(0, 1)$, which is column 1 of $BA$. In the other order the turn sends it to $(0, 1)$ and the shear sends that to $(1, 1)$, which is column 1 of $AB$. Different answers, so $AB \ne BA$. You saw the same effect on the letter F in the [matrix operations topic](../matrix-operations-and-lu-decomposition/README.md). Rotations in the plane are a lucky exception: turning by $\beta$ and then by $\alpha$ is the same as turning by $\alpha + \beta$, in either order.
 
-**The derivative as a matrix.** Use the basis $1, x, x^2, x^3$ of $\mathcal{P}_3$, so a polynomial $a + bx + cx^2 + dx^3$ has coordinates $(a, b, c, d)$. Apply $D$ to each basis vector: $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, $D(x^3) = 3x^2$. Write those results in coordinates as the columns:
+**The derivative as a matrix.** Use the basis $1, x, x^2, x^3$ of $`\mathcal{P}_3`$, so a polynomial $a + bx + cx^2 + dx^3$ has coordinates $(a, b, c, d)$. Apply $D$ to each basis vector: $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, $D(x^3) = 3x^2$. Write those results in coordinates as the columns:
 
 ```math
 D = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix}, \qquad
@@ -222,22 +222,22 @@ The output is $5 - 2x + 12x^2$, the derivative of $2 + 5x - x^2 + 4x^3$ computed
 
 **Check yourself**
 
-1. A linear map has $T(\mathbf{e}_1) = (2, 1)$ and $T(\mathbf{e}_2) = (-1, 3)$. Find its matrix and $T(4, 1)$.
-2. What is the matrix of "rotate by $180^\circ$"? What is its square, and why?
+1. A linear map has $`T(\mathbf{e}_1) = (2, 1)`$ and $`T(\mathbf{e}_2) = (-1, 3)`$. Find its matrix and $T(4, 1)$.
+2. What is the matrix of "rotate by $`180^\circ`$"? What is its square, and why?
 
 <details>
 <summary>Answers</summary>
 
-1. The matrix has columns $(2, 1)$ and $(-1, 3)$. Then $T(4, 1) = 4\,(2, 1) + 1\,(-1, 3) = (7, 7)$.
+1. The matrix has columns $(2, 1)$ and $(-1, 3)$. Then $`T(4, 1) = 4\,(2, 1) + 1\,(-1, 3) = (7, 7)`$.
 2. Both basis vectors flip direction, so the columns are $(-1, 0)$ and $(0, -1)$ and the matrix is $-I$. Its square is $I$: two half turns make a full turn, which does nothing.
 
 </details>
 
 ### 4. Changing the basis
 
-A matrix describes a transformation in one particular basis. When you write the vector $(5, 1)$ you are really saying "$5\,\mathbf{e}_1 + 1\,\mathbf{e}_2$", with the standard basis as the unit of measure. Choose another basis and the same arrow gets different coordinates, as in the [independence topic](../independence-basis-and-dimension/README.md). The same happens to a transformation: its matrix depends on the basis, and a clever basis can make it very simple.
+A matrix describes a transformation in one particular basis. When you write the vector $(5, 1)$ you are really saying "$`5\,\mathbf{e}_1 + 1\,\mathbf{e}_2`$", with the standard basis as the unit of measure. Choose another basis and the same arrow gets different coordinates, as in the [independence topic](../independence-basis-and-dimension/README.md). The same happens to a transformation: its matrix depends on the basis, and a clever basis can make it very simple.
 
-**Converting coordinates.** Let the columns of $M$ be a new basis $\mathbf{m}_1, \mathbf{m}_2$ (written in standard coordinates). A vector with new coordinates $\mathbf{c} = (c_1, c_2)$ is $\mathbf{v} = c_1\mathbf{m}_1 + c_2\mathbf{m}_2 = M\mathbf{c}$. So $M$ turns new coordinates into old ones, and $\mathbf{c} = M^{-1}\mathbf{v}$ goes the other way. $M$ is invertible because its columns are a basis.
+**Converting coordinates.** Let the columns of $M$ be a new basis $`\mathbf{m}_1, \mathbf{m}_2`$ (written in standard coordinates). A vector with new coordinates $\mathbf{c} = (c_1, c_2)$ is $`\mathbf{v} = c_1\mathbf{m}_1 + c_2\mathbf{m}_2 = M\mathbf{c}`$. So $M$ turns new coordinates into old ones, and $\mathbf{c} = M^{-1}\mathbf{v}$ goes the other way. $M$ is invertible because its columns are a basis.
 
 **The matrix in the new basis.** Let $T$ have matrix $A$ in standard coordinates. We want the matrix $B$ that takes the new coordinates of $\mathbf{v}$ to the new coordinates of $T(\mathbf{v})$. Three steps: new coordinates $\mathbf{c}$ become a standard vector $M\mathbf{c}$, then $A$ acts, then $M^{-1}$ converts the result back to new coordinates. Read right to left, that is one matrix:
 
@@ -247,22 +247,22 @@ $$
 
 Two matrices related like this are called **similar**. They describe the same transformation in two bases.
 
-**Worked example.** Take $A$ with rows $(3, 1)$ and $(0, 2)$, and the new basis $\mathbf{m}_1 = (1, 0)$, $\mathbf{m}_2 = (1, -1)$, so $M$ has rows $(1, 1)$ and $(0, -1)$. A short calculation shows $M^{-1} = M$ here. Then
+**Worked example.** Take $A$ with rows $(3, 1)$ and $(0, 2)$, and the new basis $`\mathbf{m}_1 = (1, 0)`$, $`\mathbf{m}_2 = (1, -1)`$, so $M$ has rows $(1, 1)$ and $(0, -1)$. A short calculation shows $M^{-1} = M$ here. Then
 
 ```math
 AM = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix} = \begin{bmatrix} 3 & 2 \\ 0 & -2 \end{bmatrix}, \qquad
 B = M^{-1}(AM) = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} 3 & 2 \\ 0 & -2 \end{bmatrix} = \begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}.
 ```
 
-$B$ is diagonal. The reason is visible in the columns of $M$: $A\mathbf{m}_1 = (3, 0) = 3\,\mathbf{m}_1$ and $A\mathbf{m}_2 = (3 - 1,\ -2) = (2, -2) = 2\,\mathbf{m}_2$. In the new basis, $A$ just stretches the first coordinate by 3 and the second by 2.
+$B$ is diagonal. The reason is visible in the columns of $M$: $`A\mathbf{m}_1 = (3, 0) = 3\,\mathbf{m}_1`$ and $`A\mathbf{m}_2 = (3 - 1,\ -2) = (2, -2) = 2\,\mathbf{m}_2`$. In the new basis, $A$ just stretches the first coordinate by 3 and the second by 2.
 
-A numeric spot check: take $\mathbf{v} = (2, 5)$. Then $A\mathbf{v} = (11, 10)$. In the new basis $\mathbf{c} = M^{-1}\mathbf{v} = (7, -5)$, then $B\mathbf{c} = (21, -10)$, and converting back, $M\,(21, -10) = (11, 10)$. It matches.
+A numeric spot check: take $\mathbf{v} = (2, 5)$. Then $A\mathbf{v} = (11, 10)$. In the new basis $\mathbf{c} = M^{-1}\mathbf{v} = (7, -5)$, then $B\mathbf{c} = (21, -10)$, and converting back, $`M\,(21, -10) = (11, 10)`$. It matches.
 
 ![Left: the unit square and its slanted image under A on the standard grid. Right: a skewed grid built from m1 and m2, where the image of the cell is a parallelogram stretched 3 times along m1 and 2 times along m2.](assets/change-of-basis.png)
 
-*Same transformation, two views. On the skewed grid made from $\mathbf{m}_1$ and $\mathbf{m}_2$, $A$ is a plain stretch.*
+*Same transformation, two views. On the skewed grid made from $`\mathbf{m}_1`$ and $`\mathbf{m}_2`$, $`A`$ is a plain stretch.*
 
-**What similar matrices share.** Since $A$ and $B$ are the same map seen in different coordinates, anything that belongs to the map and not to the coordinates is the same. The rank is the same, and so is the determinant: $\det B = \det(M^{-1})\det A\,\det M = \det A$. The eigenvalues are the same too, and so is the trace (the sum of the diagonal entries), facts we use in the next topics. In the example both determinants are 6.
+**What similar matrices share.** Since $A$ and $B$ are the same map seen in different coordinates, anything that belongs to the map and not to the coordinates is the same. The rank is the same, and so is the determinant: $`\det B = \det(M^{-1})\det A\,\det M = \det A`$. The eigenvalues are the same too, and so is the trace (the sum of the diagonal entries), facts we use in the next topics. In the example both determinants are 6.
 
 **This is what diagonalization means.** Eigenvectors are the special directions that a matrix only stretches, never turns. If you can find a whole basis of them, put them in the columns of $S$. In that basis the matrix is diagonal, $S^{-1}AS = \Lambda$, which is the same as
 
@@ -270,19 +270,19 @@ $$
 A = S\Lambda S^{-1}.
 $$
 
-Read right to left: switch to the eigenvector basis ($S^{-1}$), stretch each coordinate ($\Lambda$), and switch back ($S$). Our example is exactly this with $M = S$ and $\Lambda = \operatorname{diag}(3, 2)$. The payoff is that powers become easy, since $A^k = S\Lambda^kS^{-1}$ and a diagonal matrix is raised to a power entry by entry. For example, $A^5 = S\,\operatorname{diag}(3^5, 2^5)\,S^{-1}$ has rows $(243, 211)$ and $(0, 32)$. The [next-door topic on eigenvalues and eigenvectors](../eigenvalues-and-eigenvectors/README.md) shows how to find such a basis and when it exists.
+Read right to left: switch to the eigenvector basis ($S^{-1}$), stretch each coordinate ($\Lambda$), and switch back ($S$). Our example is exactly this with $M = S$ and $\Lambda = \operatorname{diag}(3, 2)$. The payoff is that powers become easy, since $A^k = S\Lambda^kS^{-1}$ and a diagonal matrix is raised to a power entry by entry. For example, $`A^5 = S\,\operatorname{diag}(3^5, 2^5)\,S^{-1}`$ has rows $(243, 211)$ and $(0, 32)$. The [next-door topic on eigenvalues and eigenvectors](../eigenvalues-and-eigenvectors/README.md) shows how to find such a basis and when it exists.
 
 **A good basis makes the matrix simple.** The projection onto the line through $(1, 1)$ becomes $\operatorname{diag}(1, 0)$ in the basis $(1, 1), (1, -1)$: keep the first coordinate, kill the second. Eigenvectors are one good choice. Another is to use one basis for the inputs and a different one for the outputs, which gives $B = N^{-1}AM$ and leads to the SVD in the [singular value decomposition topic](../singular-value-decomposition/README.md).
 
 **Check yourself**
 
-1. The projection onto the line through $(1, 1)$ has $P\mathbf{m}_1 = \mathbf{m}_1$ for $\mathbf{m}_1 = (1, 1)$ and $P\mathbf{m}_2 = \mathbf{0}$ for $\mathbf{m}_2 = (1, -1)$. What is $M^{-1}PM$?
+1. The projection onto the line through $(1, 1)$ has $`P\mathbf{m}_1 = \mathbf{m}_1`$ for $`\mathbf{m}_1 = (1, 1)`$ and $`P\mathbf{m}_2 = \mathbf{0}`$ for $`\mathbf{m}_2 = (1, -1)`$. What is $M^{-1}PM$?
 2. $\det A = 6$. What is the determinant of any matrix similar to $A$?
 
 <details>
 <summary>Answers</summary>
 
-1. The first column of $B$ holds the new coordinates of $P\mathbf{m}_1 = 1\cdot\mathbf{m}_1 + 0\cdot\mathbf{m}_2$, so $(1, 0)$. The second column is the coordinates of $\mathbf{0}$, so $(0, 0)$. Thus $B = \operatorname{diag}(1, 0)$.
+1. The first column of $B$ holds the new coordinates of $`P\mathbf{m}_1 = 1\cdot\mathbf{m}_1 + 0\cdot\mathbf{m}_2`$, so $(1, 0)$. The second column is the coordinates of $\mathbf{0}$, so $(0, 0)$. Thus $B = \operatorname{diag}(1, 0)$.
 2. Also 6, because $\det(M^{-1}AM) = \det A$.
 
 </details>
@@ -412,8 +412,8 @@ print(H @ np.array([3.0, 4.0, 1.0]))
 
 ## Common mistakes
 
-- **Calling a shift linear.** $\mathbf{x} + \mathbf{b}$ and "$3x + 1$" move the origin. Check $T(\mathbf{0}) = \mathbf{0}$ first, then remember that it passes squaring too, so also test the two rules.
-- **Writing the images as rows.** The image of $\mathbf{e}_j$ is **column** $j$ of the matrix. With rows you get the transpose, which is usually a different map.
+- **Calling a shift linear.** $\mathbf{x} + \mathbf{b}$ and "$`3x + 1`$" move the origin. Check $T(\mathbf{0}) = \mathbf{0}$ first, then remember that it passes squaring too, so also test the two rules.
+- **Writing the images as rows.** The image of $`\mathbf{e}_j`$ is **column** $j$ of the matrix. With rows you get the transpose, which is usually a different map.
 - **Reading a product left to right.** In $BA\mathbf{v}$ the matrix $A$ acts first. "Shear, then turn" is $R S$, not $S R$.
 - **Mixing up kernel and range.** The kernel is a set of inputs and lives in the input space. The range is a set of outputs and lives in the output space. They can even have different numbers of entries per vector.
 - **Putting the inverse on the wrong side.** If the columns of $M$ are the new basis, then $M\mathbf{c}$ converts new to standard and the formula is $M^{-1}AM$. $MAM^{-1}$ converts in the wrong direction and gives a different matrix.
@@ -459,7 +459,7 @@ Two linear layers are exactly one, whatever the sizes, so depth adds power only 
 
 - A transformation is linear if $T(\mathbf{u}+\mathbf{v}) = T(\mathbf{u})+T(\mathbf{v})$ and $T(c\mathbf{v}) = cT(\mathbf{v})$. Then $T(\mathbf{0}) = \mathbf{0}$, lines stay straight, and combinations go to combinations. Every matrix is linear, and so is the derivative on polynomials. Shifts and squaring are not.
 - The kernel (inputs sent to $\mathbf{0}$) is the nullspace and the range (all outputs) is the column space. $\dim\ker T + \dim\operatorname{range} T$ equals the input dimension. A map is invertible exactly when it crushes nothing and misses nothing.
-- The matrix of a linear map has the images $T(\mathbf{e}_1), \dots, T(\mathbf{e}_n)$ as its columns. Composition is multiplication, read right to left, and $AB \ne BA$ means that order matters.
+- The matrix of a linear map has the images $`T(\mathbf{e}_1), \dots, T(\mathbf{e}_n)`$ as its columns. Composition is multiplication, read right to left, and $AB \ne BA$ means that order matters.
 - In a new basis with matrix $M$, the same map has the matrix $B = M^{-1}AM$. Similar matrices share determinant, rank, trace, and eigenvalues. Diagonalization $A = S\Lambda S^{-1}$ is the choice of a basis that makes the matrix diagonal.
 - Homogeneous coordinates make shifts into matrices, so chains of rotations, scalings, and shifts become one product.
 - Dense layers, convolutions, and attention projections are linear maps. Stacking them without nonlinearities collapses to one, and the Jacobian is the linear map that backpropagation multiplies.

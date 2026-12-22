@@ -12,7 +12,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 ```
 
 Check: $2\cdot2 + 3 = 7$ and $2 - 3\cdot3 = -7$. The column picture says $2$ copies of the first column plus $3$ copies of the second give $\mathbf{b}$:
-$2\,(2, 1) + 3\,(1, -3) = (4 + 3,\ 2 - 9) = (7, -7)$.
+$`2\,(2, 1) + 3\,(1, -3) = (4 + 3,\ 2 - 9) = (7, -7)`$.
 
 ## 2. How many solutions?
 

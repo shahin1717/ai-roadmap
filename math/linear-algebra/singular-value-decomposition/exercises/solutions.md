@@ -1,6 +1,6 @@
 # Solutions: Singular Value Decomposition
 
-Worked answers to the [problems](problems.md). The code outputs were produced by running the code, and the blocks run top to bottom in one session (later blocks reuse names from earlier ones, such as `np`). Numerical checks hold only up to rounding error, so the code compares with `np.allclose`. Signs of singular vectors can differ from yours, because flipping a pair $(\mathbf{u}_i, \mathbf{v}_i)$ gives an equally valid SVD. Back to the [topic](../README.md).
+Worked answers to the [problems](problems.md). The code outputs were produced by running the code, and the blocks run top to bottom in one session (later blocks reuse names from earlier ones, such as `np`). Numerical checks hold only up to rounding error, so the code compares with `np.allclose`. Signs of singular vectors can differ from yours, because flipping a pair $`(\mathbf{u}_i, \mathbf{v}_i)`$ gives an equally valid SVD. Back to the [topic](../README.md).
 
 ## 1. Singular values from geometry
 
@@ -24,9 +24,9 @@ B [2. 1.] 2.0
 
 ## 2. A full SVD by hand
 
-First $`A^\top A = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}`$. Its characteristic equation is $\lambda^2 - 10\lambda + 16 = 0$, so $\lambda = 8$ and $\lambda = 2$, with unit eigenvectors $\mathbf{v}_1 = (1,1)/\sqrt2$ and $\mathbf{v}_2 = (1,-1)/\sqrt2$. Hence $\sigma_1 = \sqrt8 = 2\sqrt2$ and $\sigma_2 = \sqrt2$.
+First $`A^\top A = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}`$. Its characteristic equation is $\lambda^2 - 10\lambda + 16 = 0$, so $\lambda = 8$ and $\lambda = 2$, with unit eigenvectors $`\mathbf{v}_1 = (1,1)/\sqrt2`$ and $`\mathbf{v}_2 = (1,-1)/\sqrt2`$. Hence $\sigma_1 = \sqrt8 = 2\sqrt2$ and $\sigma_2 = \sqrt2$.
 
-Next, $A\mathbf{v}_1 = (4, 0)/\sqrt2 = (2\sqrt2, 0)$, so $\mathbf{u}_1 = (1, 0)$. And $A\mathbf{v}_2 = (0, -2)/\sqrt2 = (0, -\sqrt2)$, so $\mathbf{u}_2 = (0, -1)$. Therefore
+Next, $`A\mathbf{v}_1 = (4, 0)/\sqrt2 = (2\sqrt2, 0)`$, so $`\mathbf{u}_1 = (1, 0)`$. And $`A\mathbf{v}_2 = (0, -2)/\sqrt2 = (0, -\sqrt2)`$, so $`\mathbf{u}_2 = (0, -1)`$. Therefore
 
 ```math
 A = \underbrace{\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}}_{U}
@@ -55,9 +55,9 @@ True
 
 (a) Every row is a multiple of $(1,1,1)$, so the rank is $1$. Writing $C = (1,2)^\top(1,1,1)$, the one nonzero singular value is the product of the lengths: $\sigma_1 = \sqrt5\cdot\sqrt3 = \sqrt{15} \approx 3.873$.
 
-(b) $\mathbf{u}_1 = (1,2)/\sqrt5$ and $\mathbf{v}_1 = (1,1,1)/\sqrt3$, so that $C = \sigma_1\mathbf{u}_1\mathbf{v}_1^\top$.
+(b) $`\mathbf{u}_1 = (1,2)/\sqrt5`$ and $`\mathbf{v}_1 = (1,1,1)/\sqrt3`$, so that $`C = \sigma_1\mathbf{u}_1\mathbf{v}_1^\top`$.
 
-(c) The column space is the line through $(1,2)$ in $\mathbb{R}^2$ (spanned by $\mathbf{u}_1$). The left nullspace is the perpendicular line through $(2,-1)$, which is $\mathbf{u}_2$. The row space is the line through $(1,1,1)$ in $\mathbb{R}^3$ (spanned by $\mathbf{v}_1$). The nullspace is the plane $x_1 + x_2 + x_3 = 0$, of dimension $2$, and $\mathbf{v}_2, \mathbf{v}_3$ are any orthonormal basis of it, for example $(1,-1,0)/\sqrt2$ and $(1,1,-2)/\sqrt6$.
+(c) The column space is the line through $(1,2)$ in $\mathbb{R}^2$ (spanned by $`\mathbf{u}_1`$). The left nullspace is the perpendicular line through $(2,-1)$, which is $`\mathbf{u}_2`$. The row space is the line through $(1,1,1)$ in $\mathbb{R}^3$ (spanned by $`\mathbf{v}_1`$). The nullspace is the plane $x_1 + x_2 + x_3 = 0$, of dimension $2$, and $`\mathbf{v}_2, \mathbf{v}_3`$ are any orthonormal basis of it, for example $(1,-1,0)/\sqrt2$ and $(1,1,-2)/\sqrt6$.
 
 ```python
 C = np.array([[1.0, 1.0, 1.0], [2.0, 2.0, 2.0]])
@@ -78,7 +78,7 @@ True True 0.0
 
 ## 4. Reading the singular values
 
-(a) Three singular values are nonzero, so $r = 3$. (b) The column space and row space have dimension $3$: bases $\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3$ and $\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3$. The nullspace has dimension $4 - 3 = 1$ (basis $\mathbf{v}_4$), and the left nullspace has dimension $5 - 3 = 2$ (basis $\mathbf{u}_4, \mathbf{u}_5$). (c) $\kappa = 7/0.5 = 14$. (d) The energy is $\sigma_1^2 + \sigma_2^2 + \sigma_3^2 = 49 + 9 + 0.25 = 58.25$, and rank $2$ keeps $58/58.25 \approx 99.57\%$. The 2-norm error is $\sigma_3 = 0.5$.
+(a) Three singular values are nonzero, so $r = 3$. (b) The column space and row space have dimension $3$: bases $`\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3`$ and $`\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3`$. The nullspace has dimension $4 - 3 = 1$ (basis $`\mathbf{v}_4`$), and the left nullspace has dimension $5 - 3 = 2$ (basis $`\mathbf{u}_4, \mathbf{u}_5`$). (c) $\kappa = 7/0.5 = 14$. (d) The energy is $\sigma_1^2 + \sigma_2^2 + \sigma_3^2 = 49 + 9 + 0.25 = 58.25$, and rank $2$ keeps $`58/58.25 \approx 99.57\%`$. The 2-norm error is $\sigma_3 = 0.5$.
 
 ```python
 s = np.array([7.0, 3.0, 0.5, 0.0])
@@ -110,11 +110,11 @@ print(A.T @ np.array([1.0, -1.0, 1.0]))
 
 ## 6. Pseudoinverse and minimum norm
 
-(a) $B = \sigma_1\mathbf{u}_1\mathbf{v}_1^\top$, so $B^+ = \frac{1}{\sigma_1}\mathbf{v}_1\mathbf{u}_1^\top = \frac{1}{70}(1,2)^\top(1,2,3)$, which equals $B^\top/70$.
+(a) $`B = \sigma_1\mathbf{u}_1\mathbf{v}_1^\top`$, so $`B^+ = \frac{1}{\sigma_1}\mathbf{v}_1\mathbf{u}_1^\top = \frac{1}{70}(1,2)^\top(1,2,3)`$, which equals $B^\top/70$.
 
-(b) $\mathbf{x}^+ = B^+\mathbf{b} = \frac{1}{70}(1 + 4 + 12)\,(1,2) = \frac{17}{70}(1,2) \approx (0.243,\ 0.486)$.
+(b) $`\mathbf{x}^+ = B^+\mathbf{b} = \frac{1}{70}(1 + 4 + 12)\,(1,2) = \frac{17}{70}(1,2) \approx (0.243,\ 0.486)`$.
 
-(c) The nullspace is spanned by $(2,-1)$, so all least-squares solutions are $\mathbf{x}^+ + t(2,-1)$. Because $\mathbf{x}^+$ is a multiple of $(1,2)$, it is perpendicular to $(2,-1)$ (the dot product is $2 - 2 = 0$), so $\|\mathbf{x}^+ + t(2,-1)\|^2 = \|\mathbf{x}^+\|^2 + 5t^2$, smallest at $t = 0$.
+(c) The nullspace is spanned by $(2,-1)$, so all least-squares solutions are $\mathbf{x}^+ + t(2,-1)$. Because $\mathbf{x}^+$ is a multiple of $(1,2)$, it is perpendicular to $(2,-1)$ (the dot product is $2 - 2 = 0$), so $`\|\mathbf{x}^+ + t(2,-1)\|^2 = \|\mathbf{x}^+\|^2 + 5t^2`$, smallest at $t = 0$.
 
 ```python
 B = np.array([[1.0, 2.0], [2.0, 4.0], [3.0, 6.0]])
@@ -142,11 +142,11 @@ True
 
 ## 7. A nearly singular system
 
-(a) Subtracting the first equation from the second gives $0.01\,x_2 = 0.01$ for the first right-hand side, so $x_2 = 1$ and $\mathbf{x} = (1, 1)$. For the second right-hand side, $0.01\,x_2 = 0.02$, so $x_2 = 2$, $x_1 = 0$, and $\mathbf{x} = (0, 2)$.
+(a) Subtracting the first equation from the second gives $`0.01\,x_2 = 0.01`$ for the first right-hand side, so $x_2 = 1$ and $\mathbf{x} = (1, 1)$. For the second right-hand side, $`0.01\,x_2 = 0.02`$, so $x_2 = 2$, $x_1 = 0$, and $\mathbf{x} = (0, 2)$.
 
 (b) $|\det A| = 0.01$ and the sum of squared entries is $1 + 1 + 1 + 1.0201 = 4.0201$. With $\sigma_1^2 + \sigma_2^2 = 4.0201$ and $\sigma_1\sigma_2 = 0.01$, the large one is about $\sigma_1 \approx 2.005$, so $\sigma_2 \approx 0.01/2.005 \approx 0.00499$ and $\kappa \approx 402$.
 
-(c) The right-hand side changes from $(2, 2.01)$ to $(2, 2.02)$: a relative change of $0.01/2.84 \approx 0.35\%$. The solution changes from $(1,1)$ to $(0,2)$: a relative change of $\sqrt2/\sqrt2 = 100\%$. The magnification is about $283$, below $\kappa \approx 402$.
+(c) The right-hand side changes from $(2, 2.01)$ to $(2, 2.02)$: a relative change of $`0.01/2.84 \approx 0.35\%`$. The solution changes from $(1,1)$ to $(0,2)$: a relative change of $`\sqrt2/\sqrt2 = 100\%`$. The magnification is about $283$, below $\kappa \approx 402$.
 
 ```python
 A = np.array([[1.0, 1.0], [1.0, 1.01]])
@@ -168,13 +168,13 @@ print(rel_b, rel_x, rel_x / rel_b)
 
 ## 8. Best rank-one approximation
 
-$A_1 = 2\sqrt2\,(1,0)^\top\frac{(1,1)}{\sqrt2} = (2, 0)^\top(1,1)$, that is
+$`A_1 = 2\sqrt2\,(1,0)^\top\frac{(1,1)}{\sqrt2} = (2, 0)^\top(1,1)`$, that is
 
 ```math
 A_1 = \begin{bmatrix} 2 & 2 \\ 0 & 0 \end{bmatrix}, \qquad A - A_1 = \begin{bmatrix} 0 & 0 \\ -1 & 1 \end{bmatrix} .
 ```
 
-The difference is the second layer, $\sigma_2\mathbf{u}_2\mathbf{v}_2^\top$, which has rank one, so its 2-norm and Frobenius norm are both $\sigma_2 = \sqrt2 \approx 1.414$. The energy kept is $\sigma_1^2/(\sigma_1^2 + \sigma_2^2) = 8/10 = 80\%$.
+The difference is the second layer, $`\sigma_2\mathbf{u}_2\mathbf{v}_2^\top`$, which has rank one, so its 2-norm and Frobenius norm are both $\sigma_2 = \sqrt2 \approx 1.414$. The energy kept is $`\sigma_1^2/(\sigma_1^2 + \sigma_2^2) = 8/10 = 80\%`$.
 
 ```python
 A = np.array([[2.0, 2.0], [-1.0, 1.0]])
@@ -200,7 +200,7 @@ print(s[0] ** 2 / np.sum(s ** 2))
 
 (a) $k(m + n + 1) = k\cdot1601$ numbers, against $mn = 600{,}000$. Compression saves space while $k < 600000/1601 \approx 374.8$, that is, up to $k = 374$.
 
-(b) The squared singular values are $2500\cdot0.64^{\,i-1}$, a geometric series, so the energy kept by $k$ terms is $1 - 0.64^{k}$ (the tail after $600$ terms is negligible). We need $0.64^k \le 0.01$, so $k \ge \ln 0.01/\ln 0.64 \approx 10.3$, and the smallest $k$ is $11$. It stores $11\cdot1601 = 17{,}611$ numbers, about $2.9\%$ of the original.
+(b) The squared singular values are $`2500\cdot0.64^{\,i-1}`$, a geometric series, so the energy kept by $k$ terms is $1 - 0.64^{k}$ (the tail after $600$ terms is negligible). We need $0.64^k \le 0.01$, so $k \ge \ln 0.01/\ln 0.64 \approx 10.3$, and the smallest $k$ is $11$. It stores $11\cdot1601 = 17{,}611$ numbers, about $`2.9\%`$ of the original.
 
 ```python
 m, n = 1000, 600
@@ -251,4 +251,4 @@ True 121.464
 0.9998
 ```
 
-(a) and (c) print `True`, so the SVD route reproduces the covariance eigen-decomposition, and the squared error of the rank-one reconstruction is exactly the sum of the dropped $\sigma_i^2$. (b) The first axis explains about $83\%$ of the variance and the second about $16\%$. (d) Without centering, the first right singular vector points almost along the mean vector $(8, -5, 3)$, up to sign (compare the second vector on the line of axes with the normalized mean vector printed below it; the absolute cosine of the angle between them is about $0.9998$), because the average position is much larger than the spread. It no longer describes the direction of greatest variation, which is why PCA always centers first.
+(a) and (c) print `True`, so the SVD route reproduces the covariance eigen-decomposition, and the squared error of the rank-one reconstruction is exactly the sum of the dropped $\sigma_i^2$. (b) The first axis explains about $`83\%`$ of the variance and the second about $`16\%`$. (d) Without centering, the first right singular vector points almost along the mean vector $(8, -5, 3)$, up to sign (compare the second vector on the line of axes with the normalized mean vector printed below it; the absolute cosine of the angle between them is about $0.9998$), because the average position is much larger than the spread. It no longer describes the direction of greatest variation, which is why PCA always centers first.

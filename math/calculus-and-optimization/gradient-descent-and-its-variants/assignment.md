@@ -17,7 +17,7 @@ price = (1.5 * size + 10 * rooms + 30 + rng.normal(0, 12, n)) / 100
 X_raw = np.column_stack([size, rooms, np.ones(n)])    # the last column is the intercept
 ```
 
-The model is $\hat y = w_1\,\text{size} + w_2\,\text{rooms} + b$ with the loss $L(\mathbf{w}) = \frac1{2n}\sum_i(\hat y_i - y_i)^2$, so there are three parameters $(w_1, w_2, b)$.
+The model is $`\hat y = w_1\,\text{size} + w_2\,\text{rooms} + b`$ with the loss $L(\mathbf{w}) = \frac1{2n}\sum_i(\hat y_i - y_i)^2$, so there are three parameters $(w_1, w_2, b)$.
 
 ## Tasks
 

@@ -75,11 +75,11 @@ $$
 A\mathbf{x} = \lambda\mathbf{x}.
 $$
 
-The number $\lambda$ is the **eigenvalue**. If $\lambda = 2$, the vector is doubled; if $\lambda = -1$ it is flipped; if $\lambda = 0$ it is sent to zero. Take $`A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}`$. Then $A(1,1) = (5,5) = 5\,(1,1)$, and $A(1,-2) = (2,-4) = 2\,(1,-2)$. So $(1,1)$ is an eigenvector with eigenvalue $5$, and $(1,-2)$ is an eigenvector with eigenvalue $2$. Almost every other vector gets turned: $A(1,0) = (4,2)$ is not a multiple of $(1,0)$.
+The number $\lambda$ is the **eigenvalue**. If $\lambda = 2$, the vector is doubled; if $\lambda = -1$ it is flipped; if $\lambda = 0$ it is sent to zero. Take $`A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}`$. Then $`A(1,1) = (5,5) = 5\,(1,1)`$, and $`A(1,-2) = (2,-4) = 2\,(1,-2)`$. So $(1,1)$ is an eigenvector with eigenvalue $5$, and $(1,-2)$ is an eigenvector with eigenvalue $2$. Almost every other vector gets turned: $A(1,0) = (4,2)$ is not a multiple of $(1,0)$.
 
 ![Left: 24 unit vectors around a circle. Right: the same vectors after multiplying by a matrix, mostly rotated and stretched, with two dashed lines along which the vectors only stretch.](assets/eigen-directions.png)
 
-*Left: unit vectors in every direction. Right: after multiplying by $A$, almost every arrow has turned. The arrows along the red dashed line were multiplied by $5$, and those along the green dashed line by $2$, and they stayed on their lines.*
+*Left: unit vectors in every direction. Right: after multiplying by $`A`$, almost every arrow has turned. The arrows along the red dashed line were multiplied by $`5`$, and those along the green dashed line by $`2`$, and they stayed on their lines.*
 
 **Finding eigenvalues: the characteristic equation.** The equation $A\mathbf{x} = \lambda\mathbf{x}$ says $(A - \lambda I)\mathbf{x} = \mathbf{0}$ has a nonzero solution. That happens exactly when $A - \lambda I$ is singular, so
 
@@ -91,7 +91,7 @@ For the example, $`\det\begin{bmatrix} 4-\lambda & 1 \\ 2 & 3-\lambda \end{bmatr
 
 **Finding eigenvectors.** For each eigenvalue, the eigenvectors are the **nullspace** of $A - \lambda I$ (the topic on subspaces comes back here). For $\lambda = 5$, the matrix $A - 5I$ has rows $(-1, 1)$ and $(2, -2)$, whose nullspace is spanned by $(1,1)$. For $\lambda = 2$, the rows of $A - 2I$ are $(2,1)$ and $(2,1)$, with nullspace spanned by $(1,-2)$. Any nonzero multiple of an eigenvector is also an eigenvector.
 
-**A 3 by 3 example.** For a **triangular** matrix, the eigenvalues are the diagonal entries, because $\det(A - \lambda I)$ is the product of the diagonal terms $(a_{ii} - \lambda)$. For example, the matrix with rows $(2,1,4)$, $(0,3,5)$, $(0,0,6)$ has eigenvalues $2$, $3$, $6$. A non-triangular case: let $B$ have rows $(2,1,0)$, $(1,3,1)$, $(0,1,2)$. Expanding the determinant along the first row gives $\det(B - \lambda I) = (2-\lambda)\big[(3-\lambda)(2-\lambda) - 1\big] - (2 - \lambda) = (2-\lambda)(\lambda^2 - 5\lambda + 4) = (2-\lambda)(\lambda-1)(\lambda-4)$. The eigenvalues are $1$, $2$, $4$, with eigenvectors $(1,-1,1)$, $(1,0,-1)$, $(1,2,1)$. Check the last one: $B(1,2,1) = (4, 8, 4) = 4\,(1,2,1)$.
+**A 3 by 3 example.** For a **triangular** matrix, the eigenvalues are the diagonal entries, because $\det(A - \lambda I)$ is the product of the diagonal terms $(a_{ii} - \lambda)$. For example, the matrix with rows $(2,1,4)$, $(0,3,5)$, $(0,0,6)$ has eigenvalues $2$, $3$, $6$. A non-triangular case: let $B$ have rows $(2,1,0)$, $(1,3,1)$, $(0,1,2)$. Expanding the determinant along the first row gives $\det(B - \lambda I) = (2-\lambda)\big[(3-\lambda)(2-\lambda) - 1\big] - (2 - \lambda) = (2-\lambda)(\lambda^2 - 5\lambda + 4) = (2-\lambda)(\lambda-1)(\lambda-4)$. The eigenvalues are $1$, $2$, $4$, with eigenvectors $(1,-1,1)$, $(1,0,-1)$, $(1,2,1)$. Check the last one: $`B(1,2,1) = (4, 8, 4) = 4\,(1,2,1)`$.
 
 **Two quick checks.** The eigenvalues add up to the **trace** and multiply to the **determinant**:
 
@@ -118,13 +118,13 @@ For $A$ above: $5 + 2 = 7 = 4 + 3$ and $5\cdot 2 = 10 = 4\cdot 3 - 1\cdot 2$. Fo
 <summary>Answers</summary>
 
 1. The characteristic equation is $\lambda^2 - 6\lambda + 8 = 0$, so $\lambda = 2$ and $\lambda = 4$.
-2. $A^2\mathbf{x} = 25\,\mathbf{x}$ and $A^{-1}\mathbf{x} = \tfrac15\,\mathbf{x}$.
+2. $`A^2\mathbf{x} = 25\,\mathbf{x}`$ and $`A^{-1}\mathbf{x} = \tfrac15\,\mathbf{x}`$.
 
 </details>
 
 ### 2. Diagonalization, symmetric matrices, and positive definiteness
 
-**Diagonalization.** Put the eigenvectors of $A$ as the columns of a matrix $S$, and the eigenvalues on the diagonal of $\Lambda$. The equations $A\mathbf{x}_i = \lambda_i\mathbf{x}_i$ for all columns at once say $AS = S\Lambda$. If the $n$ eigenvectors are **independent**, $S$ is invertible, and
+**Diagonalization.** Put the eigenvectors of $A$ as the columns of a matrix $S$, and the eigenvalues on the diagonal of $\Lambda$. The equations $`A\mathbf{x}_i = \lambda_i\mathbf{x}_i`$ for all columns at once say $AS = S\Lambda$. If the $n$ eigenvectors are **independent**, $S$ is invertible, and
 
 $$
 A = S\Lambda S^{-1}.
@@ -139,7 +139,7 @@ flowchart LR
     C2 -->|"S: back to the usual coordinates"| AX["Ax"]
 ```
 
-For $`A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}`$ we have $`S = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}`$ (columns $(1,1)$ and $(1,-2)$) and $`\Lambda = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}`$.
+For $`A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}`$ we have $`S = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}`$ (columns $(1,1)$ and $`(1,-2)`$) and $`\Lambda = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}`$.
 
 **Powers.** The payoff is that $A^k = S\Lambda S^{-1}S\Lambda S^{-1}\cdots = S\Lambda^k S^{-1}$, and $\Lambda^k$ just raises the diagonal numbers to the power $k$. For $k = 5$ the diagonal is $5^5 = 3125$ and $2^5 = 32$, and multiplying out $S\Lambda^5S^{-1}$ gives
 
@@ -149,19 +149,19 @@ A^5 = \begin{bmatrix} 2094 & 1031 \\ 2062 & 1063 \end{bmatrix}.
 
 The long-run behaviour is visible without computing anything: as $k$ grows, $5^k$ dwarfs $2^k$, so $A^k$ is dominated by the eigenvalue $5$. A famous case is the Fibonacci numbers: the pair $(F_{k+1}, F_k)$ is multiplied by the matrix with rows $(1,1)$ and $(1,0)$ at each step. Its eigenvalues are $\varphi = (1+\sqrt5)/2 \approx 1.618$ and $-0.618$, so $F_k$ grows like $\varphi^k/\sqrt5$.
 
-**Distinct eigenvalues give independent eigenvectors.** If $\mathbf{x}_1$ and $\mathbf{x}_2$ have different eigenvalues and $c_1\mathbf{x}_1 + c_2\mathbf{x}_2 = \mathbf{0}$, apply $A$ to get $c_1\lambda_1\mathbf{x}_1 + c_2\lambda_2\mathbf{x}_2 = \mathbf{0}$, and subtract $\lambda_2$ times the first equation: $c_1(\lambda_1 - \lambda_2)\mathbf{x}_1 = \mathbf{0}$. So $c_1 = 0$, and then $c_2 = 0$. Hence a matrix with $n$ different eigenvalues is always diagonalizable.
+**Distinct eigenvalues give independent eigenvectors.** If $`\mathbf{x}_1`$ and $`\mathbf{x}_2`$ have different eigenvalues and $`c_1\mathbf{x}_1 + c_2\mathbf{x}_2 = \mathbf{0}`$, apply $A$ to get $`c_1\lambda_1\mathbf{x}_1 + c_2\lambda_2\mathbf{x}_2 = \mathbf{0}`$, and subtract $\lambda_2$ times the first equation: $`c_1(\lambda_1 - \lambda_2)\mathbf{x}_1 = \mathbf{0}`$. So $c_1 = 0$, and then $c_2 = 0$. Hence a matrix with $n$ different eigenvalues is always diagonalizable.
 
 **When diagonalization fails.** The matrix $D$ with rows $(2,1)$ and $(0,2)$ has $\lambda = 2$ twice. But $D - 2I$ has rows $(0,1)$ and $(0,0)$, with a nullspace of dimension $1$. There is only one independent eigenvector, so there is no invertible $S$. Such a matrix is called **defective**. Software like `np.linalg.eig` still returns two columns, but they are almost parallel, which shows up as a huge condition number for $S$.
 
-**The symmetric case.** Symmetric matrices ($A = A^\top$) are the nicest. Their eigenvalues are real and their eigenvectors can be chosen **orthogonal**. Here is why eigenvectors for different eigenvalues are orthogonal: if $A\mathbf{x} = \lambda\mathbf{x}$ and $A\mathbf{y} = \mu\mathbf{y}$, then $\mathbf{x}^\top A\mathbf{y} = \mu\,\mathbf{x}^\top\mathbf{y}$, and also $\mathbf{x}^\top A\mathbf{y} = (A\mathbf{x})^\top\mathbf{y} = \lambda\,\mathbf{x}^\top\mathbf{y}$ (using $A^\top = A$). So $(\lambda - \mu)\,\mathbf{x}^\top\mathbf{y} = 0$, and $\lambda \ne \mu$ forces $\mathbf{x}^\top\mathbf{y} = 0$. Scale the eigenvectors to length $1$ and you get an orthogonal matrix $Q$. This is the **spectral theorem**:
+**The symmetric case.** Symmetric matrices ($A = A^\top$) are the nicest. Their eigenvalues are real and their eigenvectors can be chosen **orthogonal**. Here is why eigenvectors for different eigenvalues are orthogonal: if $A\mathbf{x} = \lambda\mathbf{x}$ and $A\mathbf{y} = \mu\mathbf{y}$, then $`\mathbf{x}^\top A\mathbf{y} = \mu\,\mathbf{x}^\top\mathbf{y}`$, and also $`\mathbf{x}^\top A\mathbf{y} = (A\mathbf{x})^\top\mathbf{y} = \lambda\,\mathbf{x}^\top\mathbf{y}`$ (using $A^\top = A$). So $`(\lambda - \mu)\,\mathbf{x}^\top\mathbf{y} = 0`$, and $\lambda \ne \mu$ forces $\mathbf{x}^\top\mathbf{y} = 0$. Scale the eigenvectors to length $1$ and you get an orthogonal matrix $Q$. This is the **spectral theorem**:
 
 $$
 A = Q\Lambda Q^\top, \qquad Q^\top Q = I.
 $$
 
-No inverse is needed, since $Q^{-1} = Q^\top$. For $`C = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$, the eigenvalues are $3$ and $1$ with unit eigenvectors $\mathbf{q}_1 = (1,1)/\sqrt2$ and $\mathbf{q}_2 = (1,-1)/\sqrt2$. Multiplying out gives $C = 3\,\mathbf{q}_1\mathbf{q}_1^\top + 1\,\mathbf{q}_2\mathbf{q}_2^\top$: a symmetric matrix is a sum of projection matrices onto perpendicular lines, each scaled by its eigenvalue.
+No inverse is needed, since $Q^{-1} = Q^\top$. For $`C = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$, the eigenvalues are $3$ and $1$ with unit eigenvectors $`\mathbf{q}_1 = (1,1)/\sqrt2`$ and $`\mathbf{q}_2 = (1,-1)/\sqrt2`$. Multiplying out gives $`C = 3\,\mathbf{q}_1\mathbf{q}_1^\top + 1\,\mathbf{q}_2\mathbf{q}_2^\top`$: a symmetric matrix is a sum of projection matrices onto perpendicular lines, each scaled by its eigenvalue.
 
-**Positive definite matrices.** A symmetric matrix is **positive definite** if all its eigenvalues are positive. An equivalent statement is that $\mathbf{x}^\top A\mathbf{x} > 0$ for every nonzero $\mathbf{x}$. (Writing $\mathbf{x} = \sum c_i\mathbf{q}_i$ gives $\mathbf{x}^\top A\mathbf{x} = \sum \lambda_i c_i^2$, which is positive for all $c$ exactly when every $\lambda_i$ is.) If the eigenvalues are only $\ge 0$, the matrix is **positive semidefinite**. For any matrix $M$, the product $M^\top M$ is positive semidefinite, since $\mathbf{x}^\top M^\top M\mathbf{x} = \|M\mathbf{x}\|^2 \ge 0$, and it is positive definite when the columns of $M$ are independent. The example $C$ has eigenvalues $3$ and $1$, so it is positive definite. The matrix with rows $(1,2)$ and $(2,1)$ has eigenvalues $3$ and $-1$, so it is not. These matrices matter in ML because covariance matrices are positive semidefinite, and a loss function whose curvature matrix is positive definite has a bowl-shaped minimum.
+**Positive definite matrices.** A symmetric matrix is **positive definite** if all its eigenvalues are positive. An equivalent statement is that $\mathbf{x}^\top A\mathbf{x} > 0$ for every nonzero $\mathbf{x}$. (Writing $`\mathbf{x} = \sum c_i\mathbf{q}_i`$ gives $\mathbf{x}^\top A\mathbf{x} = \sum \lambda_i c_i^2$, which is positive for all $c$ exactly when every $\lambda_i$ is.) If the eigenvalues are only $\ge 0$, the matrix is **positive semidefinite**. For any matrix $M$, the product $M^\top M$ is positive semidefinite, since $`\mathbf{x}^\top M^\top M\mathbf{x} = \|M\mathbf{x}\|^2 \ge 0`$, and it is positive definite when the columns of $M$ are independent. The example $C$ has eigenvalues $3$ and $1$, so it is positive definite. The matrix with rows $(1,2)$ and $(2,1)$ has eigenvalues $3$ and $-1$, so it is not. These matrices matter in ML because covariance matrices are positive semidefinite, and a loss function whose curvature matrix is positive definite has a bowl-shaped minimum.
 
 **Check yourself**
 
@@ -189,17 +189,17 @@ repeat:
 until v stops changing
 ```
 
-**Why it works.** Write the starting vector in the eigenvector basis: $\mathbf{v}_0 = c_1\mathbf{x}_1 + c_2\mathbf{x}_2 + \dots$. After $k$ multiplications, $A^k\mathbf{v}_0 = c_1\lambda_1^k\mathbf{x}_1 + c_2\lambda_2^k\mathbf{x}_2 + \dots$. If $|\lambda_1|$ is the largest eigenvalue (the **dominant** one), its term outgrows the others, and the normalized vector turns toward $\mathbf{x}_1$. Factor out $\lambda_1^k$: the other terms are multiplied by $(\lambda_i/\lambda_1)^k$, so the error shrinks roughly like $|\lambda_2/\lambda_1|^k$. That ratio controls the speed. If it is $0.4$, each step cuts the error by about $60\%$. If it is $0.99$, convergence crawls.
+**Why it works.** Write the starting vector in the eigenvector basis: $`\mathbf{v}_0 = c_1\mathbf{x}_1 + c_2\mathbf{x}_2 + \dots`$. After $k$ multiplications, $`A^k\mathbf{v}_0 = c_1\lambda_1^k\mathbf{x}_1 + c_2\lambda_2^k\mathbf{x}_2 + \dots`$. If $|\lambda_1|$ is the largest eigenvalue (the **dominant** one), its term outgrows the others, and the normalized vector turns toward $`\mathbf{x}_1`$. Factor out $\lambda_1^k$: the other terms are multiplied by $(\lambda_i/\lambda_1)^k$, so the error shrinks roughly like $|\lambda_2/\lambda_1|^k$. That ratio controls the speed. If it is $0.4$, each step cuts the error by about $`60\%`$. If it is $0.99$, convergence crawls.
 
 **The assumptions.** The method needs $|\lambda_1| > |\lambda_2|$ (a strictly dominant eigenvalue) and a starting vector with $c_1 \ne 0$, meaning it is not exactly perpendicular to the dominant eigenvector. A random start almost always works.
 
-**Reading off the eigenvalue.** Once $\mathbf{v}$ is close to an eigenvector, $\mathbf{v}^\top A\mathbf{v} \approx \lambda_1\,\mathbf{v}^\top\mathbf{v} = \lambda_1$ for a unit vector. This is the **Rayleigh quotient**. For $`A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}`$, the ratio is $2/5 = 0.4$, so a handful of steps gives several correct digits.
+**Reading off the eigenvalue.** Once $\mathbf{v}$ is close to an eigenvector, $`\mathbf{v}^\top A\mathbf{v} \approx \lambda_1\,\mathbf{v}^\top\mathbf{v} = \lambda_1`$ for a unit vector. This is the **Rayleigh quotient**. For $`A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}`$, the ratio is $2/5 = 0.4$, so a handful of steps gives several correct digits.
 
 Variations, in one sentence each: **inverse iteration** applies the power method to $A^{-1}$ to find the smallest eigenvalue, and **shifts** apply it to $(A - \sigma I)^{-1}$ to find the eigenvalue closest to $\sigma$. Production libraries use the **QR algorithm** (repeated QR factorizations) behind `numpy.linalg.eig`, and `numpy.linalg.eigh` for symmetric matrices. Finding eigenvalues as roots of the characteristic polynomial is not done in practice: there is no general formula for the roots of a polynomial of degree five or more, and the root-finding is numerically unreliable.
 
 **Check yourself**
 
-1. In the power method, what goes wrong if $\mathbf{v}_0$ is exactly an eigenvector for the *second* eigenvalue?
+1. In the power method, what goes wrong if $`\mathbf{v}_0`$ is exactly an eigenvector for the *second* eigenvalue?
 2. With $|\lambda_2/\lambda_1| = 0.4$, about how many steps cut the error by a factor of $1000$?
 
 <details>
@@ -312,7 +312,7 @@ for steps in (1, 3, 6, 12):
 
 ![Two contour plots of an elongated bowl with a zig-zag gradient descent path. With a step below the limit it converges, and with a step above the limit it diverges.](assets/gradient-descent-step-limit.png)
 
-*On a bowl with eigenvalues $1$ and $10$, the limit is $2/10 = 0.2$. A step of $0.18$ zig-zags toward the minimum. A step of $0.21$ makes the iterates grow.*
+*On a bowl with eigenvalues $`1`$ and $`10`$, the limit is $`2/10 = 0.2`$. A step of $`0.18`$ zig-zags toward the minimum. A step of $`0.21`$ makes the iterates grow.*
 
 - **Graphs.** The eigenvectors of a matrix built from a graph (the graph Laplacian) split it into clusters, which is the idea behind spectral clustering and one view of graph neural networks. See [clustering](../../../machine-learning/clustering/README.md) and [graph neural networks](../../../deep-learning/graph-neural-networks/README.md).
 - **Markov chains.** The long-run distribution of a Markov chain is an eigenvector with eigenvalue $1$ of its transition matrix, as in [Markov chains and sampling](../../probability-and-statistics/markov-chains-and-sampling/README.md).
@@ -337,7 +337,7 @@ True True
 True
 ```
 
-The eigenvalues are positive, as they must be for a positive definite covariance matrix, and the reconstruction $V\,\mathrm{diag}(w)\,V^\top$ equals the covariance up to rounding. As always, check such identities with `np.allclose`, never `==`.
+The eigenvalues are positive, as they must be for a positive definite covariance matrix, and the reconstruction $`V\,\mathrm{diag}(w)\,V^\top`$ equals the covariance up to rounding. As always, check such identities with `np.allclose`, never `==`.
 
 ## Summary
 

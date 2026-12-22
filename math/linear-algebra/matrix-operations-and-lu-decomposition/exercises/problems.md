@@ -26,7 +26,7 @@ A = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 0 & 0 & 1 \end{bmatrix}
 ```
 by row operations on $[A \mid I]$, and verify it by multiplying.
 
-**6. Determinants.** Find (a) $`\det \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}`$. (b) The determinant of the $3 \times 3$ matrix with rows $(2,1,-1)$, $(4,3,1)$, $(-2,2,5)$, from its pivots. (c) The determinant of the matrix with rows $(0,2,1)$, $(1,1,1)$, $(2,1,3)$, which needs a row exchange. (d) For $`A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}`$ and $`B = \begin{bmatrix} 0 & 1 \\ 1 & 2 \end{bmatrix}`$, check that $\det(AB) = \det A\,\det B$.
+**6. Determinants.** Find (a) $`\det \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}`$. (b) The determinant of the $3 \times 3$ matrix with rows $(2,1,-1)$, $(4,3,1)$, $(-2,2,5)$, from its pivots. (c) The determinant of the matrix with rows $(0,2,1)$, $(1,1,1)$, $(2,1,3)$, which needs a row exchange. (d) For $`A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}`$ and $`B = \begin{bmatrix} 0 & 1 \\ 1 & 2 \end{bmatrix}`$, check that $`\det(AB) = \det A\,\det B`$.
 
 ## LU, transposes, and code
 

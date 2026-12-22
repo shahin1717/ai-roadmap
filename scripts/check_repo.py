@@ -9,6 +9,7 @@ Checks:
 - every relative link in Markdown files and notebook Markdown cells resolves
 - no bare `\\\\` (matrix row break) in math: GitHub's Markdown step eats one backslash,
   so use a ```math fence for display math or $`...`$ for inline math instead
+- no `\\,` `\\{` `\\%` or similar in plain $...$ math in Markdown files, for the same reason
 """
 import json
 import re
@@ -21,6 +22,8 @@ COURSES = ["getting-started", "math/linear-algebra", "math/calculus-and-optimiza
 REQUIRED = ["README.md", "resources.md"]
 FORBIDDEN = {".pdf", ".docx", ".pptx", ".epub"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+PLAIN_MATH = re.compile(r"\$[^$\n]+\$")
+CODE = re.compile(r"^[ \t]*```.*?^[ \t]*```[ \t]*$|(?<![`$])`[^`\n]+`(?!\$)", re.S | re.M)
 SAFE_MATH = re.compile(r"```math\n.*?\n```|\$`.*?`\$", re.S)
 
 
@@ -65,6 +68,12 @@ def main():
             for n, line in enumerate(SAFE_MATH.sub(lambda m: "\n" * m.group(0).count("\n"), markdown_sources(p)).splitlines(), 1):
                 if "\\\\" in line:
                     errors.append(f"bare \\\\ in math (use a ```math fence or $`...`$): {p.relative_to(ROOT)}:{n}")
+            if p.suffix == ".md":
+                plain = SAFE_MATH.sub(lambda m: "\n" * m.group(0).count("\n"), markdown_sources(p))
+                plain = CODE.sub(lambda m: "\n" * m.group(0).count("\n"), plain)
+                for n, line in enumerate(plain.splitlines(), 1):
+                    if any(re.search(r"\\[,;:!{}%|]", m) for m in PLAIN_MATH.findall(line)):
+                        errors.append(f"escape GitHub drops in plain math (use $`...`$ or a ```math fence): {p.relative_to(ROOT)}:{n}")
             for target in LINK.findall(markdown_sources(p)):
                 if re.match(r"^[a-z]+:", target) or target.startswith("#"):
                     continue

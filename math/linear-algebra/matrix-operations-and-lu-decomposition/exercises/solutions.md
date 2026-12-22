@@ -9,7 +9,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 AB = \begin{bmatrix} 2\cdot1 + 0\cdot2 & 2\cdot4 + 0\cdot0 \\ 1\cdot1 + 3\cdot2 & 1\cdot4 + 3\cdot0 \end{bmatrix}
 = \begin{bmatrix} 2 & 8 \\ 7 & 4 \end{bmatrix}.
 ```
-(b) $A\,(1, 2) = 1\cdot(2, 1) + 2\cdot(0, 3) = (2, 7)$, the first column of $AB$.
+(b) $`A\,(1, 2) = 1\cdot(2, 1) + 2\cdot(0, 3) = (2, 7)`$, the first column of $AB$.
 
 (c)
 ```math
@@ -20,7 +20,7 @@ The two products are different.
 
 ## 2. True or false?
 
-- (a) True. Both groupings mean "apply $C$, then $B$, then $A$".
+- (a) True. Both groupings mean "apply $C$, then $B$, then $`A`$".
 - (b) False. Example: $`A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}`$, $`B = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}`$ give $`AB = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}`$ and $`BA = \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}`$.
 - (c) True. This is the distributive law.
 - (d) False in general. Expanding gives $A^2 + AB + BA + B^2$, and $AB + BA$ equals $2AB$ only when $AB = BA$. The matrices of (b) are a counterexample.
@@ -132,7 +132,7 @@ L = \begin{bmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ 0 & 2 & 1 \end{bmatrix},\qquad
 U = \begin{bmatrix} 1 & 2 & 1 \\ 0 & 2 & -2 \\ 0 & 0 & 5 \end{bmatrix}.
 ```
 
-Check: row 2 of $LU$ is $3\,(1,2,1) + (0,2,-2) = (3, 8, 1)$, and row 3 is $0 + 2\,(0,2,-2) + (0,0,5) = (0, 4, 1)$. Both match $A$.
+Check: row 2 of $LU$ is $`3\,(1,2,1) + (0,2,-2) = (3, 8, 1)`$, and row 3 is $`0 + 2\,(0,2,-2) + (0,0,5) = (0, 4, 1)`$. Both match $A$.
 
 ```python
 L = np.array([[1, 0, 0], [3, 1, 0], [0, 2, 1]])

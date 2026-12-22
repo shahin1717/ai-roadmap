@@ -35,4 +35,4 @@ A short notebook or script that runs top to bottom, with the plots, plus your wr
 
 ## Stretch (optional)
 
-Add `sin`, `cos`, and `relu` to your class and differentiate $\mathrm{relu}(w_1 x + b)\,w_2$ at a point where $w_1 x + b < 0$. What do you get, and what does it say about a dead ReLU? Then add a `__repr__` so that `print(u)` shows both the value and the derivative.
+Add `sin`, `cos`, and `relu` to your class and differentiate $`\mathrm{relu}(w_1 x + b)\,w_2`$ at a point where $w_1 x + b < 0$. What do you get, and what does it say about a dead ReLU? Then add a `__repr__` so that `print(u)` shows both the value and the derivative.

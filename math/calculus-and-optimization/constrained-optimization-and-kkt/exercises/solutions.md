@@ -50,7 +50,7 @@ y <= x^2: endpoints inside: [True, True]  midpoint [0. 1.] inside: False
 
 ## 3. Projected gradient by hand
 
-(a) The gradient is $(2(x - 4), 2(y + 1))$. At $(1, 1)$ it is $(-6, 4)$, so the raw step is $(1, 1) - 0.25(-6, 4) = (2.5, 0)$. Its norm is $2.5 > 2$, so we scale by $2/2.5$ to get $\mathbf{x}_1 = (2, 0)$. At $(2, 0)$ the gradient is $(-4, 2)$, the raw step is $(3, -0.5)$ with norm $\approx 3.041$, and scaling gives $\mathbf{x}_2 \approx (1.973, -0.329)$. (b) Because $f$ is the squared distance to $(4, -1)$, the best point of the disc is the disc point nearest to $(4, -1)$, namely $2(4, -1)/\sqrt{17} \approx (1.940, -0.485)$, and the iterates approach it.
+(a) The gradient is $(2(x - 4), 2(y + 1))$. At $(1, 1)$ it is $(-6, 4)$, so the raw step is $(1, 1) - 0.25(-6, 4) = (2.5, 0)$. Its norm is $2.5 > 2$, so we scale by $2/2.5$ to get $`\mathbf{x}_1 = (2, 0)`$. At $(2, 0)$ the gradient is $(-4, 2)$, the raw step is $(3, -0.5)$ with norm $\approx 3.041$, and scaling gives $`\mathbf{x}_2 \approx (1.973, -0.329)`$. (b) Because $f$ is the squared distance to $(4, -1)$, the best point of the disc is the disc point nearest to $(4, -1)$, namely $2(4, -1)/\sqrt{17} \approx (1.940, -0.485)$, and the iterates approach it.
 
 ```python
 f3_grad = lambda p: np.array([2 * (p[0] - 4), 2 * (p[1] + 1)])
@@ -161,7 +161,7 @@ multipliers in (a): [2.]   in (c): [3. 2.]
 
 ## 8. Reading multipliers
 
-(a) The constraints with $g_j = 0$: only $g_2$. (b) A constraint with $\mu_j = 0$ that is inactive is not touching the solution, so $g_1$ and $g_3$ can be removed without moving the optimum: the same point still satisfies all the KKT conditions of the smaller problem. (c) Loosening $g_2 \le 0$ to $g_2 \le 0.1$ lowers the best value by about $\mu_2 \times 0.1 = 0.3$. (d) Complementary slackness requires $\mu_1 g_1 = 0$, but $2\times(-0.5) = -1 \ne 0$. An inactive rule cannot have a positive price. (e) The support vectors are the points with $\alpha_i > 0$, points $2$ and $4$. The other three have $\alpha_i = 0$, which by complementary slackness is allowed only when $y_i(\mathbf{w}\cdot\mathbf{x}_i + b) \ge 1$ holds as an inequality: they are on or beyond the edge of the strip (generally strictly beyond). And $\sum_i\alpha_i y_i = 0.5 - 0.5 = 0$, as stationarity in $b$ requires.
+(a) The constraints with $g_j = 0$: only $g_2$. (b) A constraint with $\mu_j = 0$ that is inactive is not touching the solution, so $g_1$ and $g_3$ can be removed without moving the optimum: the same point still satisfies all the KKT conditions of the smaller problem. (c) Loosening $g_2 \le 0$ to $g_2 \le 0.1$ lowers the best value by about $\mu_2 \times 0.1 = 0.3$. (d) Complementary slackness requires $\mu_1 g_1 = 0$, but $2\times(-0.5) = -1 \ne 0$. An inactive rule cannot have a positive price. (e) The support vectors are the points with $\alpha_i > 0$, points $2$ and $4$. The other three have $\alpha_i = 0$, which by complementary slackness is allowed only when $`y_i(\mathbf{w}\cdot\mathbf{x}_i + b) \ge 1`$ holds as an inequality: they are on or beyond the edge of the strip (generally strictly beyond). And $\sum_i\alpha_i y_i = 0.5 - 0.5 = 0$, as stationarity in $b$ requires.
 
 ```python
 alpha = np.array([0, 0.5, 0, 0.5, 0.0])

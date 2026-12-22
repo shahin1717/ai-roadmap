@@ -58,7 +58,7 @@ By the end of this topic you can:
 | $D_{\mathbf{u}} f$ | the directional derivative of $f$ in the direction of the unit vector $\mathbf{u}$ |
 | $J_F$ | the Jacobian matrix: all first partials of a vector-valued function $F$ |
 | $H$ | the Hessian matrix: all second partials of a scalar function |
-| $\iint_R f\,dA$ | the double integral of $f$ over the region $R$ of the plane; $dA$ is a tiny piece of area |
+| $`\iint_R f\,dA`$ | the double integral of $f$ over the region $R$ of the plane; $dA$ is a tiny piece of area |
 
 ### 1. Surfaces, contours, and partial derivatives
 
@@ -69,7 +69,7 @@ Drawing a surface on paper is awkward, so mapmakers use **contour lines**: the c
 **Partial derivatives.** Stand at $(1, 1)$ on the bowl and walk in the $x$ direction only, so $y$ stays frozen at $1$. You trace the **slice curve** $f(x, 1) = x^2 + 2$, an ordinary one-variable function. Its slope at $x = 1$ is the **partial derivative** of $f$ with respect to $x$.
 
 ![Left: elliptical contours of x squared plus 2 y squared with a horizontal orange line at y equals 1 and a dot at (1, 1). Right: the parabola x squared plus 2 with a dashed tangent line of slope 2 at x equals 1.](assets/slice-and-partial.png)
-*Cutting the surface along $y = 1$ gives a plain curve, and its slope is the partial derivative.*
+*Cutting the surface along $`y = 1`$ gives a plain curve, and its slope is the partial derivative.*
 
 **Definition.** $f_x(a, b) = \displaystyle\lim_{h\to 0}\frac{f(a+h, b) - f(a, b)}{h}$, and likewise $f_y(a, b) = \displaystyle\lim_{h\to 0}\frac{f(a, b+h) - f(a, b)}{h}$. The curly $\partial$ (say "partial") is a reminder that other variables are being held fixed. For the bowl at $(1,1)$: $\dfrac{(1+h)^2 + 2 - 3}{h} = \dfrac{2h + h^2}{h} = 2 + h \to 2$.
 
@@ -95,13 +95,15 @@ Drawing a surface on paper is awkward, so mapmakers use **contour lines**: the c
 
 ### 2. The chain rule
 
-Recall the one-variable chain rule: $\frac{d}{dt}f(x(t)) = f'(x)\,x'(t)$. Now let $f$ depend on two quantities that both move with time, $x(t)$ and $y(t)$. In a short time $dt$, $x$ changes by about $x'\,dt$ and $y$ by about $y'\,dt$. The change in $f$ is then the $x$ slope times the $x$ step plus the $y$ slope times the $y$ step:
+Recall the one-variable chain rule: $`\frac{d}{dt}f(x(t)) = f'(x)\,x'(t)`$. Now let $f$ depend on two quantities that both move with time, $x(t)$ and $y(t)$. In a short time $dt$, $x$ changes by about $`x'\,dt`$ and $y$ by about $`y'\,dt`$. The change in $f$ is then the $x$ slope times the $x$ step plus the $y$ slope times the $y$ step:
 
-$$\frac{df}{dt} = f_x\,\frac{dx}{dt} + f_y\,\frac{dy}{dt}.$$
+```math
+\frac{df}{dt} = f_x\,\frac{dx}{dt} + f_y\,\frac{dy}{dt}.
+```
 
 *Example.* $f = x^2y$ with $x = t^2$, $y = t^3$. The chain rule gives $2xy\cdot 2t + x^2\cdot 3t^2 = 4t^6 + 3t^6 = 7t^6$. Substituting first gives $f = t^7$, whose derivative is $7t^6$. They agree.
 
-When the inputs are themselves functions of two variables, $f(u, v)$ with $u(x, y)$ and $v(x, y)$, the rule is $\frac{\partial f}{\partial x} = f_u\,u_x + f_v\,v_x$, and the same with $y$. A **tree diagram** keeps it straight: draw $f$ at the top, its inputs below, and their inputs below that, labelling each branch with the partial derivative along it (the sketch shows the branches that lead to $x$). To get $\partial f/\partial x$, multiply the labels along each path that ends at $x$, then add the paths.
+When the inputs are themselves functions of two variables, $f(u, v)$ with $u(x, y)$ and $v(x, y)$, the rule is $`\frac{\partial f}{\partial x} = f_u\,u_x + f_v\,v_x`$, and the same with $y$. A **tree diagram** keeps it straight: draw $f$ at the top, its inputs below, and their inputs below that, labelling each branch with the partial derivative along it (the sketch shows the branches that lead to $x$). To get $\partial f/\partial x$, multiply the labels along each path that ends at $x$, then add the paths.
 
 ```mermaid
 graph TD
@@ -111,7 +113,7 @@ graph TD
   v -->|v_x| x
 ```
 
-*Example.* $f = uv$, $u = x + y$, $v = xy$. Two paths reach $x$ (through $u$ and through $v$): $\frac{\partial f}{\partial x} = v\cdot 1 + u\cdot y = xy + (x+y)y = 2xy + y^2$. Expanding first, $f = x^2y + xy^2$, and its $x$ partial is the same. **Total versus partial.** If $y$ itself depends on $x$, then $\frac{d}{dx}f(x, y(x)) = f_x + f_y\,\frac{dy}{dx}$. This **total derivative** counts the direct effect of $x$ and the indirect effect through $y$, while the partial $f_x$ counts only the direct one. In differential form, $df = f_x\,dx + f_y\,dy$.
+*Example.* $f = uv$, $u = x + y$, $v = xy$. Two paths reach $x$ (through $u$ and through $v$): $\frac{\partial f}{\partial x} = v\cdot 1 + u\cdot y = xy + (x+y)y = 2xy + y^2$. Expanding first, $f = x^2y + xy^2$, and its $x$ partial is the same. **Total versus partial.** If $y$ itself depends on $x$, then $`\frac{d}{dx}f(x, y(x)) = f_x + f_y\,\frac{dy}{dx}`$. This **total derivative** counts the direct effect of $x$ and the indirect effect through $y$, while the partial $f_x$ counts only the direct one. In differential form, $`df = f_x\,dx + f_y\,dy`$.
 
 **Check yourself**
 
@@ -121,7 +123,7 @@ graph TD
 <details>
 <summary>Answers</summary>
 
-1. $df/dt = 2\cos t\,(-\sin t) + 2\sin t\,\cos t = 0$. On the unit circle $f = 1$ never changes.
+1. $`df/dt = 2\cos t\,(-\sin t) + 2\sin t\,\cos t = 0`$. On the unit circle $f = 1$ never changes.
 2. Paths through $u$ and $v$: $2u\cdot y + 1\cdot 1 = 2xy^2 + 1$.
 
 </details>
@@ -159,40 +161,44 @@ Now use what the [dot product](../../linear-algebra/vectors-and-matrices/README.
 
 ### 4. The Jacobian
 
-A **vector-valued function** $F:\mathbb{R}^n \to \mathbb{R}^m$ takes $n$ numbers and returns $m$ numbers, such as $F(x, y) = (x^2 - y,\; xy)$. Its **Jacobian** is the $m\times n$ matrix of all first partials: entry $(i, j)$ is $\partial F_i/\partial x_j$. Row $i$ is the gradient of output $i$ written as a row.
+A **vector-valued function** $F:\mathbb{R}^n \to \mathbb{R}^m$ takes $n$ numbers and returns $m$ numbers, such as $`F(x, y) = (x^2 - y,\; xy)`$. Its **Jacobian** is the $m\times n$ matrix of all first partials: entry $(i, j)$ is $\partial F_i/\partial x_j$. Row $i$ is the gradient of output $i$ written as a row.
 
 ```math
 J_F = \begin{pmatrix} 2x & -1 \\ y & x \end{pmatrix}, \qquad J_F(1, 2) = \begin{pmatrix} 2 & -1 \\ 2 & 1 \end{pmatrix}.
 ```
 
-The Jacobian is the multivariable version of the slope. Near a point $\mathbf{a}$, $F(\mathbf{a} + \boldsymbol{\Delta}) \approx F(\mathbf{a}) + J_F(\mathbf{a})\,\boldsymbol{\Delta}$: close up, a curved map looks like a [linear transformation](../../linear-algebra/linear-transformations/README.md). Check at $\mathbf{a} = (1, 2)$, where $F(\mathbf{a}) = (-1, 2)$, with the step $\boldsymbol{\Delta} = (0.1, -0.05)$. The true value is $F(1.1, 1.95) = (-0.74, 2.145)$, and the linear model gives $(-1, 2) + (0.25, 0.15)\to(-0.75, 2.15)$. Here $\det J_F(1, 2) = 4$, so tiny shapes near $(1, 2)$ have their area multiplied by about $4$ (we use this in section 7).
+The Jacobian is the multivariable version of the slope. Near a point $\mathbf{a}$, $`F(\mathbf{a} + \boldsymbol{\Delta}) \approx F(\mathbf{a}) + J_F(\mathbf{a})\,\boldsymbol{\Delta}`$: close up, a curved map looks like a [linear transformation](../../linear-algebra/linear-transformations/README.md). Check at $\mathbf{a} = (1, 2)$, where $F(\mathbf{a}) = (-1, 2)$, with the step $\boldsymbol{\Delta} = (0.1, -0.05)$. The true value is $F(1.1, 1.95) = (-0.74, 2.145)$, and the linear model gives $(-1, 2) + (0.25, 0.15)\to(-0.75, 2.15)$. Here $\det J_F(1, 2) = 4$, so tiny shapes near $(1, 2)$ have their area multiplied by about $4$ (we use this in section 7).
 
-**The chain rule is a product of Jacobians.** If $G\circ F$ means "apply $F$, then $G$", then
+**The chain rule is a product of Jacobians.** If $G\circ F$ means "apply $F$, then $`G`$", then
 
-$$J_{G\circ F}(\mathbf{a}) = J_G\big(F(\mathbf{a})\big)\;J_F(\mathbf{a}).$$
+```math
+J_{G\circ F}(\mathbf{a}) = J_G\big(F(\mathbf{a})\big)\;J_F(\mathbf{a}).
+```
 
-The shapes must fit: $G:\mathbb{R}^m\to\mathbb{R}^p$ gives a $p\times m$ matrix, which multiplies the $m\times n$ matrix $J_F$ to leave $p\times n$. Take $G(u, v) = u^2 + v$, a scalar with $J_G = (2u,\; 1)$. At $F(1, 2) = (-1, 2)$ this row is $(-2,\; 1)$, and $`(-2,\; 1)\begin{pmatrix} 2 & -1 \\ 2 & 1 \end{pmatrix} = (-2,\; 3)`$. So the gradient of $G(F(x, y)) = (x^2 - y)^2 + xy$ at $(1, 2)$ is $(-2, 3)$. Differentiating that formula directly gives $2(x^2 - y)(2x) + y = -2$ and $2(x^2-y)(-1) + x = 3$. Same answer. The tree diagram of section 2 is this product written out entry by entry. A scalar function's Jacobian is a single row $(\nabla f)^\top$, so we treat the gradient as a column and the Jacobian as its transpose.
+The shapes must fit: $G:\mathbb{R}^m\to\mathbb{R}^p$ gives a $p\times m$ matrix, which multiplies the $m\times n$ matrix $J_F$ to leave $p\times n$. Take $G(u, v) = u^2 + v$, a scalar with $`J_G = (2u,\; 1)`$. At $F(1, 2) = (-1, 2)$ this row is $`(-2,\; 1)`$, and $`(-2,\; 1)\begin{pmatrix} 2 & -1 \\ 2 & 1 \end{pmatrix} = (-2,\; 3)`$. So the gradient of $G(F(x, y)) = (x^2 - y)^2 + xy$ at $(1, 2)$ is $(-2, 3)$. Differentiating that formula directly gives $2(x^2 - y)(2x) + y = -2$ and $2(x^2-y)(-1) + x = 3$. Same answer. The tree diagram of section 2 is this product written out entry by entry. A scalar function's Jacobian is a single row $(\nabla f)^\top$, so we treat the gradient as a column and the Jacobian as its transpose.
 
 **Check yourself**
 
 1. What shape is the Jacobian of $F:\mathbb{R}^3\to\mathbb{R}^2$? What is the Jacobian of $f(\mathbf{x}) = \mathbf{c}\cdot\mathbf{x}$?
-2. Why is the order $J_G\,J_F$ and not $J_F\,J_G$?
+2. Why is the order $`J_G\,J_F`$ and not $`J_F\,J_G`$?
 
 <details>
 <summary>Answers</summary>
 
 1. It is $2\times 3$. For $f = \mathbf{c}\cdot\mathbf{x}$ it is the row $\mathbf{c}^\top$, so $\nabla f = \mathbf{c}$.
-2. $F$ acts first, so its matrix must touch the input vector, on the right. The shapes agree only in the order $J_G\,J_F$.
+2. $F$ acts first, so its matrix must touch the input vector, on the right. The shapes agree only in the order $`J_G\,J_F`$.
 
 </details>
 
 ### 5. The Hessian, approximations, and critical points
 
-The gradient says how $f$ changes. The **Hessian** says how the gradient changes: it is the $n\times n$ matrix of second partials, $H_{ij} = \frac{\partial^2 f}{\partial x_i\,\partial x_j}$, or in other words the Jacobian of $\nabla f$. By Clairaut's theorem it is symmetric. For $g(x, y) = x^3 + 2xy + y^2$ at $(1, 1)$: $`\nabla g(1,1) = \begin{pmatrix} 5 \\ 4 \end{pmatrix}`$ and $`H(1,1) = \begin{pmatrix} 6x & 2 \\ 2 & 2 \end{pmatrix}_{x=1} = \begin{pmatrix} 6 & 2 \\ 2 & 2 \end{pmatrix}`$.
+The gradient says how $f$ changes. The **Hessian** says how the gradient changes: it is the $n\times n$ matrix of second partials, $`H_{ij} = \frac{\partial^2 f}{\partial x_i\,\partial x_j}`$, or in other words the Jacobian of $\nabla f$. By Clairaut's theorem it is symmetric. For $g(x, y) = x^3 + 2xy + y^2$ at $(1, 1)$: $`\nabla g(1,1) = \begin{pmatrix} 5 \\ 4 \end{pmatrix}`$ and $`H(1,1) = \begin{pmatrix} 6x & 2 \\ 2 & 2 \end{pmatrix}_{x=1} = \begin{pmatrix} 6 & 2 \\ 2 & 2 \end{pmatrix}`$.
 
 Two approximations near a point $\mathbf{a}$, for a small step $\boldsymbol{\Delta}$ (the one-variable versions are the tangent line and the parabola $f(a) + f'(a)\Delta + \frac12 f''(a)\Delta^2$):
 
-$$\text{linear: } f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot\boldsymbol{\Delta}, \qquad \text{quadratic: } f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot\boldsymbol{\Delta} + \tfrac12\,\boldsymbol{\Delta}^\top H(\mathbf{a})\,\boldsymbol{\Delta}.$$
+```math
+\text{linear: } f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot\boldsymbol{\Delta}, \qquad \text{quadratic: } f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot\boldsymbol{\Delta} + \tfrac12\,\boldsymbol{\Delta}^\top H(\mathbf{a})\,\boldsymbol{\Delta}.
+```
 
 The quadratic one is the multivariable **Taylor polynomial of degree 2**. The linear one is the tangent plane. For $g$ with $\boldsymbol{\Delta} = (0.1, 0.1)$: the true value is $g(1.1, 1.1) = 4.961$, the linear model gives $4 + 0.5 + 0.4 = 4.9$, and the quadratic adds $\frac12(6 + 2\cdot2 + 2)(0.01) = 0.06$ to reach $4.96$. The term $\boldsymbol{\Delta}^\top H\boldsymbol{\Delta}$ measures the curvature along the step: for a unit direction $\mathbf{u}$, the number $\mathbf{u}^\top H\mathbf{u}$ is how sharply $f$ bends that way. Halving the step cuts the linear error by about $4$ and the quadratic error by about $8$ (the notebook measures it).
 
@@ -205,7 +211,7 @@ The quadratic one is the multivariable **Taylor polynomial of degree 2**. The li
 | mixed signs | up in some directions, down in others | saddle point |
 | some zero, rest of one sign | flat in some direction | test is inconclusive |
 
-*Worked examples.* Let $h(x, y) = x^3 - 3x + y^2$. Then $\nabla h = (3x^2 - 3,\; 2y) = \mathbf{0}$ at $(1, 0)$ and $(-1, 0)$, and $H = \operatorname{diag}(6x, 2)$. At $(1, 0)$ the eigenvalues are $6, 2$: a **minimum** with value $-2$. At $(-1, 0)$ they are $-6, 2$: a **saddle**. For $k(x, y) = -x^2 + 2x - 2y^2 + 1$, the gradient vanishes at $(1, 0)$ and $H = \operatorname{diag}(-2, -4)$: a **maximum** with value $2$.
+*Worked examples.* Let $h(x, y) = x^3 - 3x + y^2$. Then $`\nabla h = (3x^2 - 3,\; 2y) = \mathbf{0}`$ at $(1, 0)$ and $(-1, 0)$, and $H = \operatorname{diag}(6x, 2)$. At $(1, 0)$ the eigenvalues are $6, 2$: a **minimum** with value $-2$. At $(-1, 0)$ they are $-6, 2$: a **saddle**. For $k(x, y) = -x^2 + 2x - 2y^2 + 1$, the gradient vanishes at $(1, 0)$ and $H = \operatorname{diag}(-2, -4)$: a **maximum** with value $2$.
 
 ![Three panels of contour lines: closed ovals around a minimum, closed ovals around a maximum, and a pair of crossing curves around a saddle, each with green arrows along the Hessian eigenvector directions.](assets/critical-points.png)
 *Same recipe, three pictures: contours close into loops around a minimum or maximum, and cross like an X at a saddle.*
@@ -226,70 +232,74 @@ Look at the eigenvalues, not the diagonal entries. For $x^2 + 4xy + y^2$ the Hes
 <summary>Answers</summary>
 
 1. $\nabla f = (y, x) = (3, 2)$, so $6 + 3(0.1) + 2(-0.1) = 6.1$. The true value is $6.09$.
-2. $\nabla f = (2x - 4,\; 2y + 2) = \mathbf{0}$ at $(2, -1)$, and $H = 2I$, so it is a minimum, with value $-5$.
+2. $`\nabla f = (2x - 4,\; 2y + 2) = \mathbf{0}`$ at $(2, -1)$, and $H = 2I$, so it is a minimum, with value $-5$.
 
 </details>
 
 ### 6. Double integrals
 
-In one variable, the integral is the area under a curve, a limit of sums of thin strips. In two variables, the **double integral** $\iint_R f\,dA$ is the volume under the surface $z = f(x, y)$ above a region $R$. Cut $R$ into tiny rectangles of area $\Delta A = \Delta x\,\Delta y$, build a thin box on each with height $f$ at the rectangle's center, and add up the volumes. The **double Riemann sum** $\sum f(x_i, y_j)\,\Delta A$ settles on the double integral as the pieces shrink.
+In one variable, the integral is the area under a curve, a limit of sums of thin strips. In two variables, the **double integral** $`\iint_R f\,dA`$ is the volume under the surface $z = f(x, y)$ above a region $R$. Cut $R$ into tiny rectangles of area $`\Delta A = \Delta x\,\Delta y`$, build a thin box on each with height $f$ at the rectangle's center, and add up the volumes. The **double Riemann sum** $`\sum f(x_i, y_j)\,\Delta A`$ settles on the double integral as the pieces shrink.
 
 ![Left: a rectangle cut into a grid with a dot at the center of each cell. Middle and right: a triangle with vertical slices and with horizontal slices.](assets/double-integral-regions.png)
 *Left: a Riemann sum samples every cell. Middle and right: the same triangle sliced two ways.*
 
 To compute it, do two one-variable integrals in a row (an **iterated integral**). **Fubini's theorem** says that for a continuous $f$ on a rectangle, either order gives the same answer. Take $f = x^2 + y$ on $[0, 1]\times[0, 2]$:
 
-- $dx$ first: $\int_0^1 (x^2 + y)\,dx = \frac13 + y$, then $\int_0^2\left(\frac13 + y\right)dy = \frac23 + 2 = \frac83$.
-- $dy$ first: $\int_0^2 (x^2 + y)\,dy = 2x^2 + 2$, then $\int_0^1 (2x^2 + 2)\,dx = \frac23 + 2 = \frac83$.
+- $dx$ first: $`\int_0^1 (x^2 + y)\,dx = \frac13 + y`$, then $\int_0^2\left(\frac13 + y\right)dy = \frac23 + 2 = \frac83$.
+- $dy$ first: $`\int_0^2 (x^2 + y)\,dy = 2x^2 + 2`$, then $`\int_0^1 (2x^2 + 2)\,dx = \frac23 + 2 = \frac83`$.
 
-For a region that is not a rectangle, the **inner limits depend on the outer variable**, and the outer limits are plain numbers. Take the triangle $0 \le y \le x \le 1$ and $f = xy$. Slicing by $x$: $\int_0^1\int_0^x xy\,dy\,dx = \int_0^1 \frac{x^3}{2}\,dx = \frac18$. Slicing by $y$ (so $x$ runs from $y$ to $1$): $\int_0^1\int_y^1 xy\,dx\,dy = \int_0^1 \frac{y(1 - y^2)}{2}\,dy = \frac18$. Sketch the region first, then pick the order that gives easier limits. Setting $f = 1$ gives area: the triangle has area $\frac12$.
+For a region that is not a rectangle, the **inner limits depend on the outer variable**, and the outer limits are plain numbers. Take the triangle $0 \le y \le x \le 1$ and $f = xy$. Slicing by $x$: $`\int_0^1\int_0^x xy\,dy\,dx = \int_0^1 \frac{x^3}{2}\,dx = \frac18`$. Slicing by $y$ (so $x$ runs from $y$ to $1$): $`\int_0^1\int_y^1 xy\,dx\,dy = \int_0^1 \frac{y(1 - y^2)}{2}\,dy = \frac18`$. Sketch the region first, then pick the order that gives easier limits. Setting $f = 1$ gives area: the triangle has area $\frac12$.
 
-The **average value** of $f$ over $R$ is $\frac{1}{\text{area}(R)}\iint_R f\,dA$. For the rectangle example it is $\frac{8/3}{2} = \frac43$, and for $f = xy$ on the triangle it is $\frac{1/8}{1/2} = \frac14$.
+The **average value** of $f$ over $R$ is $`\frac{1}{\text{area}(R)}\iint_R f\,dA`$. For the rectangle example it is $\frac{8/3}{2} = \frac43$, and for $f = xy$ on the triangle it is $\frac{1/8}{1/2} = \frac14$.
 
 **Check yourself**
 
-1. Compute $\iint f\,dA$ for $f = xy$ over $[0, 2]\times[0, 3]$.
-2. Write an iterated integral for $\iint_T f\,dA$, where $T$ is the triangle with corners $(0,0)$, $(2,0)$, $(0,2)$.
+1. Compute $`\iint f\,dA`$ for $f = xy$ over $[0, 2]\times[0, 3]$.
+2. Write an iterated integral for $`\iint_T f\,dA`$, where $T$ is the triangle with corners $(0,0)$, $(2,0)$, $(0,2)$.
 
 <details>
 <summary>Answers</summary>
 
-1. The integrand splits: $\int_0^2 x\,dx\cdot\int_0^3 y\,dy = 2\cdot 4.5 = 9$.
-2. The slanted side is $y = 2 - x$, so $\int_0^2\int_0^{2-x} f\,dy\,dx$.
+1. The integrand splits: $`\int_0^2 x\,dx\cdot\int_0^3 y\,dy = 2\cdot 4.5 = 9`$.
+2. The slanted side is $y = 2 - x$, so $`\int_0^2\int_0^{2-x} f\,dy\,dx`$.
 
 </details>
 
 ### 7. Changing variables, the Gaussian integral, and probability
 
-Some regions and formulas are awkward in $x, y$ (discs, and anything with $x^2 + y^2$ in it). The fix is to change to coordinates $(u, v)$ with $x = x(u, v)$, $y = y(u, v)$. A tiny $du \times dv$ rectangle maps to a small patch in the $xy$ plane, and since the Jacobian is the local linear map, the patch's area is $|\det J|\,du\,dv$ (a determinant is an area scale factor, as in [linear transformations](../../linear-algebra/linear-transformations/README.md)). So
+Some regions and formulas are awkward in $x, y$ (discs, and anything with $x^2 + y^2$ in it). The fix is to change to coordinates $(u, v)$ with $x = x(u, v)$, $y = y(u, v)$. A tiny $du \times dv$ rectangle maps to a small patch in the $xy$ plane, and since the Jacobian is the local linear map, the patch's area is $`|\det J|\,du\,dv`$ (a determinant is an area scale factor, as in [linear transformations](../../linear-algebra/linear-transformations/README.md)). So
 
-$$\iint_R f(x, y)\,dx\,dy = \iint_S f\big(x(u, v),\, y(u, v)\big)\,\lvert\det J\rvert\,du\,dv.$$
+```math
+\iint_R f(x, y)\,dx\,dy = \iint_S f\big(x(u, v),\, y(u, v)\big)\,\lvert\det J\rvert\,du\,dv.
+```
 
-Here $`J = \begin{pmatrix} x_u & x_v \\ y_u & y_v \end{pmatrix}`$ holds the partials of $x$ and $y$ with respect to $u$ and $v$. **Polar coordinates**, $x = r\cos\theta$, $y = r\sin\theta$, give $`J = \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix}`$ and $\det J = r\cos^2\theta + r\sin^2\theta = r$. So $dA = r\,dr\,d\theta$. The picture explains the factor: a patch at radius $r$ has one side $dr$ and the other side an arc of length $r\,d\theta$.
+Here $`J = \begin{pmatrix} x_u & x_v \\ y_u & y_v \end{pmatrix}`$ holds the partials of $x$ and $y$ with respect to $u$ and $v$. **Polar coordinates**, $x = r\cos\theta$, $y = r\sin\theta$, give $`J = \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix}`$ and $\det J = r\cos^2\theta + r\sin^2\theta = r$. So $`dA = r\,dr\,d\theta`$. The picture explains the factor: a patch at radius $r$ has one side $dr$ and the other side an arc of length $`r\,d\theta`$.
 
 ![A small patch between two circles and two rays, labelled with side lengths dr and r times d theta.](assets/polar-area-element.png)
-*Far from the origin, a fixed angle step $d\theta$ sweeps a longer arc, so the patch is bigger.*
+*Far from the origin, a fixed angle step $`d\theta`$ sweeps a longer arc, so the patch is bigger.*
 
-*Examples.* The area of a disc of radius $R$ is $\int_0^{2\pi}\int_0^R r\,dr\,d\theta = \pi R^2$. And $\iint_{x^2+y^2\le1}(x^2 + y^2)\,dA = \int_0^{2\pi}\int_0^1 r^2\cdot r\,dr\,d\theta = 2\pi\cdot\frac14 = \frac{\pi}{2}$.
+*Examples.* The area of a disc of radius $R$ is $`\int_0^{2\pi}\int_0^R r\,dr\,d\theta = \pi R^2`$. And $`\iint_{x^2+y^2\le1}(x^2 + y^2)\,dA = \int_0^{2\pi}\int_0^1 r^2\cdot r\,dr\,d\theta = 2\pi\cdot\frac14 = \frac{\pi}{2}`$.
 
 **The Gaussian integral.** The function $e^{-x^2}$ has no elementary antiderivative, yet its total area can be found. Let $I = \int_{-\infty}^{\infty}e^{-x^2}dx$. Multiplying two copies, with the second written in the letter $y$, gives a double integral over the whole plane (Fubini again), and polar coordinates finish it:
 
-$$I^2 = \iint_{\mathbb{R}^2} e^{-(x^2 + y^2)}\,dx\,dy = \int_0^{2\pi}\int_0^\infty e^{-r^2}\,r\,dr\,d\theta = 2\pi\cdot\tfrac12 = \pi.$$
+```math
+I^2 = \iint_{\mathbb{R}^2} e^{-(x^2 + y^2)}\,dx\,dy = \int_0^{2\pi}\int_0^\infty e^{-r^2}\,r\,dr\,d\theta = 2\pi\cdot\tfrac12 = \pi.
+```
 
-The factor $r$ is what makes the $r$-integral easy: $\int_0^\infty e^{-r^2}r\,dr = \frac12$. Hence $I = \sqrt{\pi}$. Rescaling gives $\int e^{-x^2/2}dx = \sqrt{2\pi}$, which is where the constant $\frac{1}{\sqrt{2\pi}}$ in the normal density comes from.
+The factor $r$ is what makes the $r$-integral easy: $`\int_0^\infty e^{-r^2}r\,dr = \frac12`$. Hence $I = \sqrt{\pi}$. Rescaling gives $\int e^{-x^2/2}dx = \sqrt{2\pi}$, which is where the constant $\frac{1}{\sqrt{2\pi}}$ in the normal density comes from.
 
-**Mass and probability.** A plate with density $\rho(x, y)$ has mass $\iint\rho\,dA$. Likewise, a **probability density** $p(x, y) \ge 0$ says how likely points near $(x, y)$ are, and $P(R) = \iint_R p\,dA$. The total over the plane must be $1$, so a density is **normalised** by dividing by its total integral. For the 2D standard Gaussian $p = \frac{1}{2\pi}e^{-(x^2+y^2)/2}$ the polar integral over the plane is $1$, and the probability of landing in the unit disc is $\int_0^{2\pi}\int_0^1\frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta = 1 - e^{-1/2}\approx 0.39$. Marginals and expectations are in [probability distributions](../../probability-and-statistics/probability-distributions/README.md).
+**Mass and probability.** A plate with density $\rho(x, y)$ has mass $`\iint\rho\,dA`$. Likewise, a **probability density** $p(x, y) \ge 0$ says how likely points near $(x, y)$ are, and $`P(R) = \iint_R p\,dA`$. The total over the plane must be $1$, so a density is **normalised** by dividing by its total integral. For the 2D standard Gaussian $p = \frac{1}{2\pi}e^{-(x^2+y^2)/2}$ the polar integral over the plane is $1$, and the probability of landing in the unit disc is $`\int_0^{2\pi}\int_0^1\frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta = 1 - e^{-1/2}\approx 0.39`$. Marginals and expectations are in [probability distributions](../../probability-and-statistics/probability-distributions/README.md).
 
 **Check yourself**
 
-1. Use polar coordinates to find $\iint_D 1\,dA$ over the disc $x^2 + y^2 \le 4$.
+1. Use polar coordinates to find $`\iint_D 1\,dA`$ over the disc $x^2 + y^2 \le 4$.
 2. A point is uniform on the unit disc (density $\frac1\pi$). What is the probability it lies within $\frac12$ of the center?
 
 <details>
 <summary>Answers</summary>
 
-1. $\int_0^{2\pi}\int_0^2 r\,dr\,d\theta = 2\pi\cdot 2 = 4\pi$, the area of that disc.
-2. $\frac1\pi\int_0^{2\pi}\int_0^{1/2}r\,dr\,d\theta = \frac1\pi\cdot2\pi\cdot\frac18 = \frac14$.
+1. $`\int_0^{2\pi}\int_0^2 r\,dr\,d\theta = 2\pi\cdot 2 = 4\pi`$, the area of that disc.
+2. $`\frac1\pi\int_0^{2\pi}\int_0^{1/2}r\,dr\,d\theta = \frac1\pi\cdot2\pi\cdot\frac18 = \frac14`$.
 
 </details>
 
@@ -361,10 +371,10 @@ integral of exp(-(x^2 + y^2)): 3.1415926535897927  close to pi: True
 ## Common mistakes
 
 - **Forgetting to hold the other variables fixed.** For $f = x^2y$, $f_x$ is $2xy$, not $2x$. Treat $y$ as a number while you differentiate in $x$.
-- **Multiplying Jacobians in the wrong order.** The chain rule is $J_G\,J_F$, matching "$F$ first, then $G$". The shapes will not even fit the other way.
+- **Multiplying Jacobians in the wrong order.** The chain rule is $`J_G\,J_F`$, matching "$`F`$ first, then $`G`$". The shapes will not even fit the other way.
 - **Thinking the gradient points at the minimum.** It points uphill and crosses contours at right angles. It reaches the minimum only when the contours are circles, and in a narrow valley it points mostly sideways.
 - **Classifying with the diagonal of the Hessian, or calling every zero gradient a minimum.** Use the eigenvalues: a positive diagonal can hide a negative eigenvalue, a zero gradient may be a maximum or a saddle, and a zero eigenvalue leaves the test undecided.
-- **Dropping the $r$ in polar coordinates**, or forgetting the absolute value of the Jacobian determinant. A patch has area $r\,dr\,d\theta$, never just $dr\,d\theta$.
+- **Dropping the $r$ in polar coordinates**, or forgetting the absolute value of the Jacobian determinant. A patch has area $`r\,dr\,d\theta`$, never just $`dr\,d\theta`$.
 - **Putting variables in the outer limits.** In an iterated integral the outer limits are constants. Only the inner limits may depend on the outer variable.
 
 ## Why this matters for AI/ML
@@ -376,7 +386,7 @@ integral of exp(-(x^2 + y^2)): 3.1415926535897927  close to pi: True
 
 ### A tiny network by hand
 
-Take $\mathbf{x}\in\mathbb{R}^2$, then $\mathbf{z}_1 = W_1\mathbf{x} + \mathbf{b}_1\in\mathbb{R}^3$, $\mathbf{h} = \tanh(\mathbf{z}_1)$, $\mathbf{z}_2 = W_2\mathbf{h} + \mathbf{b}_2\in\mathbb{R}^2$, and the loss $L = \frac12\lVert\mathbf{z}_2 - \mathbf{t}\rVert^2$ against a target $\mathbf{t}$. From the loss backwards, the Jacobians are $(\mathbf{z}_2 - \mathbf{t})^\top$ (shape $1\times 2$), $W_2$ ($2\times 3$), and $\operatorname{diag}(1 - \mathbf{h}^2)$ ($3\times 3$). Their product, $\boldsymbol{\delta}_1^\top = (\mathbf{z}_2 - \mathbf{t})^\top W_2\,\operatorname{diag}(1 - \mathbf{h}^2)$, is a $1\times3$ row: the gradient of $L$ with respect to $\mathbf{z}_1$. Weight matrices get outer products, $\partial L/\partial W_2 = (\mathbf{z}_2 - \mathbf{t})\,\mathbf{h}^\top$ and $\partial L/\partial W_1 = \boldsymbol{\delta}_1\,\mathbf{x}^\top$, and each bias gradient is its $\boldsymbol{\delta}$. All $17$ numbers, checked against finite differences with `num_grad` from above (the notebook adds a SymPy check):
+Take $\mathbf{x}\in\mathbb{R}^2$, then $`\mathbf{z}_1 = W_1\mathbf{x} + \mathbf{b}_1\in\mathbb{R}^3`$, $`\mathbf{h} = \tanh(\mathbf{z}_1)`$, $`\mathbf{z}_2 = W_2\mathbf{h} + \mathbf{b}_2\in\mathbb{R}^2`$, and the loss $`L = \frac12\lVert\mathbf{z}_2 - \mathbf{t}\rVert^2`$ against a target $\mathbf{t}$. From the loss backwards, the Jacobians are $`(\mathbf{z}_2 - \mathbf{t})^\top`$ (shape $1\times 2$), $W_2$ ($2\times 3$), and $\operatorname{diag}(1 - \mathbf{h}^2)$ ($3\times 3$). Their product, $`\boldsymbol{\delta}_1^\top = (\mathbf{z}_2 - \mathbf{t})^\top W_2\,\operatorname{diag}(1 - \mathbf{h}^2)`$, is a $1\times3$ row: the gradient of $L$ with respect to $`\mathbf{z}_1`$. Weight matrices get outer products, $`\partial L/\partial W_2 = (\mathbf{z}_2 - \mathbf{t})\,\mathbf{h}^\top`$ and $`\partial L/\partial W_1 = \boldsymbol{\delta}_1\,\mathbf{x}^\top`$, and each bias gradient is its $\boldsymbol{\delta}$. All $17$ numbers, checked against finite differences with `num_grad` from above (the notebook adds a SymPy check):
 
 ```python
 W1, b1 = np.array([[0.5, -0.3], [0.2, 0.8], [-0.6, 0.1]]), np.array([0.1, 0.0, -0.1])
@@ -404,7 +414,7 @@ Frameworks usually do not build these Jacobians as full matrices. They multiply 
 
 ### Linear regression: the gradient and the normal equations
 
-For data matrix $X$, weights $\mathbf{w}$, and targets $\mathbf{y}$ (the $A$, $\mathbf{x}$, $\mathbf{b}$ of [projections and least squares](../../linear-algebra/projections-and-least-squares/README.md)), the squared-error loss expands to $L = \mathbf{w}^\top X^\top X\mathbf{w} - 2\mathbf{w}^\top X^\top\mathbf{y} + \mathbf{y}^\top\mathbf{y}$, so $\nabla L = 2X^\top(X\mathbf{w} - \mathbf{y})$. Setting it to zero gives $X^\top X\,\mathbf{w} = X^\top\mathbf{y}$, the **normal equations**: the critical point of the loss is the least-squares solution. The Hessian is $2X^\top X$, positive definite when the columns of $X$ are independent, so that point is a minimum. Its condition number is the square of the condition number of $X$, so correlated features make the valley narrow.
+For data matrix $X$, weights $\mathbf{w}$, and targets $\mathbf{y}$ (the $A$, $\mathbf{x}$, $\mathbf{b}$ of [projections and least squares](../../linear-algebra/projections-and-least-squares/README.md)), the squared-error loss expands to $L = \mathbf{w}^\top X^\top X\mathbf{w} - 2\mathbf{w}^\top X^\top\mathbf{y} + \mathbf{y}^\top\mathbf{y}$, so $\nabla L = 2X^\top(X\mathbf{w} - \mathbf{y})$. Setting it to zero gives $`X^\top X\,\mathbf{w} = X^\top\mathbf{y}`$, the **normal equations**: the critical point of the loss is the least-squares solution. The Hessian is $2X^\top X$, positive definite when the columns of $X$ are independent, so that point is a minimum. Its condition number is the square of the condition number of $X$, so correlated features make the valley narrow.
 
 The notebook confirms numerically that the solution of the normal equations makes this gradient zero and matches `np.linalg.lstsq`.
 
@@ -421,7 +431,7 @@ A network's Hessian has one row per parameter, so it is rarely formed. Its eigen
 - A partial derivative holds the other inputs fixed. The chain rule adds up the effect through every path: $\frac{df}{dt} = f_x x' + f_y y'$.
 - The gradient $\nabla f$ collects the partials. Since $D_{\mathbf{u}}f = \nabla f\cdot\mathbf{u}$, it points to steepest ascent and is perpendicular to contours. The Jacobian is the local linear map of a vector function, and the chain rule is a product of Jacobians.
 - The Hessian holds second partials. Linear and quadratic approximations use $\nabla f$ and $H$. At a critical point, the eigenvalues of $H$ say minimum, maximum, or saddle, and their ratio (the condition number) says how narrow the valley is.
-- A double integral is a limit of sums, computed as an iterated integral in either order. Change of variables multiplies by $\lvert\det J\rvert$, which gives $r\,dr\,d\theta$ and the Gaussian integral $\sqrt{\pi}$.
+- A double integral is a limit of sums, computed as an iterated integral in either order. Change of variables multiplies by $\lvert\det J\rvert$, which gives $`r\,dr\,d\theta`$ and the Gaussian integral $\sqrt{\pi}$.
 - In AI: training follows $\nabla L$, backpropagation multiplies Jacobians, the normal equations are $\nabla L = \mathbf{0}$, and curvature explains slow training.
 
 ## Further reading

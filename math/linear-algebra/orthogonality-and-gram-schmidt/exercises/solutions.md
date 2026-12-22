@@ -8,7 +8,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 (b) $(1,1)\cdot(1,-2) = 1 - 2 = -1 \ne 0$: not orthogonal.
 
-(c) For the pair in (a): $\mathbf{v} + \mathbf{w} = (3,3,0)$ has squared length $18$, and $\|\mathbf{v}\|^2 + \|\mathbf{w}\|^2 = 9 + 9 = 18$. They agree.
+(c) For the pair in (a): $\mathbf{v} + \mathbf{w} = (3,3,0)$ has squared length $18$, and $`\|\mathbf{v}\|^2 + \|\mathbf{w}\|^2 = 9 + 9 = 18`$. They agree.
 
 ```python
 import numpy as np
@@ -56,7 +56,7 @@ print(np.linalg.matrix_rank(A))
 
 ## 4. Splitting a vector
 
-Write $\mathbf{x}_n = t\,(1,-2,1)$. We need $\mathbf{x} - \mathbf{x}_n$ orthogonal to $(1,-2,1)$: $(1,-1,2)\cdot(1,-2,1) = 1 + 2 + 2 = 5$ and $(1,-2,1)\cdot(1,-2,1) = 6$, so $t = 5/6$. Then $\mathbf{x}_n = (5/6, -5/3, 5/6)$ and $\mathbf{x}_r = \mathbf{x} - \mathbf{x}_n = (1/6, 2/3, 7/6)$. Check that $\mathbf{x}_r$ is in the row space: $a(1,1,1) + b(1,2,3)$ with $a = -1/3$ and $b = 1/2$ gives $(1/6, 2/3, 7/6)$. The two parts are orthogonal: $\tfrac16\cdot\tfrac56 - \tfrac23\cdot\tfrac53 + \tfrac76\cdot\tfrac56 = \tfrac{5}{36} - \tfrac{40}{36} + \tfrac{35}{36} = 0$.
+Write $`\mathbf{x}_n = t\,(1,-2,1)`$. We need $`\mathbf{x} - \mathbf{x}_n`$ orthogonal to $(1,-2,1)$: $(1,-1,2)\cdot(1,-2,1) = 1 + 2 + 2 = 5$ and $(1,-2,1)\cdot(1,-2,1) = 6$, so $t = 5/6$. Then $`\mathbf{x}_n = (5/6, -5/3, 5/6)`$ and $`\mathbf{x}_r = \mathbf{x} - \mathbf{x}_n = (1/6, 2/3, 7/6)`$. Check that $`\mathbf{x}_r`$ is in the row space: $a(1,1,1) + b(1,2,3)$ with $a = -1/3$ and $b = 1/2$ gives $(1/6, 2/3, 7/6)$. The two parts are orthogonal: $\tfrac16\cdot\tfrac56 - \tfrac23\cdot\tfrac53 + \tfrac76\cdot\tfrac56 = \tfrac{5}{36} - \tfrac{40}{36} + \tfrac{35}{36} = 0$.
 
 ```python
 B = np.array([[1, 1, 1], [1, 2, 3]])
@@ -77,11 +77,11 @@ True
 
 ## 5. Orthonormal basis
 
-(a) $\mathbf{q}_1\cdot\mathbf{q}_1 = (1 + 4 + 4)/9 = 1$, $\mathbf{q}_2\cdot\mathbf{q}_2 = (4 + 1 + 4)/9 = 1$, and $\mathbf{q}_1\cdot\mathbf{q}_2 = (2 + 2 - 4)/9 = 0$.
+(a) $`\mathbf{q}_1\cdot\mathbf{q}_1 = (1 + 4 + 4)/9 = 1`$, $`\mathbf{q}_2\cdot\mathbf{q}_2 = (4 + 1 + 4)/9 = 1`$, and $`\mathbf{q}_1\cdot\mathbf{q}_2 = (2 + 2 - 4)/9 = 0`$.
 
-(b) $\mathbf{q}_3\cdot\mathbf{q}_3 = (4 + 4 + 1)/9 = 1$, $\mathbf{q}_1\cdot\mathbf{q}_3 = (2 - 4 + 2)/9 = 0$, and $\mathbf{q}_2\cdot\mathbf{q}_3 = (4 - 2 - 2)/9 = 0$. Three orthonormal vectors in $\mathbb{R}^3$ form an orthonormal basis.
+(b) $`\mathbf{q}_3\cdot\mathbf{q}_3 = (4 + 4 + 1)/9 = 1`$, $`\mathbf{q}_1\cdot\mathbf{q}_3 = (2 - 4 + 2)/9 = 0`$, and $`\mathbf{q}_2\cdot\mathbf{q}_3 = (4 - 2 - 2)/9 = 0`$. Three orthonormal vectors in $\mathbb{R}^3$ form an orthonormal basis.
 
-(c) $c_1 = \mathbf{q}_1\cdot\mathbf{v} = (3 + 6 + 0)/3 = 3$, $c_2 = \mathbf{q}_2\cdot\mathbf{v} = (6 + 3 + 0)/3 = 3$, $c_3 = \mathbf{q}_3\cdot\mathbf{v} = (6 - 6 + 0)/3 = 0$. So $\mathbf{v} = 3\mathbf{q}_1 + 3\mathbf{q}_2$. Check: $(1,2,2) + (2,1,-2) = (3,3,0)$.
+(c) $`c_1 = \mathbf{q}_1\cdot\mathbf{v} = (3 + 6 + 0)/3 = 3`$, $`c_2 = \mathbf{q}_2\cdot\mathbf{v} = (6 + 3 + 0)/3 = 3`$, $`c_3 = \mathbf{q}_3\cdot\mathbf{v} = (6 - 6 + 0)/3 = 0`$. So $`\mathbf{v} = 3\mathbf{q}_1 + 3\mathbf{q}_2`$. Check: $(1,2,2) + (2,1,-2) = (3,3,0)$.
 
 ```python
 Q = np.column_stack([np.array([1, 2, 2]) / 3, np.array([2, 1, -2]) / 3, np.array([2, -2, 1]) / 3])
@@ -118,13 +118,13 @@ True -1.0
 
 ## 7. A friendly case
 
-$\mathbf{q}_1 = (1,0,0)$, since $\mathbf{a}_1 = (2,0,0)$ has length $2$. Then $\mathbf{q}_1\cdot\mathbf{a}_2 = 1$, and $\mathbf{a}_2 - \mathbf{q}_1 = (0,3,0)$, so $\mathbf{q}_2 = (0,1,0)$. Next, $\mathbf{q}_1\cdot\mathbf{a}_3 = 1$ and $\mathbf{q}_2\cdot\mathbf{a}_3 = 2$, so $\mathbf{a}_3 - \mathbf{q}_1 - 2\mathbf{q}_2 = (0,0,4)$ and $\mathbf{q}_3 = (0,0,1)$. So $Q = I$ and
+$`\mathbf{q}_1 = (1,0,0)`$, since $`\mathbf{a}_1 = (2,0,0)`$ has length $2$. Then $`\mathbf{q}_1\cdot\mathbf{a}_2 = 1`$, and $`\mathbf{a}_2 - \mathbf{q}_1 = (0,3,0)`$, so $`\mathbf{q}_2 = (0,1,0)`$. Next, $`\mathbf{q}_1\cdot\mathbf{a}_3 = 1`$ and $`\mathbf{q}_2\cdot\mathbf{a}_3 = 2`$, so $`\mathbf{a}_3 - \mathbf{q}_1 - 2\mathbf{q}_2 = (0,0,4)`$ and $`\mathbf{q}_3 = (0,0,1)`$. So $Q = I$ and
 
 ```math
 R = \begin{bmatrix} 2 & 1 & 1 \\ 0 & 3 & 2 \\ 0 & 0 & 4 \end{bmatrix} = A.
 ```
 
-The matrix $A$ was already upper triangular, which means $\mathbf{a}_j$ only involves the first $j$ coordinate directions. Gram-Schmidt has nothing to fix, and $A = IA$ is its own QR factorization.
+The matrix $A$ was already upper triangular, which means $`\mathbf{a}_j`$ only involves the first $j$ coordinate directions. Gram-Schmidt has nothing to fix, and $A = IA$ is its own QR factorization.
 
 ```python
 def gram_schmidt(A):
@@ -160,15 +160,15 @@ print(R7)
 
 ## 8. Three vectors
 
-$\mathbf{q}_1 = (1,1,1)/\sqrt3$. Then $\mathbf{q}_1\cdot\mathbf{a}_2 = 6/\sqrt3$, and $\mathbf{a}_2 - \tfrac{6}{\sqrt3}\mathbf{q}_1 = (1,2,3) - 2\,(1,1,1) = (-1, 0, 1)$, of length $\sqrt2$, so $\mathbf{q}_2 = (-1,0,1)/\sqrt2$. Next, $\mathbf{q}_1\cdot\mathbf{a}_3 = 1/\sqrt3$ and $\mathbf{q}_2\cdot\mathbf{a}_3 = -1/\sqrt2$, so
-$\mathbf{a}_3 - \tfrac{1}{\sqrt3}\mathbf{q}_1 + \tfrac{1}{\sqrt2}\mathbf{q}_2 = (1,0,0) - (\tfrac13,\tfrac13,\tfrac13) + (-\tfrac12, 0, \tfrac12) = (\tfrac16, -\tfrac13, \tfrac16)$, of length $1/\sqrt6$, so $\mathbf{q}_3 = (1,-2,1)/\sqrt6$.
+$`\mathbf{q}_1 = (1,1,1)/\sqrt3`$. Then $`\mathbf{q}_1\cdot\mathbf{a}_2 = 6/\sqrt3`$, and $`\mathbf{a}_2 - \tfrac{6}{\sqrt3}\mathbf{q}_1 = (1,2,3) - 2\,(1,1,1) = (-1, 0, 1)`$, of length $\sqrt2$, so $`\mathbf{q}_2 = (-1,0,1)/\sqrt2`$. Next, $`\mathbf{q}_1\cdot\mathbf{a}_3 = 1/\sqrt3`$ and $`\mathbf{q}_2\cdot\mathbf{a}_3 = -1/\sqrt2`$, so
+$`\mathbf{a}_3 - \tfrac{1}{\sqrt3}\mathbf{q}_1 + \tfrac{1}{\sqrt2}\mathbf{q}_2 = (1,0,0) - (\tfrac13,\tfrac13,\tfrac13) + (-\tfrac12, 0, \tfrac12) = (\tfrac16, -\tfrac13, \tfrac16)`$, of length $1/\sqrt6$, so $`\mathbf{q}_3 = (1,-2,1)/\sqrt6`$.
 
 ```math
 R = \begin{bmatrix} \sqrt3 & 2\sqrt3 & 1/\sqrt3 \\ 0 & \sqrt2 & -1/\sqrt2 \\ 0 & 0 & 1/\sqrt6 \end{bmatrix}
 \approx \begin{bmatrix} 1.732 & 3.464 & 0.577 \\ 0 & 1.414 & -0.707 \\ 0 & 0 & 0.408 \end{bmatrix}.
 ```
 
-Check orthogonality: $\mathbf{q}_3\cdot\mathbf{q}_1 = (1 - 2 + 1)/\sqrt{18} = 0$ and $\mathbf{q}_3\cdot\mathbf{q}_2 = (-1 + 0 + 1)/\sqrt{12} = 0$.
+Check orthogonality: $`\mathbf{q}_3\cdot\mathbf{q}_1 = (1 - 2 + 1)/\sqrt{18} = 0`$ and $`\mathbf{q}_3\cdot\mathbf{q}_2 = (-1 + 0 + 1)/\sqrt{12} = 0`$.
 
 ```python
 A8 = np.column_stack([(1, 1, 1), (1, 2, 3), (1, 0, 0)])
@@ -190,7 +190,7 @@ True True
 
 ## 9. Solving with QR
 
-$Q^\top\mathbf{b}$ has entries $\mathbf{q}_1\cdot\mathbf{b} = 0.6\cdot4 + 0.8\cdot11 = 11.2$ and $\mathbf{q}_2\cdot\mathbf{b} = -0.8\cdot4 + 0.6\cdot11 = 3.4$. Back substitution on $R\mathbf{x} = (11.2, 3.4)$: the second row gives $3.4\,x_2 = 3.4$, so $x_2 = 1$; the first row gives $5x_1 + 6.2 = 11.2$, so $x_1 = 1$. The solution is $\mathbf{x} = (1, 1)$, and indeed $A(1,1) = (3 + 1,\ 4 + 7) = (4, 11)$.
+$Q^\top\mathbf{b}$ has entries $`\mathbf{q}_1\cdot\mathbf{b} = 0.6\cdot4 + 0.8\cdot11 = 11.2`$ and $`\mathbf{q}_2\cdot\mathbf{b} = -0.8\cdot4 + 0.6\cdot11 = 3.4`$. Back substitution on $R\mathbf{x} = (11.2, 3.4)$: the second row gives $`3.4\,x_2 = 3.4`$, so $x_2 = 1$; the first row gives $5x_1 + 6.2 = 11.2$, so $x_1 = 1$. The solution is $\mathbf{x} = (1, 1)$, and indeed $A(1,1) = (3 + 1,\ 4 + 7) = (4, 11)$.
 
 ```python
 A9 = np.array([[3.0, 1.0], [4.0, 7.0]])

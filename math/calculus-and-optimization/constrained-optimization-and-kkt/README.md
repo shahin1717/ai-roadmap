@@ -67,12 +67,12 @@ Until now we minimised a function over all of space. A **constraint** is a rule 
 
 $$\min_{\mathbf{x}} f(\mathbf{x}) \quad\text{subject to}\quad h_i(\mathbf{x}) = 0 \ (i = 1,\dots,m), \qquad g_j(\mathbf{x}) \le 0 \ (j = 1,\dots,p).$$
 
-To get there, move everything to one side and flip signs: "$x + y \ge 2$" becomes $2 - x - y \le 0$, and "maximise $f$" becomes "minimise $-f$". The **feasible set** $\mathcal{F}$ is the set of points that satisfy all the rules, and a point in it is **feasible**. At a feasible point, an inequality with $g_j = 0$ is **active** (the point sits on that edge) and one with $g_j < 0$ is **inactive** (there is slack). Equalities are always active. Take $g_1 = x + y - 2 \le 0$ and $g_2 = x - 1.5 \le 0$. At $(1, 1)$ we get $g_1 = 0$ and $g_2 = -0.5$, so $g_1$ is active and $g_2$ inactive. The point $(2, 0)$ has $g_1 = 0$ but $g_2 = 0.5 > 0$, so it is not feasible.
+To get there, move everything to one side and flip signs: "$`x + y \ge 2`$" becomes $2 - x - y \le 0$, and "maximise $`f`$" becomes "minimise $`-f`$". The **feasible set** $\mathcal{F}$ is the set of points that satisfy all the rules, and a point in it is **feasible**. At a feasible point, an inequality with $g_j = 0$ is **active** (the point sits on that edge) and one with $g_j < 0$ is **inactive** (there is slack). Equalities are always active. Take $g_1 = x + y - 2 \le 0$ and $g_2 = x - 1.5 \le 0$. At $(1, 1)$ we get $g_1 = 0$ and $g_2 = -0.5$, so $g_1$ is active and $g_2$ inactive. The point $(2, 0)$ has $g_1 = 0$ but $g_2 = 0.5 > 0$, so it is not feasible.
 
 **Why "gradient equals zero" fails.** Minimise $(x - 3)^2$ with the rule $x \le 1$. The free minimum $x = 3$ is not allowed, so the best allowed point is $x = 1$, the edge. There $f'(1) = -4$, not zero: the ground still slopes down toward the forbidden zone, and the wall is what stops you. The same thing happens in two dimensions, where the best point sits on the boundary and the contour lines of $f$ cut across it.
 
 ![Left: circular contours of (x-2)^2+(y-2)^2, a shaded feasible region bounded by the lines x+y=2 and x=1.5, the free minimum outside it and the constrained optimum at (1,1) on the edge. Right: the parabola (x-3)^2 with the region x at most 1 shaded and a tangent of slope minus 4 at x=1.](assets/feasible-region.png)
-*The best allowed point sits on the edge, where the slope of $f$ is not zero. Section 4 turns this picture into a rule.*
+*The best allowed point sits on the edge, where the slope of $`f`$ is not zero. Section 4 turns this picture into a rule.*
 
 Two easy tricks come before any new theory.
 
@@ -95,7 +95,7 @@ projected gradient descent
 
 **Check yourself**
 
-1. Write "maximise $3x + y$ subject to $x + 2y \ge 4$ and $x \le 5$" in standard form. Which constraints are active at $(4, 0)$?
+1. Write "maximise $3x + y$ subject to $x + 2y \ge 4$ and $`x \le 5`$" in standard form. Which constraints are active at $(4, 0)$?
 2. Take one projected step for $f = x^2 + y^2$ on $[1, 3]\times[1, 3]$ from $(2, 2)$ with $\eta = 0.4$.
 
 <details>
@@ -110,14 +110,16 @@ projected gradient descent
 
 Two shapes make optimisation easy, and both are defined by one picture. A set is **convex** if the straight segment between any two of its points stays inside the set. A disc is convex, and so is a box or a half-plane. A crescent or a ring is not, because a segment can cross the hole. A function is **convex** if the chord joining any two points of its graph lies on or above the graph:
 
-$$f\big(t\mathbf{a} + (1-t)\mathbf{b}\big) \le t\,f(\mathbf{a}) + (1-t)\,f(\mathbf{b}) \quad\text{for all } 0 \le t \le 1.$$
+```math
+f\big(t\mathbf{a} + (1-t)\mathbf{b}\big) \le t\,f(\mathbf{a}) + (1-t)\,f(\mathbf{b}) \quad\text{for all } 0 \le t \le 1.
+```
 
 For $f(x) = x^2$ with $a = -1.5$, $b = 1$, and $t = \tfrac12$, the midpoint is $-0.25$ with $f = 0.0625$, below the chord height $(2.25 + 1)/2 = 1.625$.
 
 ![Four small panels: a parabola with a chord above it, a double-well curve with a chord below part of it, an ellipse with a segment inside, and a C-shaped region with a segment that leaves it.](assets/convex-vs-nonconvex.png)
 *Convex: the chord stays above the graph, or the segment stays in the set. Non-convex: it does not.*
 
-**Why convexity matters.** A **local minimum** has no better point nearby, and a **global minimum** has no better point anywhere. For a convex function on a convex set, they are the same thing. Suppose $\mathbf{x}$ were a local minimum and some feasible $\mathbf{y}$ had $f(\mathbf{y}) < f(\mathbf{x})$. Every point on the segment from $\mathbf{x}$ to $\mathbf{y}$ is feasible (the set is convex) and has value at most $(1-t)f(\mathbf{x}) + t f(\mathbf{y}) < f(\mathbf{x})$. Taking $t$ tiny puts such points as close to $\mathbf{x}$ as you like, which contradicts the local minimum. So a convex problem has no bad local minima: a descent method that gets stuck has stopped at a global minimum. A **convex problem** has a convex $f$, convex inequality functions $g_j$ (each set $\{g_j \le 0\}$ is convex, and intersections of convex sets are convex), and equality constraints that are linear (a line or plane is convex, a circle is not).
+**Why convexity matters.** A **local minimum** has no better point nearby, and a **global minimum** has no better point anywhere. For a convex function on a convex set, they are the same thing. Suppose $\mathbf{x}$ were a local minimum and some feasible $\mathbf{y}$ had $f(\mathbf{y}) < f(\mathbf{x})$. Every point on the segment from $\mathbf{x}$ to $\mathbf{y}$ is feasible (the set is convex) and has value at most $(1-t)f(\mathbf{x}) + t f(\mathbf{y}) < f(\mathbf{x})$. Taking $t$ tiny puts such points as close to $\mathbf{x}$ as you like, which contradicts the local minimum. So a convex problem has no bad local minima: a descent method that gets stuck has stopped at a global minimum. A **convex problem** has a convex $f$, convex inequality functions $g_j$ (each set $`\{g_j \le 0\}`$ is convex, and intersections of convex sets are convex), and equality constraints that are linear (a line or plane is convex, a circle is not).
 
 **The Hessian test.** A twice-differentiable function is convex exactly when its Hessian is **positive semidefinite** (PSD) everywhere: $\mathbf{v}^\top H \mathbf{v} \ge 0$ for every vector $\mathbf{v}$, which for a symmetric matrix means all [eigenvalues](../../linear-algebra/eigenvalues-and-eigenvectors/README.md) are $\ge 0$. In one variable this is $f'' \ge 0$. Compare with the [critical-point test](../multivariable-calculus/README.md#5-the-hessian-approximations-and-critical-points): a bowl at one point needs positive eigenvalues there, and convexity asks for that at every point.
 
@@ -130,7 +132,7 @@ For $f(x) = x^2$ with $a = -1.5$, $b = 1$, and $t = \tfrac12$, the midpoint is $
 | $\tfrac12\mathbf{x}^\top A\mathbf{x} + \mathbf{b}^\top\mathbf{x} + c$ with $A$ PSD | its Hessian is $A$ |
 | any norm $\lVert\mathbf{x}\rVert$, and $\lVert\mathbf{x}\rVert^2$ | the triangle inequality; the second has Hessian $2I$ |
 | log-sum-exp, $\log\sum_i e^{x_i}$ | a smooth maximum; its Hessian is PSD |
-| logistic loss $\sum_i \log(1 + e^{-y_i\,\mathbf{w}\cdot\mathbf{x}_i})$ | Hessian $X^\top D X$ with $D$ diagonal and nonnegative |
+| logistic loss $`\sum_i \log(1 + e^{-y_i\,\mathbf{w}\cdot\mathbf{x}_i})`$ | Hessian $X^\top D X$ with $D$ diagonal and nonnegative |
 | a sum of convex functions, or a positive multiple of one | the chord inequality adds up |
 
 The least-squares and logistic-regression losses are convex in the weights, which is why those models train reliably. Neural-network losses are not convex.
@@ -138,7 +140,7 @@ The least-squares and logistic-regression losses are convex in the weights, whic
 **Check yourself**
 
 1. Is $f(x, y) = (x - y)^2$ convex?
-2. Is the set $\{(x, y) : x^2 + y^2 \ge 1\}$ convex?
+2. Is the set $`\{(x, y) : x^2 + y^2 \ge 1\}`$ convex?
 
 <details>
 <summary>Answers</summary>
@@ -154,16 +156,20 @@ Take one equality constraint $h(\mathbf{x}) = 0$ in two variables. It is a curve
 
 Now use what the [multivariable topic](../multivariable-calculus/README.md#3-the-gradient-and-directional-derivatives) showed. The gradient of any function is perpendicular to its level curves. The constraint curve is a level curve of $h$, so $\nabla h$ is perpendicular to it, and $\nabla f$ is perpendicular to the contour of $f$ that it touches. Two vectors perpendicular to the same direction in the plane are parallel:
 
-$$\nabla f(\mathbf{x}^\star) = -\lambda\,\nabla h(\mathbf{x}^\star), \qquad\text{that is,}\qquad \nabla f + \lambda\nabla h = \mathbf{0}.$$
+```math
+\nabla f(\mathbf{x}^\star) = -\lambda\,\nabla h(\mathbf{x}^\star), \qquad\text{that is,}\qquad \nabla f + \lambda\nabla h = \mathbf{0}.
+```
 
 The number $\lambda$ is the **Lagrange multiplier**. This needs $\nabla h \ne \mathbf{0}$ there. A bookkeeping device packs everything into the **Lagrangian**
 
-$$L(\mathbf{x}, \lambda) = f(\mathbf{x}) + \lambda\,h(\mathbf{x}).$$
+```math
+L(\mathbf{x}, \lambda) = f(\mathbf{x}) + \lambda\,h(\mathbf{x}).
+```
 
 Setting all partial derivatives of $L$ to zero gives $\nabla_{\mathbf{x}} L = \nabla f + \lambda\nabla h = \mathbf{0}$ (the tangency) and $\partial L/\partial\lambda = h = 0$ (the constraint itself). That is $n + 1$ equations for the $n + 1$ unknowns $\mathbf{x}$ and $\lambda$.
 
 ![Left: parallel diagonal contour lines of x+y and a circle of radius root 2, with the minimum at (-1,-1) and the maximum at (1,1) marked, and arrows for the two gradients at the minimum pointing in opposite directions. Right: circles centered at the origin and the line x+y=2 touching one of them at (1,1) with two opposite arrows.](assets/lagrange-tangency.png)
-*At the optimum the gradient of $f$ and the gradient of $h$ lie on one line. They can point the same way or opposite ways, and $\lambda$ carries the sign and the size.*
+*At the optimum the gradient of $`f`$ and the gradient of $`h`$ lie on one line. They can point the same way or opposite ways, and $`\lambda`$ carries the sign and the size.*
 
 *Example 1: a line.* Minimise $x^2 + y^2$ subject to $x + y - 2 = 0$. With $L = x^2 + y^2 + \lambda(x + y - 2)$: $\partial_x L = 2x + \lambda = 0$, $\partial_y L = 2y + \lambda = 0$, and $x + y = 2$. The first two give $x = y = -\lambda/2$, and the third gives $-\lambda = 2$, so $\lambda = -2$ and $(x, y) = (1, 1)$ with $f = 2$, the same answer as substitution.
 
@@ -171,7 +177,7 @@ Setting all partial derivatives of $L$ to zero gives $\nabla_{\mathbf{x}} L = \n
 
 **Several equality constraints.** Use one multiplier per constraint: $L = f + \sum_i\lambda_i h_i$, and the condition is $\nabla f + \sum_i\lambda_i\nabla h_i = \mathbf{0}$ together with all $h_i = 0$. The constraint gradients must be linearly independent at the solution. *Example.* Minimise $x_1^2 + x_2^2 + x_3^2$ subject to $x_1 + x_2 + x_3 = 3$ and $x_1 + 2x_2 + 3x_3 = 2$ (the point nearest the origin on a line in 3D). The stationarity equations give $x_k = -(\lambda_1 + k\lambda_2)/2$, and the two constraints become $\lambda_1 + 2\lambda_2 = -2$ and $3\lambda_1 + 7\lambda_2 = -2$. So $\lambda_2 = 4$, $\lambda_1 = -10$, and $\mathbf{x} = (3, 1, -1)$ with $f = 11$. The Python section solves this system with SymPy.
 
-**What $\lambda$ means: a shadow price.** Loosen the constraint of Example 1 to $x + y = c$. The best value is then $f^\star(c) = c^2/2$ (the point is $(c/2, c/2)$). At $c = 2$, $\dfrac{df^\star}{dc} = c = 2 = -\lambda$. In general, if you write the constraint as $h(\mathbf{x}) = c$ and use $L = f + \lambda(h - c)$, then $\dfrac{df^\star}{dc} = -\lambda$. So $\lambda$ is the price of the rule: how much the best value moves per unit of loosening. Check: $c = 2.01$ gives $f^\star = 2.02005$, up $0.02005$, about $2\times 0.01$. A multiplier near zero says the constraint hardly matters, and a large one says it is costing a lot. Some books write $L = f - \lambda h$, which flips the sign of $\lambda$ and leaves its size alone.
+**What $\lambda$ means: a shadow price.** Loosen the constraint of Example 1 to $x + y = c$. The best value is then $f^\star(c) = c^2/2$ (the point is $`(c/2, c/2)`$). At $c = 2$, $\dfrac{df^\star}{dc} = c = 2 = -\lambda$. In general, if you write the constraint as $h(\mathbf{x}) = c$ and use $L = f + \lambda(h - c)$, then $\dfrac{df^\star}{dc} = -\lambda$. So $\lambda$ is the price of the rule: how much the best value moves per unit of loosening. Check: $c = 2.01$ gives $f^\star = 2.02005$, up $0.02005$, about $2\times 0.01$. A multiplier near zero says the constraint hardly matters, and a large one says it is costing a lot. Some books write $L = f - \lambda h$, which flips the sign of $\lambda$ and leaves its size alone.
 
 **Second-order check, in one paragraph.** Solving the equations gives candidates, and a candidate might be a minimum, a maximum, or neither. The rigorous test looks at the Hessian of $L$ restricted to directions that slide along the constraint (perpendicular to $\nabla h$), and it needs that restricted matrix to be positive definite for a minimum. The **bordered Hessian** is the name of the matrix that packages this test, and we do not derive it. In practice you compare values at all candidates as in Example 2, or rely on convexity (section 2).
 
@@ -248,7 +254,7 @@ Duality turns a constrained problem into a second problem whose answers bound th
 *Worked example.* Minimise $x^2$ subject to $x \ge 1$, that is, $g = 1 - x \le 0$, whose answer is $p^\star = 1$ at $x = 1$. The Lagrangian is $L = x^2 + \mu(1 - x)$. For a fixed $\mu$, the minimum over $x$ is at $2x - \mu = 0$, so $x = \mu/2$, and $d(\mu) = \mu^2/4 + \mu - \mu^2/2 = \mu - \mu^2/4$. Trying values: $d(0) = 0$, $d(1) = 0.75$, $d(2) = 1$, $d(3) = 0.75$. Every one is below $p^\star = 1$, as weak duality promises. The maximum is at $1 - \mu/2 = 0$, so $\mu = 2$ and $d^\star = 1 = p^\star$. The gap is zero, and the best $\mu = 2$ is the same multiplier KKT found in section 4.
 
 ![A downward parabola d of mu peaking at mu equals 2 with height 1, touching a dashed horizontal line at the primal optimum 1.](assets/dual-bound.png)
-*Every point of the curve is a valid lower bound on the answer. The best bound, at $\mu = 2$, is exact.*
+*Every point of the curve is a valid lower bound on the answer. The best bound, at $`\mu = 2`$, is exact.*
 
 **Why use the dual?** The dual function is always concave (a minimum of functions that are linear in $\boldsymbol\mu$), so the dual is a friendlier problem even when the primal is awkward, and its constraints are only $\boldsymbol\mu \ge \mathbf{0}$. The dual can also have far fewer variables. For a support vector machine, the dual has one multiplier per training point, and the data enters only through dot products between points, which is what makes kernels possible (see [support vector machines](../../../machine-learning/support-vector-machines/README.md)). And a duality gap near zero is a certificate that a candidate is nearly optimal.
 
@@ -373,11 +379,11 @@ rho = 1000: x = 0.9990 (rho/(1+rho) = 0.9990),  multiplier estimate = 1.9980
 
 ### Hard-margin SVM: complementary slackness picks the support vectors
 
-Given points $\mathbf{x}_i$ with labels $y_i \in \{-1, +1\}$ that can be split by a line, the **hard-margin SVM** finds the line $\mathbf{w}\cdot\mathbf{x} + b = 0$ with the widest empty strip around it:
+Given points $`\mathbf{x}_i`$ with labels $`y_i \in \{-1, +1\}`$ that can be split by a line, the **hard-margin SVM** finds the line $\mathbf{w}\cdot\mathbf{x} + b = 0$ with the widest empty strip around it:
 
 $$\min_{\mathbf{w}, b}\ \tfrac12\lVert\mathbf{w}\rVert^2 \quad\text{subject to}\quad g_i = 1 - y_i(\mathbf{w}\cdot\mathbf{x}_i + b) \le 0 \ \text{ for every point } i.$$
 
-The strip has width $2/\lVert\mathbf{w}\rVert$, so shrinking $\lVert\mathbf{w}\rVert$ widens it. The Lagrangian is $L = \tfrac12\lVert\mathbf{w}\rVert^2 + \sum_i\alpha_i\,(1 - y_i(\mathbf{w}\cdot\mathbf{x}_i + b))$ with $\alpha_i = \mu_i \ge 0$. Stationarity in $\mathbf{w}$ and $b$ gives $\mathbf{w} = \sum_i\alpha_i y_i\mathbf{x}_i$ and $\sum_i\alpha_i y_i = 0$. Complementary slackness says $\alpha_i > 0$ only if $y_i(\mathbf{w}\cdot\mathbf{x}_i + b) = 1$, so **only points exactly on the edge of the strip get a nonzero multiplier**. Those are the **support vectors**, and $\mathbf{w}$ is built from them alone. The notebook solves this with `SLSQP` for eight invented points in the plane and recovers the multipliers from stationarity. Exactly three points end up on the margin, and only they get a nonzero $\alpha_i$ (about $0.84$, $0.10$, and $0.74$, which satisfy $\sum_i\alpha_i y_i = 0$ and rebuild $\mathbf{w} = \sum_i\alpha_i y_i\mathbf{x}_i$ exactly). Deleting any of the other five points, or nudging one without letting it cross the strip, leaves the line unchanged. The dual problem, which has one $\alpha_i$ per point and uses only dot products $\mathbf{x}_i\cdot\mathbf{x}_j$, is what the [SVM topic](../../../machine-learning/support-vector-machines/README.md) builds kernels on.
+The strip has width $2/\lVert\mathbf{w}\rVert$, so shrinking $\lVert\mathbf{w}\rVert$ widens it. The Lagrangian is $`L = \tfrac12\lVert\mathbf{w}\rVert^2 + \sum_i\alpha_i\,(1 - y_i(\mathbf{w}\cdot\mathbf{x}_i + b))`$ with $\alpha_i = \mu_i \ge 0$. Stationarity in $\mathbf{w}$ and $b$ gives $`\mathbf{w} = \sum_i\alpha_i y_i\mathbf{x}_i`$ and $\sum_i\alpha_i y_i = 0$. Complementary slackness says $\alpha_i > 0$ only if $`y_i(\mathbf{w}\cdot\mathbf{x}_i + b) = 1`$, so **only points exactly on the edge of the strip get a nonzero multiplier**. Those are the **support vectors**, and $\mathbf{w}$ is built from them alone. The notebook solves this with `SLSQP` for eight invented points in the plane and recovers the multipliers from stationarity. Exactly three points end up on the margin, and only they get a nonzero $\alpha_i$ (about $0.84$, $0.10$, and $0.74$, which satisfy $\sum_i\alpha_i y_i = 0$ and rebuild $`\mathbf{w} = \sum_i\alpha_i y_i\mathbf{x}_i`$ exactly). Deleting any of the other five points, or nudging one without letting it cross the strip, leaves the line unchanged. The dual problem, which has one $\alpha_i$ per point and uses only dot products $`\mathbf{x}_i\cdot\mathbf{x}_j`$, is what the [SVM topic](../../../machine-learning/support-vector-machines/README.md) builds kernels on.
 
 ![Two classes of points in the plane, a solid separating line, two dashed margin lines, and three circled support vectors on the dashed lines.](assets/svm-margin.png)
 *The three circled points have nonzero multipliers. The other five are strictly outside the strip.*
@@ -387,7 +393,7 @@ The strip has width $2/\lVert\mathbf{w}\rVert$, so shrinking $\lVert\mathbf{w}\r
 Fit a model by minimising a loss $\ell(\mathbf{w})$ with the rule $\lVert\mathbf{w}\rVert_2^2 \le r^2$ (a ball), and the Lagrangian is $\ell(\mathbf{w}) + \mu(\lVert\mathbf{w}\rVert_2^2 - r^2)$. For a fixed $\mu$, minimising it over $\mathbf{w}$ is exactly the **ridge** (L2) penalised problem with penalty weight $\mu$, and a bigger $\mu$ goes with a smaller $r$. So the penalty weight you tune is the shadow price of the size budget. Using $\lVert\mathbf{w}\rVert_1 = \sum_i\lvert w_i\rvert \le r$ instead (a diamond in two dimensions) gives the **lasso** (L1). The picture shows why the difference matters: the loss contours grow outward from the unconstrained best fit until they first touch the allowed region. A ball has no corners, so the touching point is a generic point with both weights nonzero. A diamond has corners on the axes, and for a typical best fit the contours touch a corner first, where some weights are exactly zero. That is why lasso tends to give sparse models. (The notebook solves both with `SLSQP` and confirms it.)
 
 ![Two contour plots of an elongated loss with its unconstrained minimum at the upper right. Left: a circle, touched by a contour at a point with both weights nonzero. Right: a diamond, touched at its corner on the horizontal axis.](assets/ridge-vs-lasso.png)
-*Same loss, same radius. The circle's solution has two nonzero weights, and the diamond's solution is a corner with $w_2 = 0$.*
+*Same loss, same radius. The circle's solution has two nonzero weights, and the diamond's solution is a corner with $`w_2 = 0`$.*
 
 ### Maximum entropy and softmax
 

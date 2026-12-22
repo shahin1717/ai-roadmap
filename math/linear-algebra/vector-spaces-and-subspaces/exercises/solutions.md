@@ -49,7 +49,7 @@ The pivot columns are $1$ and $3$, the free columns are $2$ and $4$, and the ran
 
 ## 5. Special solutions
 
-From $R\mathbf{x} = \mathbf{0}$: $x_1 = -2x_2 - x_4$ and $x_3 = -2x_4$. Taking $(x_2, x_4) = (1, 0)$ gives $\mathbf{s}_1 = (-2, 1, 0, 0)$, and $(0, 1)$ gives $\mathbf{s}_2 = (-1, 0, -2, 1)$. Check $\mathbf{s}_2$ in $A$: row 1 gives $-1 + 0 - 2 + 3 = 0$, row 2 gives $-2 + 0 - 6 + 8 = 0$, row 3 gives $-3 + 0 - 8 + 11 = 0$. The nullspace is $\{x_2\mathbf{s}_1 + x_4\mathbf{s}_2\}$, a plane through the origin in $\mathbb{R}^4$.
+From $R\mathbf{x} = \mathbf{0}$: $x_1 = -2x_2 - x_4$ and $x_3 = -2x_4$. Taking $(x_2, x_4) = (1, 0)$ gives $`\mathbf{s}_1 = (-2, 1, 0, 0)`$, and $(0, 1)$ gives $`\mathbf{s}_2 = (-1, 0, -2, 1)`$. Check $`\mathbf{s}_2`$ in $A$: row 1 gives $-1 + 0 - 2 + 3 = 0$, row 2 gives $-2 + 0 - 6 + 8 = 0$, row 3 gives $-3 + 0 - 8 + 11 = 0$. The nullspace is $`\{x_2\mathbf{s}_1 + x_4\mathbf{s}_2\}`$, a plane through the origin in $\mathbb{R}^4$.
 
 ```python
 A = np.array([[1, 2, 1, 3], [2, 4, 3, 8], [3, 6, 4, 11]])
@@ -64,11 +64,11 @@ print(A @ s1, A @ s2)
 
 ## 6. The complete solution
 
-Row reduce $[A \mid \mathbf{b}]$ with $\mathbf{b} = (1, 3, 4)$: row 2 minus $2\times$ row 1 gives $(0,0,1,2 \mid 1)$, row 3 minus $3\times$ row 1 gives $(0,0,1,2 \mid 1)$, row 3 minus row 2 gives $(0,0,0,0 \mid 0)$, and row 1 minus row 2 gives $(1,2,0,1 \mid 0)$. So $[R \mid \mathbf{d}]$ has rows $(1,2,0,1 \mid 0)$, $(0,0,1,2 \mid 1)$, $(0,0,0,0 \mid 0)$. The zero row ends in $0$, so the system is solvable. With the free variables $x_2 = x_4 = 0$ we get $x_1 = 0$ and $x_3 = 1$, so $\mathbf{x}_p = (0, 0, 1, 0)$ and
+Row reduce $[A \mid \mathbf{b}]$ with $\mathbf{b} = (1, 3, 4)$: row 2 minus $2\times$ row 1 gives $(0,0,1,2 \mid 1)$, row 3 minus $3\times$ row 1 gives $(0,0,1,2 \mid 1)$, row 3 minus row 2 gives $(0,0,0,0 \mid 0)$, and row 1 minus row 2 gives $(1,2,0,1 \mid 0)$. So $[R \mid \mathbf{d}]$ has rows $(1,2,0,1 \mid 0)$, $(0,0,1,2 \mid 1)$, $(0,0,0,0 \mid 0)$. The zero row ends in $0$, so the system is solvable. With the free variables $x_2 = x_4 = 0$ we get $x_1 = 0$ and $x_3 = 1$, so $`\mathbf{x}_p = (0, 0, 1, 0)`$ and
 
-$$
+```math
 \mathbf{x} = (0, 0, 1, 0) + x_2\,(-2, 1, 0, 0) + x_4\,(-1, 0, -2, 1).
-$$
+```
 
 For $\mathbf{b} = (1, 3, 5)$, the same steps give row 3 minus row 2 as $(0,0,0,0 \mid 1)$, which says $0 = 1$: no solution. In terms of the column space, $(1, 3, 5)$ is not in $C(A)$ (note that row 3 of $A$ is row 1 plus row 2, so $b_3$ must equal $b_1 + b_2 = 4$).
 
@@ -121,7 +121,7 @@ print(B @ np.array([1, -2, 1]))
 
 ## 9. Shifted solution sets
 
-Check with $A$: $A\,(1, 2) = (1 + 4,\ 2 + 8) = (5, 10)$ and $A\,(3, 1) = (3 + 2,\ 6 + 4) = (5, 10)$. The difference is $(3, 1) - (1, 2) = (2, -1)$, and $A\,(2, -1) = (2 - 2,\ 4 - 4) = (0, 0)$, so it lies in the nullspace (it is a multiple of $(-2, 1)$). The complete solution with $\mathbf{x}_p = (5, 0)$ is $(5, 0) + t(-2, 1)$. With $\mathbf{x}_p = (1, 2)$ it is $(1, 2) + t(-2, 1)$. Both describe the same line, because $(1, 2) = (5, 0) + 2\,(-2, 1)$ is itself on the first line. The two descriptions differ only in where along the line they start, so any particular solution can serve as $\mathbf{x}_p$.
+Check with $A$: $`A\,(1, 2) = (1 + 4,\ 2 + 8) = (5, 10)`$ and $`A\,(3, 1) = (3 + 2,\ 6 + 4) = (5, 10)`$. The difference is $(3, 1) - (1, 2) = (2, -1)$, and $`A\,(2, -1) = (2 - 2,\ 4 - 4) = (0, 0)`$, so it lies in the nullspace (it is a multiple of $`(-2, 1)`$). The complete solution with $`\mathbf{x}_p = (5, 0)`$ is $(5, 0) + t(-2, 1)$. With $`\mathbf{x}_p = (1, 2)`$ it is $(1, 2) + t(-2, 1)$. Both describe the same line, because $`(1, 2) = (5, 0) + 2\,(-2, 1)`$ is itself on the first line. The two descriptions differ only in where along the line they start, so any particular solution can serve as $`\mathbf{x}_p`$.
 
 ```python
 A = np.array([[1, 2], [2, 4]])

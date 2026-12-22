@@ -11,9 +11,9 @@ Worked answers to the [problems](problems.md). Back to the [topic](../README.md)
 ## 2. Hit a target
 
 Write it as two equations, one per entry:
-$$
+```math
 c + 3d = 7, \qquad 2c + d = 4.
-$$
+```
 From the second, $d = 4 - 2c$. Put that in the first: $c + 12 - 6c = 7$, so $c = 1$ and $d = 2$.
 Check: $1\cdot(1,2) + 2\cdot(3,1) = (1,2) + (6,2) = (7,4)$, as required.
 
@@ -31,12 +31,12 @@ Check: $1\cdot(1,2) + 2\cdot(3,1) = (1,2) + (6,2) = (7,4)$, as required.
 ## 5. Angles and similarity
 
 - (a) The dot product is $1\cdot 0 + 1\cdot 1 + 0\cdot 1 = 1$. Each vector has length $\sqrt{2}$, so $\cos\theta = 1/(\sqrt2\cdot\sqrt2) = 1/2$ and $\theta = 60^\circ$.
-- (b) $\|\mathbf{q}\| = \sqrt{10}$.
-  - $\mathbf{d}_1$: dot $= 18 + 2 = 20$, length $\sqrt{40}$, cosine $= 20/(\sqrt{10}\sqrt{40}) = 20/20 = 1$.
-  - $\mathbf{d}_2$: dot $= 3 + 3 = 6$, length $\sqrt{10}$, cosine $= 6/10 = 0.6$.
-  - $\mathbf{d}_3$: dot $= -9 - 1 = -10$, length $\sqrt{10}$, cosine $= -10/10 = -1$.
+- (b) $`\|\mathbf{q}\| = \sqrt{10}`$.
+  - $`\mathbf{d}_1`$: dot $= 18 + 2 = 20$, length $\sqrt{40}$, cosine $= 20/(\sqrt{10}\sqrt{40}) = 20/20 = 1$.
+  - $`\mathbf{d}_2`$: dot $= 3 + 3 = 6$, length $\sqrt{10}$, cosine $= 6/10 = 0.6$.
+  - $`\mathbf{d}_3`$: dot $= -9 - 1 = -10$, length $\sqrt{10}$, cosine $= -10/10 = -1$.
 
-  Ranking: $\mathbf{d}_1$, then $\mathbf{d}_2$, then $\mathbf{d}_3$. Document $\mathbf{d}_1$ is exactly $2\mathbf{q}$, so it points the same way and scores a perfect 1: cosine similarity ignores length and only compares direction. Document $\mathbf{d}_3$ points exactly the opposite way.
+  Ranking: $`\mathbf{d}_1`$, then $`\mathbf{d}_2`$, then $`\mathbf{d}_3`$. Document $`\mathbf{d}_1`$ is exactly $2\mathbf{q}$, so it points the same way and scores a perfect 1: cosine similarity ignores length and only compares direction. Document $`\mathbf{d}_3`$ points exactly the opposite way.
 
 ## 6. Two views
 

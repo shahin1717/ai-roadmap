@@ -70,7 +70,7 @@ From both sides the outputs close in on $2$. We say **the limit of $f(x)$ as $x$
 
 ![The line y = x + 1 with an open circle at x = 1, orange arrows approaching the circle from both sides, and dashed guides to x = 1 and y = 2.](assets/limit-with-a-hole.png)
 
-*The graph has a hole at $x = 1$, but the outputs still head to $2$ from both directions.*
+*The graph has a hole at $`x = 1`$, but the outputs still head to $`2`$ from both directions.*
 
 **Definition (informal).** $\lim_{x\to a} f(x) = L$ means you can make $f(x)$ as close to $L$ as you want by taking $x$ close enough to $a$, with $x \neq a$. The limit is about where the function is **heading**, not where it is. So $f(a)$ plays no role: if we declared $f(1) = 5$ in the example above, the limit would still be $2$.
 
@@ -108,14 +108,14 @@ Take $f(x) = \dfrac{|x|}{x}$. For $x > 0$ it is $x/x = 1$, and for $x < 0$ it is
 
 ### 3. Limit laws and 0/0 forms
 
-You do not want to build a table every time. If $\lim_{x\to a} f(x) = L$ and $\lim_{x\to a} g(x) = M$ both exist (as ordinary numbers), then limits behave the way arithmetic does: the limit of a sum is $L + M$, of a difference $L - M$, of a constant multiple $c\,L$, of a product $L\,M$, of a power $L^n$, and of a quotient $L/M$, **provided $M \neq 0$**.
+You do not want to build a table every time. If $\lim_{x\to a} f(x) = L$ and $\lim_{x\to a} g(x) = M$ both exist (as ordinary numbers), then limits behave the way arithmetic does: the limit of a sum is $L + M$, of a difference $L - M$, of a constant multiple $`c\,L`$, of a product $`L\,M`$, of a power $L^n$, and of a quotient $L/M$, **provided $M \neq 0$**.
 
 Example: $\lim_{x\to2}\dfrac{3x^2 - x + 4}{x+1}$. The numerator heads to $3\cdot4 - 2 + 4 = 14$ and the denominator to $3$, which is not $0$, so the limit is $\frac{14}{3}$. For polynomials (and fractions of them with a nonzero denominator) you can just plug in. Section 6 explains why.
 
 The interesting case is when plugging in gives $\frac00$. That is an **indeterminate form**: it does not mean the limit is $0$ or undefined, only that the laws gave no verdict, so you rewrite the expression until they do. Three standard rewrites:
 
 - **Factor and cancel.** $\lim_{x\to3}\dfrac{x^2-9}{x-3} = \lim_{x\to3}(x+3) = 6$.
-- **Rationalize** (multiply top and bottom by the conjugate). For $\lim_{x\to0}\dfrac{\sqrt{x+4}-2}{x}$ we get $\dfrac{(x+4)-4}{x\,(\sqrt{x+4}+2)} = \dfrac{1}{\sqrt{x+4}+2} \to \dfrac14$.
+- **Rationalize** (multiply top and bottom by the conjugate). For $\lim_{x\to0}\dfrac{\sqrt{x+4}-2}{x}$ we get $`\dfrac{(x+4)-4}{x\,(\sqrt{x+4}+2)} = \dfrac{1}{\sqrt{x+4}+2} \to \dfrac14`$.
 - **Simplify a fraction inside a fraction.** For $\lim_{h\to0}\dfrac{\frac{1}{2+h}-\frac12}{h}$, combine the top: $\frac{1}{2+h}-\frac12 = \frac{-h}{2(2+h)}$. Dividing by $h$ leaves $\frac{-1}{2(2+h)} \to -\frac14$.
 
 The last one is not random: it is the slope of $y = 1/x$ at $x = 2$, the first derivative you will compute in the [next topic](../derivatives-and-taylor-series/README.md). Note that a nonzero number over $0$, like $\frac{3}{0}$, is not indeterminate: the fraction blows up (section 8).
@@ -141,7 +141,7 @@ The classic example is $f(x) = x\sin(1/x)$ at $0$. It is not even defined at $0$
 
 ![The wiggling curve x sin(1/x) trapped between the lines y = |x| and y = -|x|, which meet at the origin.](assets/squeeze-x-sin-1-over-x.png)
 
-*The oscillations shrink as the walls close in on $0$.*
+*The oscillations shrink as the walls close in on $`0`$.*
 
 **Check yourself**
 
@@ -166,7 +166,7 @@ Example: $f(x) = 2x + 1$, $a = 3$, $L = 7$. Then $|f(x) - 7| = |2x - 6| = 2|x-3|
 
 ![A rising line with a horizontal band of half-width 0.5 around 7 and a vertical band of half-width 0.25 around 3; the part of the line inside the vertical band stays inside the horizontal band.](assets/epsilon-delta-band.png)
 
-*The smaller the target band, the narrower the input band I must pick. A steeper function forces a smaller $\delta$.*
+*The smaller the target band, the narrower the input band I must pick. A steeper function forces a smaller $`\delta`$.*
 
 For a curved function the algebra needs one more step (for $x^2$ near $2$, $\delta = \min(1, \varepsilon/5)$ works), but the game is the same. You will rarely play it by hand. Its job is to make "close" meaningful so that the limit laws can be proved, and it is the same game that defines "converges" in training (section 9 and the ML section).
 
@@ -195,7 +195,7 @@ When continuity fails, it fails in one of three named ways:
 |---|---|---|
 | Removable | the limit exists, but $f(a)$ is missing or different | $\frac{x^2-1}{x-1}$ at $1$ |
 | Jump | both one-sided limits exist but differ | $\frac{\lvert x\rvert}{x}$ or the step function at $0$ |
-| Infinite | $f$ blows up near $a$ (a cousin is wild oscillation, as in $\sin(1/x)$) | $\frac1x$ at $0$ |
+| Infinite | $f$ blows up near $a$ (a cousin is wild oscillation, as in $`\sin(1/x)`$) | $\frac1x$ at $0$ |
 
 ![Three small graphs: a line with a hole and a displaced dot, a step with a jump, and the two branches of 1/x around a vertical asymptote.](assets/discontinuity-types.png)
 
@@ -278,7 +278,7 @@ Three functions climb forever at very different speeds: $\ln x$, any power $x^k$
 
 *The exponential (a straight line on a log axis) leaves the polynomial behind, and the logarithm barely moves.*
 
-**The number $e$.** Put $1$ unit of money in an account paying $100\%$ a year, compounded $n$ times (each time adding $1/n$ of the current balance). After a year you hold $(1 + \frac1n)^n$. Compounding more often helps, but less and less: $n = 1$ gives $2$, $n = 10$ gives $2.5937$, $n = 100$ gives $2.7048$, $n = 1000$ gives $2.7169$, and $n = 10^6$ gives $2.71828$. The numbers level off, and the value they level off at is the number $e \approx 2.71828$. This is numeric evidence, not a proof, but it is exactly how $e$ is defined.
+**The number $e$.** Put $1$ unit of money in an account paying $`100\%`$ a year, compounded $n$ times (each time adding $1/n$ of the current balance). After a year you hold $(1 + \frac1n)^n$. Compounding more often helps, but less and less: $n = 1$ gives $2$, $n = 10$ gives $2.5937$, $n = 100$ gives $2.7048$, $n = 1000$ gives $2.7169$, and $n = 10^6$ gives $2.71828$. The numbers level off, and the value they level off at is the number $e \approx 2.71828$. This is numeric evidence, not a proof, but it is exactly how $e$ is defined.
 
 **Sequences.** A **sequence** $a_1, a_2, a_3, \dots$ is a function whose inputs are $1, 2, 3, \dots$. It **converges** to $L$ if $a_n \to L$ as $n \to \infty$, the same tolerance game with $n$ in place of $x$. So $\frac1n \to 0$, and $(1 + \frac1n)^n \to e$ is a sequence limit. A list of training losses is a sequence too, which is why convergence matters for AI.
 
@@ -367,7 +367,7 @@ print(root, steps, np.isclose(cubic(root), 0, atol=1e-5))
 - **Training runs on a limit.** Gradient descent needs the slope of the loss, and a slope is defined as a limit, $\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$. You computed one by hand in section 3. The [next topic](../derivatives-and-taylor-series/README.md) builds the derivative on it.
 - **Continuity decides what gradient descent can use.** ReLU, $\max(0, z)$, is continuous with a corner at $0$ (slope $0$ on the left, $1$ on the right), and libraries simply pick a value there. The step function from section 6 jumps, and its slope is $0$ everywhere else, so it gives gradient descent no direction to follow. Sigmoid and tanh are smooth. This is one reason networks use smooth or nearly smooth activations, and train on a continuous loss such as cross-entropy instead of the jumpy "was the answer right?" score. Continuity does not by itself make a function easy to optimize. It is the minimum. See [neural network basics](../../../deep-learning/neural-network-basics/README.md) and [gradient descent](../gradient-descent-and-its-variants/README.md).
 - **Limits at infinity are saturation.** Sigmoid tends to $0$ and $1$, and tanh to $-1$ and $1$, as the input goes to $-\infty$ and $+\infty$. The curves flatten there, so the slope is close to $0$. A softmax with one very large logit tends to a one-hot vector. Flat tails are one ingredient of the vanishing-gradient problem (see [backpropagation](../../../deep-learning/backpropagation/README.md)).
-- **Convergence is a limit.** A learning-rate schedule such as $\eta_t = \eta_0/(1 + 0.1\,t)$ decays toward $0$. "The loss has converged" means the sequence of losses approaches some number, and in practice we stop when the change drops below a tolerance $\varepsilon$, as in the game of section 5. See [gradient descent](../gradient-descent-and-its-variants/README.md).
+- **Convergence is a limit.** A learning-rate schedule such as $`\eta_t = \eta_0/(1 + 0.1\,t)`$ decays toward $0$. "The loss has converged" means the sequence of losses approaches some number, and in practice we stop when the change drops below a tolerance $\varepsilon$, as in the game of section 5. See [gradient descent](../gradient-descent-and-its-variants/README.md).
 
 ### Finite-difference gradient checks
 

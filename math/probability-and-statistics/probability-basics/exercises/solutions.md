@@ -61,7 +61,7 @@ Let $q$ be the English share. English and other languages form a partition, so t
 
 (b) Split on the supply: $`P(\text{notice}) = 0.98\,(1 - 0.3^n) + 0.02 \times 0`$. This is always below $0.98$, so it never reaches $0.99$. Adding detectors cannot fix a shared cause of failure.
 
-(c) $P(\text{miss}_1) = 0.02 + 0.98 \times 0.3 = 0.314$, and $P(\text{both miss}) = 0.02 + 0.98 \times 0.09 = 0.1082$. Since $0.314^2 \approx 0.0986$, they are not independent. They are conditionally independent given the state of the supply.
+(c) $`P(\text{miss}_1) = 0.02 + 0.98 \times 0.3 = 0.314`$, and $P(\text{both miss}) = 0.02 + 0.98 \times 0.09 = 0.1082$. Since $0.314^2 \approx 0.0986$, they are not independent. They are conditionally independent given the state of the supply.
 
 ## 10. A product that misleads
 

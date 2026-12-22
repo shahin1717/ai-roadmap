@@ -47,8 +47,8 @@ ys = np.array([1, 1, 1, -1, -1, -1, 1, -1, -1, -1.0])
 
 ### Tasks
 
-7. **Primal.** Minimise $\frac12\lVert\mathbf{w}\rVert^2$ over $(\mathbf{w}, b)$ with the ten constraints $y_i(\mathbf{w}\cdot\mathbf{x}_i + b) \ge 1$, using `SLSQP` (the constraints are already in SciPy's "$\ge 0$" form after subtracting $1$). Print $\mathbf{w}$, $b$, the margin width $2/\lVert\mathbf{w}\rVert$, and every margin $y_i(\mathbf{w}\cdot\mathbf{x}_i + b)$.
-8. **Dual.** Solve the dual: minimise $\frac12\boldsymbol\alpha^\top K\boldsymbol\alpha - \sum_i\alpha_i$ over $\boldsymbol\alpha \ge \mathbf{0}$ with $\sum_i\alpha_i y_i = 0$, where $K_{ij} = y_i y_j\,\mathbf{x}_i\cdot\mathbf{x}_j$. Check that $\mathbf{w} = \sum_i\alpha_i y_i\mathbf{x}_i$ matches task 7 and that the dual value equals the primal value (strong duality).
+7. **Primal.** Minimise $\frac12\lVert\mathbf{w}\rVert^2$ over $(\mathbf{w}, b)$ with the ten constraints $`y_i(\mathbf{w}\cdot\mathbf{x}_i + b) \ge 1`$, using `SLSQP` (the constraints are already in SciPy's "$`\ge 0`$" form after subtracting $1$). Print $\mathbf{w}$, $b$, the margin width $2/\lVert\mathbf{w}\rVert$, and every margin $`y_i(\mathbf{w}\cdot\mathbf{x}_i + b)`$.
+8. **Dual.** Solve the dual: minimise $\frac12\boldsymbol\alpha^\top K\boldsymbol\alpha - \sum_i\alpha_i$ over $\boldsymbol\alpha \ge \mathbf{0}$ with $\sum_i\alpha_i y_i = 0$, where $`K_{ij} = y_i y_j\,\mathbf{x}_i\cdot\mathbf{x}_j`$. Check that $`\mathbf{w} = \sum_i\alpha_i y_i\mathbf{x}_i`$ matches task 7 and that the dual value equals the primal value (strong duality).
 9. **Support vectors.** List the points with $\alpha_i > 10^{-6}$. For each, print its margin. Check complementary slackness: every point with $\alpha_i > 0$ must have margin $1$, and points with margin above $1$ must have $\alpha_i = 0$.
 10. **Remove points.** Delete one point that is not a support vector and refit: does the line change? Delete one support vector and refit: does it change? Compare with `np.allclose`.
 11. **Plot.** Draw the points, the separating line, the two margin lines, and circle the support vectors with their $\alpha_i$ written next to them.

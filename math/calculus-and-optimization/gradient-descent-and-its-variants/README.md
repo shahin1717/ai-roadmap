@@ -67,7 +67,9 @@ By the end of this topic you can:
 
 The problem: given a function $f(\mathbf{x})$ of many inputs, find an $\mathbf{x}$ where it is small. At any point, the [gradient](../multivariable-calculus/README.md#3-the-gradient-and-directional-derivatives) $\nabla f$ points toward steepest ascent. The slope in a unit direction $\mathbf{u}$ is $\nabla f\cdot\mathbf{u} = \lVert\nabla f\rVert\cos\theta$, which is most negative when $\mathbf{u}$ points exactly against the gradient, so $-\nabla f$ is the steepest way down. **Gradient descent** takes a small step that way, over and over:
 
-$$\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\,\nabla f(\mathbf{x}_k).$$
+```math
+\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\,\nabla f(\mathbf{x}_k).
+```
 
 ```text
 gradient descent
@@ -77,7 +79,7 @@ gradient descent
       x = x - eta * g
 ```
 
-Near a minimum the gradient shrinks toward $\mathbf{0}$, so the steps shrink on their own, even with a fixed $\eta$. *One variable.* $f(x) = (x-3)^2 + 1$, so $f'(x) = 2(x-3)$. Start at $x_0 = 0$ with $\eta = 0.1$. Then $x_1 = 0 - 0.1\cdot(-6) = 0.6$, $x_2 = 0.6 - 0.1\cdot(-4.8) = 1.08$, and $x_3 = 1.08 - 0.1\cdot(-3.84) = 1.464$, with $f = 6.76,\ 4.6864,\ 3.3593$. The distance to the minimum at $3$ goes $3, 2.4, 1.92, 1.536$: each step keeps $80\%$ of it.
+Near a minimum the gradient shrinks toward $\mathbf{0}$, so the steps shrink on their own, even with a fixed $\eta$. *One variable.* $f(x) = (x-3)^2 + 1$, so $f'(x) = 2(x-3)$. Start at $x_0 = 0$ with $\eta = 0.1$. Then $x_1 = 0 - 0.1\cdot(-6) = 0.6$, $x_2 = 0.6 - 0.1\cdot(-4.8) = 1.08$, and $x_3 = 1.08 - 0.1\cdot(-3.84) = 1.464$, with $f = 6.76,\ 4.6864,\ 3.3593$. The distance to the minimum at $3$ goes $3, 2.4, 1.92, 1.536$: each step keeps $`80\%`$ of it.
 
 *Two variables.* $f(x, y) = \frac12(x^2 + 4y^2)$, so $\nabla f = (x, 4y)$. Start at $(4, 1)$ with $\eta = 0.2$, which makes the update $x \leftarrow 0.8x$ and $y \leftarrow 0.2y$. The points are $(4, 1) \to (3.2, 0.2) \to (2.56, 0.04) \to (2.048, 0.008)$, and $f$ falls $10 \to 5.2 \to 3.28 \to 2.097$. The steep direction $y$ is nearly solved after three steps while the gentle direction $x$ crawls. Remember that picture: it is the heart of sections 3 and 7.
 
@@ -125,7 +127,7 @@ $$\frac{\kappa - 1}{\kappa + 1}, \qquad \kappa = \frac{\lambda_{\max}}{\lambda_{
 the [condition number](../multivariable-calculus/README.md#5-the-hessian-approximations-and-critical-points). In plain words: the error shrinks by a constant factor each step (called **linear convergence**), and $\kappa$ sets that factor. For $\kappa = 1$ (a round bowl) it is $0$. For $\kappa = 50$ it is $49/51 \approx 0.961$, and cutting the error by $100$ takes about $\ln(0.01)/\ln(0.961) \approx 115$ steps. Roughly, the number of steps grows in proportion to $\kappa$. The picture is a long narrow valley, say $f = \frac12(x^2 + 50y^2)$: the gradient points mostly across the valley, the step jumps over the floor to the opposite wall, and the iterate zig-zags while creeping along the floor.
 
 ![Left: contours of a very elongated bowl and an orange path that zig-zags across the valley and is still far from the minimum after 40 steps. Right: the same bowl after rescaling y, now round, with a straight path.](assets/valley-and-scaling.png)
-*A condition number of $50$ makes the zig-zag. Rescaling a coordinate makes the contours round and the path straight.*
+*A condition number of $`50`$ makes the zig-zag. Rescaling a coordinate makes the contours round and the path straight.*
 
 **Feature scaling** is the cheapest fix, because we can change the picture before training. Fit $\hat y = wx + b$ to examples with $x$ between $0$ and $10$. The average squared-error loss has Hessian $`\begin{pmatrix}\overline{x^2} & \bar x\\ \bar x & 1\end{pmatrix}`$ (bars are averages over the data), and for our invented data $\kappa \approx 174$. The cause is that $x$ is large and not centred, so changing $w$ and changing $b$ do nearly the same thing. Replace $x$ by $(x - \bar x)/\text{std}(x)$ and the Hessian becomes the identity, $\kappa = 1$: gradient descent needs one step where it needed several hundred. Standardising the inputs (mean $0$, spread $1$) is the first thing to try when training is slow. The Python section runs this example.
 
@@ -178,10 +180,10 @@ One **epoch** is one pass over all $n$ examples, so it holds $n/B$ updates. We *
 
 | Schedule | Formula | Shape |
 |---|---|---|
-| step decay | $\eta_t = \eta_0\,\gamma^{\lfloor t/k\rfloor}$ | multiply by $\gamma$ (say $0.5$) every $k$ steps |
-| exponential | $\eta_t = \eta_0\,\gamma^t$ | smooth geometric decay |
+| step decay | $`\eta_t = \eta_0\,\gamma^{\lfloor t/k\rfloor}`$ | multiply by $\gamma$ (say $0.5$) every $k$ steps |
+| exponential | $`\eta_t = \eta_0\,\gamma^t`$ | smooth geometric decay |
 | cosine | $\eta_t = \frac12\eta_0\bigl(1 + \cos(\pi t/T)\bigr)$ | flat start, fall in the middle, ends near $0$ |
-| linear warm-up | $\eta_t = \eta_0\,(t+1)/W$ for $t < W$ | rises over the first $W$ steps, then another schedule takes over |
+| linear warm-up | $`\eta_t = \eta_0\,(t+1)/W`$ for $t < W$ | rises over the first $W$ steps, then another schedule takes over |
 
 A classic rule of thumb says the steps should add up to infinity (so we can travel far) while their squares add up to a finite number (so the noise dies out). A schedule that decays like $1/t$ does both. Warm-up exists because early gradients can be erratic, and small first steps keep training safe. *Numbers:* cosine with $\eta_0 = 0.1$ and $T = 100$ gives $\eta_0 = 0.1$, $\eta_{25} \approx 0.0854$, $\eta_{50} = 0.05$, $\eta_{75} \approx 0.0146$, $\eta_{100} = 0$.
 
@@ -189,14 +191,16 @@ A classic rule of thumb says the steps should add up to infinity (so we can trav
 <details>
 <summary>Answers</summary>
 
-(1) $0.1\,(1 + \cos(\pi/4)) \approx 0.1707$. (2) SGD's gradient estimate stays noisy even at the minimum, so a fixed step keeps kicking the iterate and a smaller step shrinks the kicks. The full gradient is exactly zero at the minimum, so a fixed safe step converges.
+(1) $`0.1\,(1 + \cos(\pi/4)) \approx 0.1707`$. (2) SGD's gradient estimate stays noisy even at the minimum, so a fixed step keeps kicking the iterate and a smaller step shrinks the kicks. The full gradient is exactly zero at the minimum, so a fixed safe step converges.
 </details>
 
 ### 7. Momentum
 
 Back to the zig-zag. In a narrow valley the across-valley part of the gradient flips sign each step, while the along-valley part keeps pointing the same way. **Momentum** keeps a **velocity** $\mathbf{v}$, a running sum of past gradients, and steps along it:
 
-$$\mathbf{v} \leftarrow \beta\,\mathbf{v} + \nabla f(\mathbf{x}), \qquad \mathbf{x} \leftarrow \mathbf{x} - \eta\,\mathbf{v}.$$
+```math
+\mathbf{v} \leftarrow \beta\,\mathbf{v} + \nabla f(\mathbf{x}), \qquad \mathbf{x} \leftarrow \mathbf{x} - \eta\,\mathbf{v}.
+```
 
 Picture a heavy ball rolling down the valley, with $\beta$ (often $0.9$) as its inertia: $\beta = 0$ is plain gradient descent, and $\beta$ near $1$ means little friction. Gradients that flip sign cancel inside $\mathbf{v}$, which damps the zig-zag. Gradients that agree pile up: a constant gradient makes $\mathbf{v}$ approach $g/(1-\beta)$, a step $10$ times longer for $\beta = 0.9$. On a quadratic, momentum is stable for $\eta\lambda < 2(1+\beta)$, more room than plain descent, and tuned well it needs roughly $\sqrt{\kappa}$ steps where plain descent needs $\kappa$.
 
@@ -218,11 +222,15 @@ Picture a heavy ball rolling down the valley, with $\beta$ (often $0.9$) as its 
 
 Momentum fixes direction. A different problem is scale: one parameter may see gradients near $10$ and another near $0.1$, yet one $\eta$ serves both. **Adaptive methods** give each coordinate its own step by dividing by the typical size of that coordinate's gradients. **AdaGrad** keeps the running sum of squared gradients $\mathbf{G}$:
 
-$$\mathbf{G} \leftarrow \mathbf{G} + \mathbf{g}^2, \qquad \mathbf{x} \leftarrow \mathbf{x} - \eta\,\frac{\mathbf{g}}{\sqrt{\mathbf{G}} + \varepsilon}.$$
+```math
+\mathbf{G} \leftarrow \mathbf{G} + \mathbf{g}^2, \qquad \mathbf{x} \leftarrow \mathbf{x} - \eta\,\frac{\mathbf{g}}{\sqrt{\mathbf{G}} + \varepsilon}.
+```
 
 Coordinates with big gradients get smaller steps and coordinates with small gradients get larger ones, so the method barely cares how the loss is scaled, and rarely active parameters (such as weights of rare words) keep large steps. The drawback is that $\mathbf{G}$ only grows. With a constant gradient the step shrinks like $\eta/\sqrt{t}$, so AdaGrad slowly **stalls**, even when progress is still needed. **RMSProp** repairs this by using an exponential moving average (decay rate $\rho$, often $0.9$) that forgets old gradients:
 
-$$\mathbf{s} \leftarrow \rho\,\mathbf{s} + (1-\rho)\,\mathbf{g}^2, \qquad \mathbf{x} \leftarrow \mathbf{x} - \eta\,\frac{\mathbf{g}}{\sqrt{\mathbf{s}} + \varepsilon}.$$
+```math
+\mathbf{s} \leftarrow \rho\,\mathbf{s} + (1-\rho)\,\mathbf{g}^2, \qquad \mathbf{x} \leftarrow \mathbf{x} - \eta\,\frac{\mathbf{g}}{\sqrt{\mathbf{s}} + \varepsilon}.
+```
 
 *By hand.* Take $g = 2$ at every step and divide each step by $\eta$. AdaGrad: $G = 4$ gives $2/2 = 1$, then $G = 8$ gives $0.707$, then $0.577$, $0.5$, always shrinking. RMSProp with $\rho = 0.9$: $s = 0.1\cdot 4 = 0.4$ gives $2/\sqrt{0.4} = 3.16$, then $s = 0.76$ gives $2.29$, then $1.92$, $1.71$. The steps head for $1$, but the first is over three times too large, because $\mathbf{s}$ starts at zero and has not heard enough gradients yet. Section 9 fixes that.
 
@@ -250,7 +258,7 @@ Adam (defaults: eta = 0.001, beta1 = 0.9, beta2 = 0.999, eps = 1e-8)
       x = x - eta * m_hat / (sqrt(v_hat) + eps)
 ```
 
-**Why the bias correction?** Both averages start at $0$, so early on they are pulled toward $0$. The weights of an exponential average add up to $1 - \beta^t$ rather than $1$, and dividing by that sum fixes it. *First step by hand* with $g = 2$ at every step: $m_1 = 0.1\cdot 2 = 0.2$ and $v_1 = 0.001\cdot 4 = 0.004$. Without correction, $m_1/\sqrt{v_1} = 0.2/0.0632 = 3.16$, so the step is $3.16\,\eta$, and at step 2 it is $0.38/0.0894 = 4.25$, still growing. With correction, $\hat m_1 = 0.2/(1 - 0.9) = 2$ and $\hat v_1 = 0.004/(1 - 0.999) = 4$, so the ratio is $2/\sqrt4 = 1$ and the step is exactly $\eta$, and again $1$ at step 2. So Adam's step in each coordinate is roughly $\eta$ whatever the gradient's scale, which makes $\eta$ a distance in parameter space. After many steps $\beta^t \to 0$ (about $50$ steps for $\beta_1$, a few thousand for $\beta_2$) and the correction fades. **AdamW** applies weight decay directly to the weights instead of through the gradient (see [regularization](../../../machine-learning/regularization-and-hyperparameter-tuning/README.md) and [deep-learning optimization](../../../deep-learning/optimization/README.md)).
+**Why the bias correction?** Both averages start at $0$, so early on they are pulled toward $0$. The weights of an exponential average add up to $1 - \beta^t$ rather than $1$, and dividing by that sum fixes it. *First step by hand* with $g = 2$ at every step: $m_1 = 0.1\cdot 2 = 0.2$ and $v_1 = 0.001\cdot 4 = 0.004$. Without correction, $m_1/\sqrt{v_1} = 0.2/0.0632 = 3.16$, so the step is $`3.16\,\eta`$, and at step 2 it is $0.38/0.0894 = 4.25$, still growing. With correction, $\hat m_1 = 0.2/(1 - 0.9) = 2$ and $\hat v_1 = 0.004/(1 - 0.999) = 4$, so the ratio is $2/\sqrt4 = 1$ and the step is exactly $\eta$, and again $1$ at step 2. So Adam's step in each coordinate is roughly $\eta$ whatever the gradient's scale, which makes $\eta$ a distance in parameter space. After many steps $\beta^t \to 0$ (about $50$ steps for $\beta_1$, a few thousand for $\beta_2$) and the correction fades. **AdamW** applies weight decay directly to the weights instead of through the gradient (see [regularization](../../../machine-learning/regularization-and-hyperparameter-tuning/README.md) and [deep-learning optimization](../../../deep-learning/optimization/README.md)).
 
 **Check yourself:** (1) With $g = -3$ at the first step, what is Adam's step and which way does $x$ move? (2) When does the bias correction for $\beta_2 = 0.999$ still matter?
 <details>
@@ -350,7 +358,7 @@ batch  10:  300 updates, w = [ 7.553 17.641], distance to least squares 0.008
 batch 100:   30 updates, w = [ 7.544 17.64 ], distance to least squares 0.004
 ```
 
-The weights belong to standardised inputs, so the slope is the original slope times the spread of the hours. The largest batch makes only $30$ updates yet lands closest: its steps are exact and the standardised problem is perfectly conditioned, while SGD pays for its noise. Last, momentum and Adam as small classes that hold their own state, checked against the hand results of sections 7 and 9. With the bias correction both Adam coordinates move about $\eta$, and without it about $3.16\,\eta$.
+The weights belong to standardised inputs, so the slope is the original slope times the spread of the hours. The largest batch makes only $30$ updates yet lands closest: its steps are exact and the standardised problem is perfectly conditioned, while SGD pays for its noise. Last, momentum and Adam as small classes that hold their own state, checked against the hand results of sections 7 and 9. With the bias correction both Adam coordinates move about $\eta$, and without it about $`3.16\,\eta`$.
 
 ```python
 class SGD:                                                 # plain GD when momentum = 0

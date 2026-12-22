@@ -8,7 +8,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 (b) The trace is $5$ and the determinant is $5$, so the eigenvalues are $(5 \pm \sqrt5)/2 \approx 3.618$ and $1.382$. Both are positive, so $A$ is positive definite.
 
-(c) With $\det A = 5$ we have $`A^{-1} = \frac15\begin{pmatrix}2&-1\\-1&3\end{pmatrix}`$, so $\mathbf{x}^* = \frac15(2 + 1,\ -1 - 3) = (0.6, -0.8)$.
+(c) With $\det A = 5$ we have $`A^{-1} = \frac15\begin{pmatrix}2&-1\\-1&3\end{pmatrix}`$, so $`\mathbf{x}^* = \frac15(2 + 1,\ -1 - 3) = (0.6, -0.8)`$.
 
 (d) $\mathbf{r} = (1, -1) - A(1, 1) = (1, -1) - (4, 3) = (-3, -4)$, and $\nabla f(1, 1) = (3 + 1 - 1,\ 1 + 2 + 1) = (3, 4) = -\mathbf{r}$.
 
@@ -38,7 +38,7 @@ residual: [-3. -4.]  gradient: [3. 4.]  r = -gradient: True
 
 (b) $A(1, 1) = (6, 5)$, so any $\mathbf{w}$ with $6w_1 + 5w_2 = 0$ works, for example $\mathbf{w} = (5, -6)$. Its ordinary dot product with $(1, 1)$ is $-1 \ne 0$, so it is conjugate but not perpendicular.
 
-(c) If $A\mathbf{v}_1 = \lambda_1\mathbf{v}_1$ and $A\mathbf{v}_2 = \lambda_2\mathbf{v}_2$, then $\mathbf{v}_2^\top A\mathbf{v}_1 = \lambda_1\,\mathbf{v}_2^\top\mathbf{v}_1$. For a symmetric matrix, eigenvectors with different eigenvalues are perpendicular, so this is $0$. The eigenvectors are both perpendicular and conjugate.
+(c) If $`A\mathbf{v}_1 = \lambda_1\mathbf{v}_1`$ and $`A\mathbf{v}_2 = \lambda_2\mathbf{v}_2`$, then $`\mathbf{v}_2^\top A\mathbf{v}_1 = \lambda_1\,\mathbf{v}_2^\top\mathbf{v}_1`$. For a symmetric matrix, eigenvectors with different eigenvalues are perpendicular, so this is $0$. The eigenvectors are both perpendicular and conjugate.
 
 ```python
 A = np.array([[4.0, 2.0], [2.0, 3.0]])
@@ -58,7 +58,7 @@ print("(c) eigenvalues", vals, " v1' A v2 =", round(vecs[:, 0] @ A @ vecs[:, 1],
 
 ## 3. One iteration
 
-$\mathbf{r}_0 = \mathbf{p}_0 = \mathbf{b} = (1, 1)$ (since $\mathbf{x}_0 = \mathbf{0}$). Then $A\mathbf{p}_0 = (2 + 1,\ 1 + 3) = (3, 4)$ and $\mathbf{p}_0^\top A\mathbf{p}_0 = 7$, so $\alpha_0 = \mathbf{r}_0\cdot\mathbf{r}_0/7 = 2/7$. Then $\mathbf{x}_1 = (2/7, 2/7)$ and $\mathbf{r}_1 = (1, 1) - \frac27(3, 4) = (1/7, -1/7)$. Finally $\mathbf{r}_1\cdot\mathbf{r}_0 = 1/7 - 1/7 = 0$.
+$`\mathbf{r}_0 = \mathbf{p}_0 = \mathbf{b} = (1, 1)`$ (since $`\mathbf{x}_0 = \mathbf{0}`$). Then $`A\mathbf{p}_0 = (2 + 1,\ 1 + 3) = (3, 4)`$ and $`\mathbf{p}_0^\top A\mathbf{p}_0 = 7`$, so $`\alpha_0 = \mathbf{r}_0\cdot\mathbf{r}_0/7 = 2/7`$. Then $`\mathbf{x}_1 = (2/7, 2/7)`$ and $`\mathbf{r}_1 = (1, 1) - \frac27(3, 4) = (1/7, -1/7)`$. Finally $`\mathbf{r}_1\cdot\mathbf{r}_0 = 1/7 - 1/7 = 0`$.
 
 ```python
 def cg_step(A, x, r, p):
@@ -86,11 +86,11 @@ r1 . r0 = 1.1102230246251565e-16  zero up to rounding: True
 
 ## 4. The full run
 
-Start: $\mathbf{r}_0 = \mathbf{p}_0 = (1, 0)$, $A\mathbf{p}_0 = (2, -1)$, $\mathbf{p}_0^\top A\mathbf{p}_0 = 2$, so $\alpha_0 = 1/2$ and $\mathbf{x}_1 = (0.5, 0)$, $\mathbf{r}_1 = (1, 0) - 0.5(2, -1) = (0, 0.5)$. Then $\beta_0 = 0.25/1 = 0.25$ and $\mathbf{p}_1 = (0, 0.5) + 0.25(1, 0) = (0.25, 0.5)$.
+Start: $`\mathbf{r}_0 = \mathbf{p}_0 = (1, 0)`$, $`A\mathbf{p}_0 = (2, -1)`$, $`\mathbf{p}_0^\top A\mathbf{p}_0 = 2`$, so $\alpha_0 = 1/2$ and $`\mathbf{x}_1 = (0.5, 0)`$, $`\mathbf{r}_1 = (1, 0) - 0.5(2, -1) = (0, 0.5)`$. Then $\beta_0 = 0.25/1 = 0.25$ and $`\mathbf{p}_1 = (0, 0.5) + 0.25(1, 0) = (0.25, 0.5)`$.
 
-Second step: $A\mathbf{p}_1 = (0.5 - 0.5,\ -0.25 + 1) = (0, 0.75)$ and $\mathbf{p}_1^\top A\mathbf{p}_1 = 0.375$, so $\alpha_1 = 0.25/0.375 = 2/3$. Then $\mathbf{x}_2 = (0.5 + 1/6,\ 1/3) = (2/3, 1/3)$ and $\mathbf{r}_2 = \mathbf{0}$.
+Second step: $`A\mathbf{p}_1 = (0.5 - 0.5,\ -0.25 + 1) = (0, 0.75)`$ and $`\mathbf{p}_1^\top A\mathbf{p}_1 = 0.375`$, so $\alpha_1 = 0.25/0.375 = 2/3$. Then $`\mathbf{x}_2 = (0.5 + 1/6,\ 1/3) = (2/3, 1/3)`$ and $`\mathbf{r}_2 = \mathbf{0}`$.
 
-Checks: $\mathbf{p}_0^\top A\mathbf{p}_1 = (1, 0)\cdot(0, 0.75) = 0$, and $A\mathbf{x}_2 = (4/3 - 1/3,\ -2/3 + 2/3) = (1, 0) = \mathbf{b}$.
+Checks: $`\mathbf{p}_0^\top A\mathbf{p}_1 = (1, 0)\cdot(0, 0.75) = 0`$, and $`A\mathbf{x}_2 = (4/3 - 1/3,\ -2/3 + 2/3) = (1, 0) = \mathbf{b}`$.
 
 ```python
 A = np.array([[2.0, -1.0], [-1.0, 2.0]])
@@ -116,9 +116,9 @@ p0' A p1 = 0.0   A x = b: True   x = (2/3, 1/3): True
 
 ## 5. Why at most $n$ steps
 
-(a) Two. In exact arithmetic CG finishes in at most as many steps as $A$ has distinct eigenvalues, here $2$ and $7$. The reason: after $k$ steps CG's error is a degree-$k$ polynomial in $A$ applied to the starting error, and CG picks the best such polynomial with value $1$ at $0$. The polynomial $(1 - t/2)(1 - t/7)$ is zero at both eigenvalues, so two steps can remove the whole error. The code below checks this on a random matrix with these eigenvalues.
+(a) Two. In exact arithmetic CG finishes in at most as many steps as $A$ has distinct eigenvalues, here $2$ and $7$. The reason: after $k$ steps CG's error is a degree-$`k`$ polynomial in $A$ applied to the starting error, and CG picks the best such polynomial with value $1$ at $0$. The polynomial $(1 - t/2)(1 - t/7)$ is zero at both eigenvalues, so two steps can remove the whole error. The code below checks this on a random matrix with these eigenvalues.
 
-(b) Write the error as $\mathbf{e} = \mathbf{x} - \mathbf{x}^*$, so that $f(\mathbf{x}) = f(\mathbf{x}^*) + \frac12\mathbf{e}^\top A\mathbf{e}$. Conjugate directions $\mathbf{p}_0, \dots, \mathbf{p}_{n-1}$ form a basis, so $\mathbf{e} = \sum_j c_j\mathbf{p}_j$. In $\mathbf{e}^\top A\mathbf{e}$ the cross terms $c_ic_j\,\mathbf{p}_i^\top A\mathbf{p}_j$ vanish, leaving $\sum_j c_j^2\,\mathbf{p}_j^\top A\mathbf{p}_j$, a sum of $n$ separate parabolas. An exact search along $\mathbf{p}_j$ removes exactly the term $c_j\mathbf{p}_j$ from the error and does not touch the others, so after $n$ searches every term is gone. With merely perpendicular directions the cross terms stay, so a search along one direction changes the best step along another.
+(b) Write the error as $`\mathbf{e} = \mathbf{x} - \mathbf{x}^*`$, so that $`f(\mathbf{x}) = f(\mathbf{x}^*) + \frac12\mathbf{e}^\top A\mathbf{e}`$. Conjugate directions $`\mathbf{p}_0, \dots, \mathbf{p}_{n-1}`$ form a basis, so $`\mathbf{e} = \sum_j c_j\mathbf{p}_j`$. In $\mathbf{e}^\top A\mathbf{e}$ the cross terms $`c_ic_j\,\mathbf{p}_i^\top A\mathbf{p}_j`$ vanish, leaving $`\sum_j c_j^2\,\mathbf{p}_j^\top A\mathbf{p}_j`$, a sum of $n$ separate parabolas. An exact search along $`\mathbf{p}_j`$ removes exactly the term $`c_j\mathbf{p}_j`$ from the error and does not touch the others, so after $n$ searches every term is gone. With merely perpendicular directions the cross terms stay, so a search along one direction changes the best step along another.
 
 ```python
 rng = np.random.default_rng(0)
@@ -160,7 +160,7 @@ solves the system: True
 
 (a) Steepest descent: $99/101 \approx 0.9802$. CG: $9/11 \approx 0.8182$.
 
-(b) Steepest descent needs $(99/101)^k \le 10^{-6}$, so $k \ge \ln(10^6)/\ln(101/99) \approx 691$. CG needs $2\,(9/11)^k \le 10^{-6}$, so $k \ge \ln(2\cdot10^6)/\ln(11/9) \approx 73$.
+(b) Steepest descent needs $(99/101)^k \le 10^{-6}$, so $k \ge \ln(10^6)/\ln(101/99) \approx 691$. CG needs $`2\,(9/11)^k \le 10^{-6}`$, so $k \ge \ln(2\cdot10^6)/\ln(11/9) \approx 73$.
 
 (c) For $\kappa = 10^4$ the factors are $0.9998$ and $99/101 \approx 0.9802$, giving about $69{,}000$ and $726$ steps. Multiplying $\kappa$ by $100$ multiplies the steepest-descent count by about $100$ and the CG count by about $10$: steepest descent scales like $\kappa$ and CG like $\sqrt\kappa$.
 

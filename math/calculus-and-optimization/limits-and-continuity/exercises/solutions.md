@@ -114,7 +114,7 @@ sympy: 0 0
 
 ## 6. A tolerance game
 
-Here $|f(x) - 3| = |4x - 8| = 4|x - 2|$. This is below $\varepsilon$ when $|x - 2| < \varepsilon/4$, so $\delta = \varepsilon/4$ works. For $\varepsilon = 0.1$ that gives $\delta = 0.025$, and for $\varepsilon = 0.001$ it gives $\delta = 0.00025$. A $\delta$ of $\varepsilon/2$ is too generous: an $x$ just inside it, such as $x = 2 + 0.9\cdot\varepsilon/2$, has $|f(x) - 3| = 4 \cdot 0.45\,\varepsilon = 1.8\,\varepsilon$, outside the band. The function is steep (slope $4$), so the input band must be narrower than the output band.
+Here $|f(x) - 3| = |4x - 8| = 4|x - 2|$. This is below $\varepsilon$ when $|x - 2| < \varepsilon/4$, so $\delta = \varepsilon/4$ works. For $\varepsilon = 0.1$ that gives $\delta = 0.025$, and for $\varepsilon = 0.001$ it gives $\delta = 0.00025$. A $\delta$ of $\varepsilon/2$ is too generous: an $x$ just inside it, such as $x = 2 + 0.9\cdot\varepsilon/2$, has $`|f(x) - 3| = 4 \cdot 0.45\,\varepsilon = 1.8\,\varepsilon`$, outside the band. The function is steep (slope $4$), so the input band must be narrower than the output band.
 
 ```python
 def wins(func, a, L, eps, delta, n=20001):

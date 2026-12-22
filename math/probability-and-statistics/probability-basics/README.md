@@ -188,7 +188,7 @@ Read the bar as "given". The top keeps the part of $A$ that survives the news, a
 
 The last two answer different questions, one about chat tickets and one about solved tickets. In general $P(A \mid B) \ne P(B \mid A)$. [Bayes' theorem](../bayesian-probability/README.md) is the rule that connects them.
 
-For a fixed $B$, the numbers $P(\cdot \mid B)$ obey the three axioms, so the earlier rules still work with "given $B$" added everywhere: $P(A^c \mid B) = 1 - P(A \mid B)$. Changing what comes after the bar has no such rule.
+For a fixed $B$, the numbers $P(\cdot \mid B)$ obey the three axioms, so the earlier rules still work with "given $`B`$" added everywhere: $P(A^c \mid B) = 1 - P(A \mid B)$. Changing what comes after the bar has no such rule.
 
 **Check yourself**
 

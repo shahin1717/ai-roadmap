@@ -4,7 +4,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 ## 1. Three steps by hand
 
-(a) $f'(x) = 2x - 6$, so $x_1 = 0 - 0.2(-6) = 1.2$, $x_2 = 1.2 - 0.2(-3.6) = 1.92$, and $x_3 = 1.92 - 0.2(-2.16) = 2.352$. (b) The minimum is at $x = 3$. The update is $x - 3 \leftarrow (1 - 2\eta)(x - 3) = 0.6\,(x - 3)$, so the distance is multiplied by $0.6$ each step: $3, 1.8, 1.08, 0.648$. (c) We need $3\cdot0.6^k < 0.01$, so $k > \ln(300)/\ln(1/0.6) \approx 11.17$, which means $12$ steps.
+(a) $f'(x) = 2x - 6$, so $x_1 = 0 - 0.2(-6) = 1.2$, $x_2 = 1.2 - 0.2(-3.6) = 1.92$, and $x_3 = 1.92 - 0.2(-2.16) = 2.352$. (b) The minimum is at $x = 3$. The update is $`x - 3 \leftarrow (1 - 2\eta)(x - 3) = 0.6\,(x - 3)`$, so the distance is multiplied by $0.6$ each step: $3, 1.8, 1.08, 0.648$. (c) We need $3\cdot0.6^k < 0.01$, so $k > \ln(300)/\ln(1/0.6) \approx 11.17$, which means $12$ steps.
 
 ```python
 import numpy as np
@@ -66,7 +66,7 @@ best eta: 0.009900990099009901   factor: 0.9801980198019802   steps for 1000-fol
 
 ## 4. Cost and noise
 
-(a) A full-batch update costs $n\cdot 2d = 2\,000\,000\cdot 1000 = 2\times10^9$ multiply-adds. For $B = 64$ it is $64\,000$, and for $B = 1$ it is $1000$. (b) One epoch is $n/B$ updates: $1$ for the full batch, $31\,250$ for $B = 64$, and $2\,000\,000$ for $B = 1$. Every epoch costs the same total, about $2\times10^9$ multiply-adds, but the mini-batch methods make many more updates for it. (c) The standard deviation falls like $1/\sqrt{B}$: $40/\sqrt{64} = 5$. To reach $1$ we need $\sqrt{B} = 40$, so $B = 1600$.
+(a) A full-batch update costs $`n\cdot 2d = 2\,000\,000\cdot 1000 = 2\times10^9`$ multiply-adds. For $B = 64$ it is $`64\,000`$, and for $B = 1$ it is $1000$. (b) One epoch is $n/B$ updates: $1$ for the full batch, $`31\,250`$ for $B = 64$, and $`2\,000\,000`$ for $B = 1$. Every epoch costs the same total, about $2\times10^9$ multiply-adds, but the mini-batch methods make many more updates for it. (c) The standard deviation falls like $1/\sqrt{B}$: $40/\sqrt{64} = 5$. To reach $1$ we need $\sqrt{B} = 40$, so $B = 1600$.
 
 ```python
 n, d, sigma = 2_000_000, 500, 40.0
@@ -106,9 +106,9 @@ plain GD: [[1.9   0.5  ]
 
 ## 6. Adam's first steps by hand
 
-Step 1, $\mathbf{g} = (4, -0.5)$: $\mathbf{m}_1 = 0.1\mathbf{g} = (0.4, -0.05)$ and $\mathbf{v}_1 = 0.001\mathbf{g}^2 = (0.016, 0.00025)$. The corrections divide by $1 - 0.9 = 0.1$ and $1 - 0.999 = 0.001$, giving $\hat{\mathbf{m}}_1 = (4, -0.5)$ and $\hat{\mathbf{v}}_1 = (16, 0.25)$. So the step is $\eta\,\hat{\mathbf{m}}_1/\sqrt{\hat{\mathbf{v}}_1} = 0.01\,(4/4, -0.5/0.5) = (0.01, -0.01)$, and the position is $(0.99, 1.01)$. Both coordinates move by exactly $\eta$, because $\hat{\mathbf{m}}_1 = \mathbf{g}$ and $\sqrt{\hat{\mathbf{v}}_1} = \lvert\mathbf{g}\rvert$: the first step is $\eta\cdot\operatorname{sign}(\mathbf{g})$ whatever the gradient's size.
+Step 1, $\mathbf{g} = (4, -0.5)$: $`\mathbf{m}_1 = 0.1\mathbf{g} = (0.4, -0.05)`$ and $`\mathbf{v}_1 = 0.001\mathbf{g}^2 = (0.016, 0.00025)`$. The corrections divide by $1 - 0.9 = 0.1$ and $1 - 0.999 = 0.001$, giving $`\hat{\mathbf{m}}_1 = (4, -0.5)`$ and $`\hat{\mathbf{v}}_1 = (16, 0.25)`$. So the step is $`\eta\,\hat{\mathbf{m}}_1/\sqrt{\hat{\mathbf{v}}_1} = 0.01\,(4/4, -0.5/0.5) = (0.01, -0.01)`$, and the position is $(0.99, 1.01)$. Both coordinates move by exactly $\eta$, because $`\hat{\mathbf{m}}_1 = \mathbf{g}`$ and $`\sqrt{\hat{\mathbf{v}}_1} = \lvert\mathbf{g}\rvert`$: the first step is $\eta\cdot\operatorname{sign}(\mathbf{g})$ whatever the gradient's size.
 
-Step 2, $\mathbf{g} = (2, -0.5)$: $\mathbf{m}_2 = 0.9(0.4, -0.05) + 0.1(2, -0.5) = (0.56, -0.095)$, and $\mathbf{v}_2 = 0.999(0.016, 0.00025) + 0.001(4, 0.25) \approx (0.019984, 0.00049975)$. With divisors $1 - 0.9^2 = 0.19$ and $1 - 0.999^2 = 0.001999$: $\hat{\mathbf{m}}_2 \approx (2.947, -0.5)$ and $\hat{\mathbf{v}}_2 \approx (9.997, 0.25)$. The step is about $0.01\,(0.932, -1)$, so the position is about $(0.9807, 1.02)$. The first coordinate's gradient fell, and its step shrank slightly.
+Step 2, $\mathbf{g} = (2, -0.5)$: $`\mathbf{m}_2 = 0.9(0.4, -0.05) + 0.1(2, -0.5) = (0.56, -0.095)`$, and $`\mathbf{v}_2 = 0.999(0.016, 0.00025) + 0.001(4, 0.25) \approx (0.019984, 0.00049975)`$. With divisors $1 - 0.9^2 = 0.19$ and $1 - 0.999^2 = 0.001999$: $`\hat{\mathbf{m}}_2 \approx (2.947, -0.5)`$ and $`\hat{\mathbf{v}}_2 \approx (9.997, 0.25)`$. The step is about $`0.01\,(0.932, -1)`$, so the position is about $(0.9807, 1.02)$. The first coordinate's gradient fell, and its step shrank slightly.
 
 ```python
 m, v, w = np.zeros(2), np.zeros(2), np.array([1.0, 1.0])

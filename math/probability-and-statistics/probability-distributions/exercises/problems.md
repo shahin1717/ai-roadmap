@@ -25,7 +25,7 @@ Back to the [topic](../README.md).
 
 **4. Exponential.** The wait for a reply in a chat is exponential with mean wait $5$ minutes. (a) What is the rate? (b) Find $P(T > 10)$. (c) Find $P(T > 15 \mid T > 10)$. (d) Find the median wait, the time $m$ with $P(T \le m) = 0.5$.
 
-**5. Normal.** A model's response time in milliseconds is $N(120, 15^2)$. Find (a) $P(X \lt 90)$, (b) $P(105 \lt X \lt 150)$, (c) the time that $99\%$ of responses beat. (d) Give the `scipy.stats` call for this distribution.
+**5. Normal.** A model's response time in milliseconds is $N(120, 15^2)$. Find (a) $P(X \lt 90)$, (b) $P(105 \lt X \lt 150)$, (c) the time that $`99\%`$ of responses beat. (d) Give the `scipy.stats` call for this distribution.
 
 **6. Gamma and beta.**
 
@@ -56,7 +56,7 @@ Back to the [topic](../README.md).
 
 ## Code
 
-**10. Build a bivariate normal.** Let $Z_1, Z_2$ be independent $N(0, 1)$ and set $U = Z_1$, $V = \rho Z_1 + \sqrt{1 - \rho^2}\,Z_2$. This pair is bivariate normal with tilt $\rho$. Take $\rho = 0.6$ and draw $10^6$ pairs with a seeded generator.
+**10. Build a bivariate normal.** Let $Z_1, Z_2$ be independent $N(0, 1)$ and set $U = Z_1$, $`V = \rho Z_1 + \sqrt{1 - \rho^2}\,Z_2`$. This pair is bivariate normal with tilt $\rho$. Take $\rho = 0.6$ and draw $10^6$ pairs with a seeded generator.
 
 - (a) Check that $V$ on its own looks like $N(0, 1)$, by comparing $P(V \le 1)$ with $\Phi(1)$.
 - (b) Estimate $P(V > 1 \mid U \approx 1)$ from the pairs with $|U - 1| \lt 0.02$, and compare with the value from the slice formula in the [lesson](../README.md#11-the-bivariate-normal).

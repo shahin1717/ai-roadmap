@@ -8,8 +8,8 @@ Real data rarely fits a model exactly. You measure a hundred points and ask for 
 
 By the end of this topic you can:
 
-- project a vector onto a line with $\dfrac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{a}\cdot\mathbf{a}}\,\mathbf{a}$, and build the projection matrix for a line;
-- find the projection of a vector onto the column space of a matrix by requiring the error to be perpendicular to every column, and derive the normal equations $A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}$;
+- project a vector onto a line with $`\dfrac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{a}\cdot\mathbf{a}}\,\mathbf{a}`$, and build the projection matrix for a line;
+- find the projection of a vector onto the column space of a matrix by requiring the error to be perpendicular to every column, and derive the normal equations $`A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}`$;
 - use the projection matrix $P = A(A^\top A)^{-1}A^\top$, and explain why $P^2 = P$ and $P^\top = P$;
 - explain why least squares and projection are the same problem, and why the residual is perpendicular to every feature;
 - fit a line (and a polynomial, or several features) to data by setting up a design matrix, and recognize underfitting and overfitting;
@@ -68,23 +68,23 @@ flowchart LR
 
 ### 1. Projection onto a line
 
-Take a line through the origin in the direction $\mathbf{a}$, and a vector $\mathbf{b}$ that is not on it. We want the point $\mathbf{p} = \hat{x}\,\mathbf{a}$ on the line that is closest to $\mathbf{b}$. Geometry gives the answer: the closest point is where a perpendicular dropped from $\mathbf{b}$ lands. So the **error** $\mathbf{e} = \mathbf{b} - \hat{x}\,\mathbf{a}$ must be perpendicular to $\mathbf{a}$:
+Take a line through the origin in the direction $\mathbf{a}$, and a vector $\mathbf{b}$ that is not on it. We want the point $`\mathbf{p} = \hat{x}\,\mathbf{a}`$ on the line that is closest to $\mathbf{b}$. Geometry gives the answer: the closest point is where a perpendicular dropped from $\mathbf{b}$ lands. So the **error** $`\mathbf{e} = \mathbf{b} - \hat{x}\,\mathbf{a}`$ must be perpendicular to $\mathbf{a}$:
 
-$$
+```math
 \mathbf{a}\cdot(\mathbf{b} - \hat{x}\,\mathbf{a}) = 0 \quad\Longrightarrow\quad \hat{x} = \frac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{a}\cdot\mathbf{a}}, \qquad \mathbf{p} = \frac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{a}\cdot\mathbf{a}}\,\mathbf{a}.
-$$
+```
 
-A numeric example: $\mathbf{a} = (3,4)$ and $\mathbf{b} = (5,5)$. Then $\mathbf{a}\cdot\mathbf{b} = 35$ and $\mathbf{a}\cdot\mathbf{a} = 25$, so $\hat{x} = 1.4$ and $\mathbf{p} = 1.4\,(3,4) = (4.2, 5.6)$. The error is $\mathbf{e} = (5,5) - (4.2, 5.6) = (0.8, -0.6)$, and indeed $\mathbf{a}\cdot\mathbf{e} = 2.4 - 2.4 = 0$.
+A numeric example: $\mathbf{a} = (3,4)$ and $\mathbf{b} = (5,5)$. Then $\mathbf{a}\cdot\mathbf{b} = 35$ and $\mathbf{a}\cdot\mathbf{a} = 25$, so $\hat{x} = 1.4$ and $`\mathbf{p} = 1.4\,(3,4) = (4.2, 5.6)`$. The error is $\mathbf{e} = (5,5) - (4.2, 5.6) = (0.8, -0.6)$, and indeed $\mathbf{a}\cdot\mathbf{e} = 2.4 - 2.4 = 0$.
 
 ![An arrow a, an arrow b, the projection p of b along the line of a, and the perpendicular error e with a right-angle marker.](assets/projection-onto-a-line.png)
 
-*The projection $\mathbf{p}$ is the point of the line closest to $\mathbf{b}$. The error $\mathbf{e}$ meets the line at a right angle.*
+*The projection $`\mathbf{p}`$ is the point of the line closest to $`\mathbf{b}`$. The error $`\mathbf{e}`$ meets the line at a right angle.*
 
 **The projection matrix.** The formula is linear in $\mathbf{b}$, so a matrix does it. Since $\hat{x} = \mathbf{a}^\top\mathbf{b}/\mathbf{a}^\top\mathbf{a}$ and $\mathbf{p} = \mathbf{a}\hat{x}$,
 
-$$
+```math
 \mathbf{p} = \frac{\mathbf{a}\,\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}\,\mathbf{b} = P\mathbf{b}, \qquad P = \frac{\mathbf{a}\,\mathbf{a}^\top}{\mathbf{a}^\top\mathbf{a}}.
-$$
+```
 
 The matrix $\mathbf{a}\mathbf{a}^\top$ is a column times a row, a full grid (the fourth view of a product). For $\mathbf{a} = (3,4)$:
 
@@ -111,17 +111,17 @@ Two properties characterize every projection matrix. $P^\top = P$: it is symmetr
 
 Now replace the line by the column space of a matrix $A$ with **independent columns** (an $m \times n$ matrix with rank $n$). We want the point $\mathbf{p} = A\hat{\mathbf{x}}$ of $C(A)$ closest to $\mathbf{b}$. The same idea works: the error $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ must be perpendicular to the **whole** subspace, which means perpendicular to every column of $A$. Writing "every column dotted with $\mathbf{e}$ is zero" as one matrix equation, $A^\top\mathbf{e} = \mathbf{0}$, gives
 
-$$
+```math
 A^\top(\mathbf{b} - A\hat{\mathbf{x}}) = \mathbf{0} \quad\Longrightarrow\quad A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}.
-$$
+```
 
 These are the **normal equations**, so called because they say the error is normal (perpendicular) to the subspace. Note what they say in the language of the four subspaces: $\mathbf{e}$ lies in the left nullspace $N(A^\top)$, the orthogonal complement of $C(A)$.
 
-**When can we solve them?** If the columns of $A$ are independent, $A^\top A$ is invertible. Here is why: suppose $A^\top A\,\mathbf{x} = \mathbf{0}$. Then $\mathbf{x}^\top A^\top A\,\mathbf{x} = \|A\mathbf{x}\|^2 = 0$, so $A\mathbf{x} = \mathbf{0}$, and independent columns force $\mathbf{x} = \mathbf{0}$. So we get
+**When can we solve them?** If the columns of $A$ are independent, $A^\top A$ is invertible. Here is why: suppose $`A^\top A\,\mathbf{x} = \mathbf{0}`$. Then $`\mathbf{x}^\top A^\top A\,\mathbf{x} = \|A\mathbf{x}\|^2 = 0`$, so $A\mathbf{x} = \mathbf{0}$, and independent columns force $\mathbf{x} = \mathbf{0}$. So we get
 
-$$
+```math
 \hat{\mathbf{x}} = (A^\top A)^{-1}A^\top\mathbf{b}, \qquad \mathbf{p} = A\hat{\mathbf{x}} = A(A^\top A)^{-1}A^\top\,\mathbf{b}.
-$$
+```
 
 The **projection matrix** is $P = A(A^\top A)^{-1}A^\top$. It has the same two properties as before, now for a subspace:
 
@@ -136,7 +136,7 @@ The matrix $I - P$ is also a projection. It sends $\mathbf{b}$ to $\mathbf{e} = 
 A^\top A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}, \qquad A^\top\mathbf{b} = \begin{bmatrix} 8 \\ 11 \end{bmatrix}.
 ```
 
-The normal equations $3\hat{x}_1 + 3\hat{x}_2 = 8$ and $3\hat{x}_1 + 5\hat{x}_2 = 11$ give (subtract the first from the second) $2\hat{x}_2 = 3$, so $\hat{x}_2 = 3/2$ and $\hat{x}_1 = 8/3 - 3/2 = 7/6$. Then
+The normal equations $`3\hat{x}_1 + 3\hat{x}_2 = 8`$ and $`3\hat{x}_1 + 5\hat{x}_2 = 11`$ give (subtract the first from the second) $`2\hat{x}_2 = 3`$, so $`\hat{x}_2 = 3/2`$ and $`\hat{x}_1 = 8/3 - 3/2 = 7/6`$. Then
 
 $$
 \mathbf{p} = \tfrac76(1,1,1) + \tfrac32(0,1,2) = \left(\tfrac76,\ \tfrac83,\ \tfrac{25}{6}\right), \qquad \mathbf{e} = \mathbf{b} - \mathbf{p} = \left(-\tfrac16,\ \tfrac13,\ -\tfrac16\right).
@@ -152,7 +152,7 @@ symmetric, with trace $(5 + 2 + 5)/6 = 2$, the dimension of the column space.
 
 ![A plane labelled column space, a vector b above it, its projection p in the plane, and a dashed perpendicular error e with a right-angle marker.](assets/projection-onto-a-plane.png)
 
-*The projection onto a subspace is the same picture as for a line: $\mathbf{p}$ is the closest point of the plane to $\mathbf{b}$, and the error is perpendicular to the plane.*
+*The projection onto a subspace is the same picture as for a line: $`\mathbf{p}`$ is the closest point of the plane to $`\mathbf{b}`$, and the error is perpendicular to the plane.*
 
 **Check yourself**
 
@@ -162,7 +162,7 @@ symmetric, with trace $(5 + 2 + 5)/6 = 2$, the dimension of the column space.
 <details>
 <summary>Answers</summary>
 
-1. If a column were a combination of the others, some nonzero $\mathbf{x}$ would satisfy $A\mathbf{x} = \mathbf{0}$, and then $A^\top A\,\mathbf{x} = \mathbf{0}$ too, so $A^\top A$ would be singular.
+1. If a column were a combination of the others, some nonzero $\mathbf{x}$ would satisfy $A\mathbf{x} = \mathbf{0}$, and then $`A^\top A\,\mathbf{x} = \mathbf{0}`$ too, so $A^\top A$ would be singular.
 2. Yes: it is symmetric and squaring it gives itself. It projects onto the $x$-axis (it keeps the first coordinate and zeroes the second).
 
 </details>
@@ -171,19 +171,19 @@ symmetric, with trace $(5 + 2 + 5)/6 = 2$, the dimension of the column space.
 
 When $A\mathbf{x} = \mathbf{b}$ has more equations than unknowns, usually no $\mathbf{x}$ works. We then choose $\hat{\mathbf{x}}$ to make the **residual** $\mathbf{r} = \mathbf{b} - A\mathbf{x}$ as short as possible, that is, to minimize
 
-$$
+```math
 \|A\mathbf{x} - \mathbf{b}\|^2 = r_1^2 + r_2^2 + \dots + r_m^2,
-$$
+```
 
 the **sum of squared errors**. This is exactly the projection problem. Every vector $A\mathbf{x}$ lies in $C(A)$, and the closest point of $C(A)$ to $\mathbf{b}$ is $\mathbf{p}$, so the best $\mathbf{x}$ is $\hat{\mathbf{x}}$. Pythagoras makes the proof short: for any $\mathbf{x}$, since $\mathbf{e} \perp C(A)$ and $\mathbf{p} - A\mathbf{x}$ lies in $C(A)$,
 
-$$
+```math
 \|\mathbf{b} - A\mathbf{x}\|^2 = \|\mathbf{e}\|^2 + \|\mathbf{p} - A\mathbf{x}\|^2 \ge \|\mathbf{e}\|^2,
-$$
+```
 
 with equality only when $A\mathbf{x} = \mathbf{p}$. So **the least-squares solution solves the normal equations**, and the residual is perpendicular to every column of $A$.
 
-**Why squares?** Squaring makes every error positive (so errors cannot cancel), punishes large errors more than small ones, and, most usefully, matches the geometry: squared lengths add up by Pythagoras, which is what turns the problem into a projection with a clean linear answer. Using absolute values instead is possible but has no formula like this. A calculus route gives the same equations: the gradient of $\|A\mathbf{x} - \mathbf{b}\|^2$ is $2A^\top(A\mathbf{x} - \mathbf{b})$, and setting it to zero is the normal equations again. See [multivariable calculus](../../calculus-and-optimization/multivariable-calculus/README.md) and [gradient descent](../../calculus-and-optimization/gradient-descent-and-its-variants/README.md).
+**Why squares?** Squaring makes every error positive (so errors cannot cancel), punishes large errors more than small ones, and, most usefully, matches the geometry: squared lengths add up by Pythagoras, which is what turns the problem into a projection with a clean linear answer. Using absolute values instead is possible but has no formula like this. A calculus route gives the same equations: the gradient of $`\|A\mathbf{x} - \mathbf{b}\|^2`$ is $2A^\top(A\mathbf{x} - \mathbf{b})$, and setting it to zero is the normal equations again. See [multivariable calculus](../../calculus-and-optimization/multivariable-calculus/README.md) and [gradient descent](../../calculus-and-optimization/gradient-descent-and-its-variants/README.md).
 
 **Fitting a line.** Suppose we measure $y$ at three values of $t$: $(t, y) = (0, 1)$, $(1, 3)$, $(2, 4)$. We want $y \approx c + dt$. Each point gives one equation, and together they form $A\mathbf{x} = \mathbf{b}$ with a **design matrix** whose first column is all ones (for the intercept $c$) and whose second column holds the inputs $t$:
 
@@ -191,13 +191,13 @@ with equality only when $A\mathbf{x} = \mathbf{p}$. So **the least-squares solut
 \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} c \\ d \end{bmatrix} \approx \begin{bmatrix} 1 \\ 3 \\ 4 \end{bmatrix}.
 ```
 
-This is the example above, so we already have the answer: $c = 7/6$, $d = 3/2$, and the best line is $\hat{y} = \tfrac76 + \tfrac32\,t$. The fitted values are $\mathbf{p} = (\tfrac76, \tfrac83, \tfrac{25}{6})$ and the residuals are $(-\tfrac16, \tfrac13, -\tfrac16)$, with sum of squares $\tfrac1{36} + \tfrac19 + \tfrac1{36} = \tfrac16$. Because the first column is all ones, $A^\top\mathbf{r} = \mathbf{0}$ says in particular that **the residuals add up to zero**, and the second row says they are uncorrelated with $t$.
+This is the example above, so we already have the answer: $c = 7/6$, $d = 3/2$, and the best line is $`\hat{y} = \tfrac76 + \tfrac32\,t`$. The fitted values are $\mathbf{p} = (\tfrac76, \tfrac83, \tfrac{25}{6})$ and the residuals are $(-\tfrac16, \tfrac13, -\tfrac16)$, with sum of squares $\tfrac1{36} + \tfrac19 + \tfrac1{36} = \tfrac16$. Because the first column is all ones, $A^\top\mathbf{r} = \mathbf{0}$ says in particular that **the residuals add up to zero**, and the second row says they are uncorrelated with $t$.
 
 ![Noisy data points around a rising line, the least-squares line, and vertical red segments showing the residuals.](assets/line-fit-residuals.png)
 
 *Least squares chooses the line that makes the sum of the squares of the red vertical gaps as small as possible.*
 
-**More columns, more flexible fits.** To fit a quadratic $c + dt + et^2$, add a column of squares $t^2$; for a degree-$k$ polynomial, use the columns $1, t, \dots, t^k$ (a Vandermonde matrix, as in the elimination topic). To use several features at once, make each feature a column, plus a column of ones for the intercept. More columns enlarge $C(A)$, so the projection can only get closer to $\mathbf{b}$. With the 3 points above and degree 2, the matrix is square and invertible, $C(A) = \mathbb{R}^3$, and the curve passes through every point: $y = 1 + 2.5t - 0.5t^2$ with zero error. A perfect fit sounds wonderful, but with noisy data it is a warning: the curve is chasing noise (**overfitting**).
+**More columns, more flexible fits.** To fit a quadratic $c + dt + et^2$, add a column of squares $t^2$; for a degree-$`k`$ polynomial, use the columns $1, t, \dots, t^k$ (a Vandermonde matrix, as in the elimination topic). To use several features at once, make each feature a column, plus a column of ones for the intercept. More columns enlarge $C(A)$, so the projection can only get closer to $\mathbf{b}$. With the 3 points above and degree 2, the matrix is square and invertible, $C(A) = \mathbb{R}^3$, and the curve passes through every point: $y = 1 + 2.5t - 0.5t^2$ with zero error. A perfect fit sounds wonderful, but with noisy data it is a warning: the curve is chasing noise (**overfitting**).
 
 ![Three panels showing degree 1, 3, and 9 polynomial fits to the same 12 noisy points from a sine wave. The degree 1 line misses the shape, degree 3 follows it, degree 9 wiggles through every point.](assets/polynomial-fits.png)
 
@@ -302,13 +302,13 @@ for degree in (1, 2):
 - **Forgetting the column of ones.** Without it the fitted line is forced through the origin.
 - **Using the formula $(A^\top A)^{-1}A^\top\mathbf{b}$ when the columns are dependent.** The inverse does not exist. Use `lstsq`, which handles it.
 - **Treating a perfect fit as a good model.** More columns always shrink the training error. Judge a model on data it has not seen.
-- **Dividing by $\mathbf{a}\cdot\mathbf{a}$ with the wrong vector.** In the line projection, $\hat{x} = \mathbf{a}\cdot\mathbf{b}\,/\,\mathbf{a}\cdot\mathbf{a}$, with $\mathbf{a}$ (the direction), not $\mathbf{b}$, in the denominator.
+- **Dividing by $\mathbf{a}\cdot\mathbf{a}$ with the wrong vector.** In the line projection, $`\hat{x} = \mathbf{a}\cdot\mathbf{b}\,/\,\mathbf{a}\cdot\mathbf{a}`$, with $\mathbf{a}$ (the direction), not $\mathbf{b}$, in the denominator.
 
 ## Why this matters for AI/ML
 
 - **Linear regression is a projection.** The vector of predictions is the projection of the target vector $\mathbf{y}$ onto the span of the feature columns, and the residual is perpendicular to every feature. With an intercept column, that is why the residuals of an ordinary least-squares fit sum to zero and are uncorrelated with each feature. See [linear regression](../../../machine-learning/linear-regression/README.md).
 - **The design matrix is the data.** Each row is an example, and each column is a feature, plus an intercept column of ones. Polynomial regression adds columns of powers, and adding columns until the projection hits the data exactly is the overfitting story of the bias-variance trade-off (see [KNN and model evaluation](../../../machine-learning/knn-and-model-evaluation/README.md)).
-- **Normal equations versus iterative methods.** For a modest number of features, solving $A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}$ is quick. When there are millions of examples or features, forming $A^\top A$ is too expensive, and models are trained with gradient descent, which minimizes the same squared error step by step.
+- **Normal equations versus iterative methods.** For a modest number of features, solving $`A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}`$ is quick. When there are millions of examples or features, forming $A^\top A$ is too expensive, and models are trained with gradient descent, which minimizes the same squared error step by step.
 - **Collinear features break the formula.** If two features carry the same information, $A^\top A$ is singular and the weights are not unique, as in the [independence topic](../independence-basis-and-dimension/README.md). A tiny amount of noise makes them nearly collinear, and the weights become huge and unstable.
 - **Projections are everywhere in embeddings.** The cosine similarity of two vectors is the signed length of the projection of one unit vector onto the direction of the other. Projecting **out** a direction, $\mathbf{x} - (\mathbf{x}\cdot\mathbf{d})\mathbf{d}$ for a unit vector $\mathbf{d}$, removes a chosen component, which is the idea behind some methods for reducing an unwanted bias in embeddings. Treat such methods with care, since removing one direction rarely removes a concept completely.
 - **Not every mixing is a projection.** PCA, which keeps only the strongest directions of the data, is a projection (see [dimensionality reduction](../../../machine-learning/dimensionality-reduction/README.md)). Attention in a Transformer blends vectors with weights that sum to one. That is a weighted average, not a projection.
@@ -342,8 +342,8 @@ The normal equations lose about six more digits than QR here, as the squared con
 
 ## Summary
 
-- The projection of $\mathbf{b}$ onto a line is $\dfrac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{a}\cdot\mathbf{a}}\,\mathbf{a}$, and onto a column space it is $\mathbf{p} = A\hat{\mathbf{x}}$, where the error is perpendicular to every column.
-- That condition gives the normal equations $A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}$. With independent columns, $P = A(A^\top A)^{-1}A^\top$ satisfies $P^2 = P$ and $P^\top = P$, and $I - P$ projects onto the left nullspace.
+- The projection of $\mathbf{b}$ onto a line is $`\dfrac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{a}\cdot\mathbf{a}}\,\mathbf{a}`$, and onto a column space it is $\mathbf{p} = A\hat{\mathbf{x}}$, where the error is perpendicular to every column.
+- That condition gives the normal equations $`A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}`$. With independent columns, $P = A(A^\top A)^{-1}A^\top$ satisfies $P^2 = P$ and $P^\top = P$, and $I - P$ projects onto the left nullspace.
 - Least squares, the best fit when $A\mathbf{x} = \mathbf{b}$ has no solution, is the same problem. The residual is perpendicular to every feature, and with an intercept column it sums to zero.
 - A design matrix turns line fits, polynomial fits, and multi-feature fits into one recipe. More columns lower the training error and can overfit.
 - In practice, use `lstsq` or QR, and expect many solutions (with the minimum-norm one returned) when columns are dependent.

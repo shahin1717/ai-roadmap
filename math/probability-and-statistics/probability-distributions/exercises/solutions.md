@@ -63,7 +63,7 @@ print(X.cdf(90), X.cdf(150) - X.cdf(105), X.ppf(0.99))
 
 (a) The second event takes more than $2$ days exactly when at most one arrives in $2$ days. The count there is $\text{Poisson}(4)$, so the probability is $e^{-4}(1 + 4) = 0.0916$.
 
-(b) $B(3, 1) = 2!\,0!/3! = 1/3$, so $f(x) = 3x^2$ on $(0, 1)$. The area is $\int_0^1 3x^2\,dx = 1$, and $P(X > 0.8) = 1 - 0.8^3 = 0.488$.
+(b) $`B(3, 1) = 2!\,0!/3! = 1/3`$, so $f(x) = 3x^2$ on $(0, 1)$. The area is $`\int_0^1 3x^2\,dx = 1`$, and $P(X > 0.8) = 1 - 0.8^3 = 0.488$.
 
 ```python
 print(stats.gamma(a=2, scale=1/2).sf(2), stats.beta(3, 1).sf(0.8))
@@ -95,9 +95,9 @@ True [0.3 0.4 0.3] [0.8 0.2]
 
 ## 8. A joint density
 
-(a) $\int_0^1\int_0^y 8xy\,dx\,dy = \int_0^1 4y^3\,dy = 1$.
+(a) $`\int_0^1\int_0^y 8xy\,dx\,dy = \int_0^1 4y^3\,dy = 1`$.
 
-(b) $f_X(x) = \int_x^1 8xy\,dy = 4x(1 - x^2)$ and $f_Y(y) = \int_0^y 8xy\,dx = 4y^3$, both on $(0, 1)$.
+(b) $`f_X(x) = \int_x^1 8xy\,dy = 4x(1 - x^2)`$ and $`f_Y(y) = \int_0^y 8xy\,dx = 4y^3`$, both on $(0, 1)$.
 
 (c) $f_{X \mid Y}(x \mid y) = 8xy/4y^3 = 2x/y^2$ for $0 \lt x \lt y$.
 
@@ -105,7 +105,9 @@ True [0.3 0.4 0.3] [0.8 0.2]
 
 (e) The region needs $x \lt y \lt 1 - x$, which forces $x \lt \frac12$:
 
-$$\int_0^{1/2}\int_x^{1-x} 8xy\,dy\,dx = \int_0^{1/2} 4x\big((1-x)^2 - x^2\big)\,dx = \int_0^{1/2} (4x - 8x^2)\,dx = \frac12 - \frac13 = \frac16.$$
+```math
+\int_0^{1/2}\int_x^{1-x} 8xy\,dy\,dx = \int_0^{1/2} 4x\big((1-x)^2 - x^2\big)\,dx = \int_0^{1/2} (4x - 8x^2)\,dx = \frac12 - \frac13 = \frac16.
+```
 
 ```python
 from scipy.integrate import dblquad
@@ -121,13 +123,15 @@ print(total, region, 1 / 6)
 
 ## 9. The first reply wins
 
-(a) By independence, $P(M > t) = P(T_1 > t)\,P(T_2 > t) = e^{-2t}e^{-3t} = e^{-5t}$, so $M \sim \text{Exp}(5)$. In general the rates add.
+(a) By independence, $`P(M > t) = P(T_1 > t)\,P(T_2 > t) = e^{-2t}e^{-3t} = e^{-5t}`$, so $M \sim \text{Exp}(5)$. In general the rates add.
 
 (b) $e^{-2.5} = 0.0821$.
 
 (c) The joint density is $2e^{-2t_1}\cdot 3e^{-3t_2}$. Integrate over $t_2 > t_1$:
 
-$$P(T_1 \lt T_2) = \int_0^\infty 2e^{-2t_1}\left(\int_{t_1}^\infty 3e^{-3t_2}\,dt_2\right)dt_1 = \int_0^\infty 2e^{-5t_1}\,dt_1 = \frac25.$$
+```math
+P(T_1 \lt T_2) = \int_0^\infty 2e^{-2t_1}\left(\int_{t_1}^\infty 3e^{-3t_2}\,dt_2\right)dt_1 = \int_0^\infty 2e^{-5t_1}\,dt_1 = \frac25.
+```
 
 ```python
 rng = np.random.default_rng(1)

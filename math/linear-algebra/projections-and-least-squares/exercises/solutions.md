@@ -53,7 +53,7 @@ True True 1.0
 ```math
 A^\top A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \qquad A^\top\mathbf{b} = \begin{bmatrix} 1 + 4 \\ 2 + 4 \end{bmatrix} = \begin{bmatrix} 5 \\ 6 \end{bmatrix}.
 ```
-The equations $2\hat{x}_1 + \hat{x}_2 = 5$ and $\hat{x}_1 + 2\hat{x}_2 = 6$ give (multiply the first by 2 and subtract the second) $3\hat{x}_1 = 4$, so $\hat{x}_1 = \tfrac43$ and $\hat{x}_2 = 5 - \tfrac83 = \tfrac73$.
+The equations $`2\hat{x}_1 + \hat{x}_2 = 5`$ and $`\hat{x}_1 + 2\hat{x}_2 = 6`$ give (multiply the first by 2 and subtract the second) $`3\hat{x}_1 = 4`$, so $`\hat{x}_1 = \tfrac43`$ and $`\hat{x}_2 = 5 - \tfrac83 = \tfrac73`$.
 
 (b) $\mathbf{p} = \tfrac43(1,0,1) + \tfrac73(0,1,1) = (\tfrac43, \tfrac73, \tfrac{11}3)$ and $\mathbf{e} = \mathbf{b} - \mathbf{p} = (-\tfrac13, -\tfrac13, \tfrac13)$. Check: $A^\top\mathbf{e}$ has entries $-\tfrac13 + \tfrac13 = 0$ and $-\tfrac13 + \tfrac13 = 0$.
 
@@ -140,11 +140,11 @@ print("cubic at t = 5:", round(float(np.polyval(cubic[::-1], 5)), 4), "| line at
 cubic at t = 5: -4.0 | line at t = 5: 5.5
 ```
 
-The cubic is $6 - 7.83\,t + 4.5\,t^2 - 0.67\,t^3$. It matches the four data points exactly, but at $t = 5$ it predicts $-4$, while the line predicts $5.5$, close to the trend in the data. The data rise slowly with some scatter, so the line is much more believable. The cubic has as many free numbers as data points, so it can bend to fit the scatter exactly, and then it behaves wildly outside the points (overfitting).
+The cubic is $`6 - 7.83\,t + 4.5\,t^2 - 0.67\,t^3`$. It matches the four data points exactly, but at $t = 5$ it predicts $-4$, while the line predicts $5.5$, close to the trend in the data. The data rise slowly with some scatter, so the line is much more believable. The cubic has as many free numbers as data points, so it can bend to fit the scatter exactly, and then it behaves wildly outside the points (overfitting).
 
 ## 8. Dependent columns
 
-Check: $X(2,2,0) = (2 + 4,\ 4 + 0,\ 0 + 2,\ 6 + 2) = (6, 4, 2, 8)$. The nullspace of $X$ is spanned by $(1, 1, -1)$ (column 1 plus column 2 minus column 3 is zero), so every solution is $(2,2,0) + t\,(1,1,-1) = (2 + t,\ 2 + t,\ -t)$. The squared length is $2(2 + t)^2 + t^2 = 8 + 8t + 3t^2$, which is smallest at $t = -\tfrac43$ (set $8 + 6t = 0$). That gives $(\tfrac23, \tfrac23, \tfrac43)$, the minimum-norm solution. NumPy's `lstsq` returns it (and so does the pseudoinverse).
+Check: $X(2,2,0) = (2 + 4,\ 4 + 0,\ 0 + 2,\ 6 + 2) = (6, 4, 2, 8)$. The nullspace of $X$ is spanned by $(1, 1, -1)$ (column 1 plus column 2 minus column 3 is zero), so every solution is $`(2,2,0) + t\,(1,1,-1) = (2 + t,\ 2 + t,\ -t)`$. The squared length is $2(2 + t)^2 + t^2 = 8 + 8t + 3t^2$, which is smallest at $t = -\tfrac43$ (set $8 + 6t = 0$). That gives $(\tfrac23, \tfrac23, \tfrac43)$, the minimum-norm solution. NumPy's `lstsq` returns it (and so does the pseudoinverse).
 
 ```python
 X = np.array([[1, 2, 3], [2, 0, 2], [0, 1, 1], [3, 1, 4.0]])
@@ -161,7 +161,7 @@ print(w, np.allclose(X @ w, yy), np.isclose(np.linalg.det(X.T @ X), 0))
 
 ## 9. Remove a direction
 
-(a) $\mathbf{x}\cdot\mathbf{d} = 7/\sqrt2$, so the component along $\mathbf{d}$ is $(7/\sqrt2)\,\mathbf{d} = 3.5\,(1,1)$. Subtracting gives $(3,4) - (3.5, 3.5) = (-0.5, 0.5)$. Check: $(-0.5, 0.5)\cdot(1,1) = 0$.
+(a) $\mathbf{x}\cdot\mathbf{d} = 7/\sqrt2$, so the component along $\mathbf{d}$ is $`(7/\sqrt2)\,\mathbf{d} = 3.5\,(1,1)`$. Subtracting gives $(3,4) - (3.5, 3.5) = (-0.5, 0.5)$. Check: $(-0.5, 0.5)\cdot(1,1) = 0$.
 
 (b) $`\mathbf{d}\mathbf{d}^\top = \tfrac12\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}`$, so
 ```math

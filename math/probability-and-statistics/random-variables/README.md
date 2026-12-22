@@ -58,7 +58,7 @@ By the end of this topic you can:
 | $f_X(x)$ | the probability density function: probability per unit of $x$ |
 | $F_X(x)$ | the cumulative distribution function, $P(X \le x)$ |
 | $Q(q)$, also written $F^{-1}(q)$ | the quantile function |
-| $X \sim \text{Uniform}(a, b)$ | "$X$ has the uniform distribution on the interval from $a$ to $b$" |
+| $X \sim \text{Uniform}(a, b)$ | "$`X`$ has the uniform distribution on the interval from $a$ to $`b`$" |
 
 The subscript in $p_X$, $f_X$ and $F_X$ says which variable is meant. It is dropped when only one is around.
 
@@ -229,7 +229,7 @@ The CDF takes a value and returns a probability. A **quantile** goes the other w
 
 $$Q(q) = \text{the smallest } x \text{ with } F(x) \ge q.$$
 
-When $F$ is continuous and strictly increasing on the support, this is just the solution of $F(x) = q$, which is why $Q$ is also called the **inverse CDF**, $F^{-1}$. The "smallest $x$" wording covers staircases, where $F(x) = q$ may have no solution or many. The **median** is $Q(0.5)$, and the $0.95$ quantile is also called the 95th **percentile**.
+When $F$ is continuous and strictly increasing on the support, this is just the solution of $F(x) = q$, which is why $Q$ is also called the **inverse CDF**, $F^{-1}$. The "smallest $`x`$" wording covers staircases, where $F(x) = q$ may have no solution or many. The **median** is $Q(0.5)$, and the $0.95$ quantile is also called the 95th **percentile**.
 
 *Continuous example.* Invert the reply-time CDF one piece at a time. The pieces meet at height $0.2$, so $Q(q) = \sqrt{5q}$ for $q \le 0.2$ and $Q(q) = 2.5q + 0.5$ for $q > 0.2$. The median is $2.5 \times 0.5 + 0.5 = 1.75$ hours, and $Q(0.95) = 2.875$ means that 95% of tickets get a reply within $2.875$ hours.
 

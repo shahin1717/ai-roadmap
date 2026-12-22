@@ -5,13 +5,13 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 ## 1. Independent or dependent?
 
 - (a) Independent. The matrix with these columns has rows $(1,3)$ and $(2,4)$. Row 2 minus $2\times$ row 1 gives $(0,-2)$, so there are two pivots. (Equivalently, $\det = 1\cdot4 - 3\cdot2 = -2 \ne 0$.)
-- (b) Dependent: $2\,(1,2) - 1\,(2,4) = (0,0)$.
-- (c) Dependent: $1\,(1,0,0) + 1\,(0,1,0) - 1\,(1,1,0) = (0,0,0)$.
-- (d) Dependent, as any three vectors in $\mathbb{R}^2$ are: $5\,(1,0) + 7\,(0,1) - 1\,(5,7) = (0,0)$.
+- (b) Dependent: $`2\,(1,2) - 1\,(2,4) = (0,0)`$.
+- (c) Dependent: $`1\,(1,0,0) + 1\,(0,1,0) - 1\,(1,1,0) = (0,0,0)`$.
+- (d) Dependent, as any three vectors in $\mathbb{R}^2$ are: $`5\,(1,0) + 7\,(0,1) - 1\,(5,7) = (0,0)`$.
 
 ## 2. The matrix test
 
-The matrix has columns $(1,2,3)$, $(4,5,6)$, $(7,8,9)$. Row 2 minus $2\times$ row 1 gives $(0,-3,-6)$, and row 3 minus $3\times$ row 1 gives $(0,-6,-12)$. Row 3 minus $2\times$ the new row 2 gives zeros. There are two pivots, so the rank is $2$, not $3$, and the third column is free. The special solution is $(1, -2, 1)$: it says $1\,(1,2,3) - 2\,(4,5,6) + 1\,(7,8,9) = \mathbf{0}$, so the third column equals twice the second minus the first. The columns are dependent, and the nullspace is all multiples of $(1,-2,1)$.
+The matrix has columns $(1,2,3)$, $(4,5,6)$, $(7,8,9)$. Row 2 minus $2\times$ row 1 gives $(0,-3,-6)$, and row 3 minus $3\times$ row 1 gives $(0,-6,-12)$. Row 3 minus $2\times$ the new row 2 gives zeros. There are two pivots, so the rank is $2$, not $3$, and the third column is free. The special solution is $(1, -2, 1)$: it says $`1\,(1,2,3) - 2\,(4,5,6) + 1\,(7,8,9) = \mathbf{0}`$, so the third column equals twice the second minus the first. The columns are dependent, and the nullspace is all multiples of $(1,-2,1)$.
 
 ```python
 import numpy as np
@@ -32,13 +32,13 @@ print(A @ np.array([1, -2, 1]))
 
 (b) A combination is $x_1(1,0,1) + x_2(0,1,1) = (x_1, x_2, x_1 + x_2)$, so the span is the plane $z = x + y$. For $(3,2,5)$: $3 + 2 = 5$, so yes.
 
-(c) The span is all of $\mathbb{R}^3$, since the first three vectors already span it. Only three of the four are needed; $(7,7,7)$ is dependent on the others: it equals $7\,(1,0,0) + 7\,(0,1,0) + 7\,(0,0,1)$.
+(c) The span is all of $\mathbb{R}^3$, since the first three vectors already span it. Only three of the four are needed; $(7,7,7)$ is dependent on the others: it equals $`7\,(1,0,0) + 7\,(0,1,0) + 7\,(0,0,1)`$.
 
 ## 4. Coordinates
 
-Solve $c_1(1,2) + c_2(2,3) = (4,7)$: $c_1 + 2c_2 = 4$ and $2c_1 + 3c_2 = 7$. From the first, $c_1 = 4 - 2c_2$, so $8 - 4c_2 + 3c_2 = 7$, giving $c_2 = 1$ and $c_1 = 2$. The coordinates are $(2, 1)$. Check: $2\,(1,2) + (2,3) = (4,7)$.
+Solve $c_1(1,2) + c_2(2,3) = (4,7)$: $c_1 + 2c_2 = 4$ and $2c_1 + 3c_2 = 7$. From the first, $c_1 = 4 - 2c_2$, so $8 - 4c_2 + 3c_2 = 7$, giving $c_2 = 1$ and $c_1 = 2$. The coordinates are $(2, 1)$. Check: $`2\,(1,2) + (2,3) = (4,7)`$.
 
-The vectors $(1,2)$ and $(2,4)$ are dependent ($(2,4)$ is twice $(1,2)$), and a basis must be independent. They span only a line, not the plane.
+The vectors $(1,2)$ and $(2,4)$ are dependent ($(2,4)$ is twice $`(1,2)`$), and a basis must be independent. They span only a line, not the plane.
 
 ```python
 B = np.array([[1, 2], [2, 3]])
@@ -51,7 +51,7 @@ print(np.linalg.solve(B, [4, 7]))
 
 ## 5. A basis for a plane
 
-The plane is $N(A)$ for $A = [\,1\ -1\ 2\,]$. Column 1 is the pivot column, and columns 2 and 3 are free. Setting $(x_2, x_3) = (1, 0)$ gives $x_1 = 1$, so $(1,1,0)$. Setting $(0, 1)$ gives $x_1 = -2$, so $(-2,0,1)$. A basis is $(1,1,0)$ and $(-2,0,1)$, and the dimension is $2$ (the number of free columns, $3 - 1$). Check: $1 - 1 + 0 = 0$ and $-2 - 0 + 2 = 0$.
+The plane is $N(A)$ for $`A = [\,1\ -1\ 2\,]`$. Column 1 is the pivot column, and columns 2 and 3 are free. Setting $(x_2, x_3) = (1, 0)$ gives $x_1 = 1$, so $(1,1,0)$. Setting $(0, 1)$ gives $x_1 = -2$, so $(-2,0,1)$. A basis is $(1,1,0)$ and $(-2,0,1)$, and the dimension is $2$ (the number of free columns, $3 - 1$). Check: $1 - 1 + 0 = 0$ and $-2 - 0 + 2 = 0$.
 
 ```python
 import sympy as sp
@@ -65,13 +65,13 @@ print([list(v) for v in sp.Matrix([[1, -1, 2]]).nullspace()])
 
 ## 6. A basis from vectors
 
-With the vectors as columns, the matrix is $`\begin{bmatrix} 1&2&3&1 \\ 1&2&4&0 \\ 0&0&1&-1 \end{bmatrix}`$ (its columns are $\mathbf{v}_1$ to $\mathbf{v}_4$). Row 2 minus row 1 gives $(0,0,1,-1)$; then row 3 minus that gives zeros; then row 1 minus $3\times$ row 2 gives $(1,2,0,4)$:
+With the vectors as columns, the matrix is $`\begin{bmatrix} 1&2&3&1 \\ 1&2&4&0 \\ 0&0&1&-1 \end{bmatrix}`$ (its columns are $`\mathbf{v}_1`$ to $`\mathbf{v}_4`$). Row 2 minus row 1 gives $(0,0,1,-1)$; then row 3 minus that gives zeros; then row 1 minus $3\times$ row 2 gives $(1,2,0,4)$:
 
 ```math
 R = \begin{bmatrix} 1 & 2 & 0 & 4 \\ 0 & 0 & 1 & -1 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
 ```
 
-The pivot columns are $1$ and $3$, so $\mathbf{v}_1$ and $\mathbf{v}_3$ are a basis and the dimension is $2$. The free columns of $R$ give the recipes: $\mathbf{v}_2 = 2\mathbf{v}_1$, and $\mathbf{v}_4 = 4\mathbf{v}_1 - \mathbf{v}_3$. Check: $4\,(1,1,0) - (3,4,1) = (1,0,-1)$.
+The pivot columns are $1$ and $3$, so $`\mathbf{v}_1`$ and $`\mathbf{v}_3`$ are a basis and the dimension is $2$. The free columns of $R$ give the recipes: $`\mathbf{v}_2 = 2\mathbf{v}_1`$, and $`\mathbf{v}_4 = 4\mathbf{v}_1 - \mathbf{v}_3`$. Check: $`4\,(1,1,0) - (3,4,1) = (1,0,-1)`$.
 
 ```python
 V = np.array([[1, 2, 3, 1], [1, 2, 4, 0], [0, 0, 1, -1]])
@@ -196,4 +196,4 @@ print(ok, "of 100 matrices satisfy r + dim N(A) = n")
 100 of 100 matrices satisfy r + dim N(A) = n
 ```
 
-The checks agree with the hand answers: the first list is independent, the second and third are dependent with the relations found above (up to scaling), the basis is the pair $\mathbf{v}_1$, $\mathbf{v}_3$, and rank-nullity held for all one hundred random matrices.
+The checks agree with the hand answers: the first list is independent, the second and third are dependent with the relations found above (up to scaling), the basis is the pair $`\mathbf{v}_1`$, $`\mathbf{v}_3`$, and rank-nullity held for all one hundred random matrices.

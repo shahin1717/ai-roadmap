@@ -8,15 +8,15 @@ Back to the [topic](../README.md).
 
 **1. Add and scale.** Let $\mathbf{v} = (2, 1)$ and $\mathbf{w} = (-1, 3)$. Compute $\mathbf{v} + \mathbf{w}$, $3\mathbf{v}$, and $2\mathbf{v} - \mathbf{w}$.
 
-**2. Hit a target.** Find numbers $c$ and $d$ so that $c\,(1, 2) + d\,(3, 1) = (7, 4)$.
+**2. Hit a target.** Find numbers $c$ and $d$ so that $`c\,(1, 2) + d\,(3, 1) = (7, 4)`$.
 
-**3. Length.** (a) Find $\|(3, 4)\|$. (b) Find $\|(1, 2, 2)\|$. (c) Find a vector of length 1 pointing in the same direction as $(3, 4)$.
+**3. Length.** (a) Find $`\|(3, 4)\|`$. (b) Find $`\|(1, 2, 2)\|`$. (c) Find a vector of length 1 pointing in the same direction as $(3, 4)$.
 
 ## Dot products
 
 **4. Perpendicular or not?** (a) Compute $(1, 2, 3) \cdot (4, -5, 2)$. What does the answer say about the two vectors? (b) Find the number $k$ that makes $(k, 2, 1)$ perpendicular to $(2, -1, 4)$.
 
-**5. Angles and similarity.** (a) Find the angle between $(1, 1, 0)$ and $(0, 1, 1)$. (b) A search query is $\mathbf{q} = (3, 1)$. Three documents have vectors $\mathbf{d}_1 = (6, 2)$, $\mathbf{d}_2 = (1, 3)$, $\mathbf{d}_3 = (-3, -1)$. Compute the cosine similarity of each with $\mathbf{q}$ and rank them. What do you notice about $\mathbf{d}_1$, even though it is twice as long as $\mathbf{q}$?
+**5. Angles and similarity.** (a) Find the angle between $(1, 1, 0)$ and $(0, 1, 1)$. (b) A search query is $\mathbf{q} = (3, 1)$. Three documents have vectors $`\mathbf{d}_1 = (6, 2)`$, $`\mathbf{d}_2 = (1, 3)`$, $`\mathbf{d}_3 = (-3, -1)`$. Compute the cosine similarity of each with $\mathbf{q}$ and rank them. What do you notice about $`\mathbf{d}_1`$, even though it is twice as long as $\mathbf{q}$?
 
 ## Matrices
 
@@ -46,4 +46,4 @@ W = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 1 & 0 \end{bmatrix}, \qquad
 
 **9. Will it fit?** For each product, say whether it is defined and, if so, give the shape of the result. (a) $(4 \times 3)(3 \times 2)$. (b) $(2 \times 5)(2 \times 5)$. (c) $(1 \times 3)(3 \times 1)$. (d) $(3 \times 1)(1 \times 3)$. Which of these is a dot product in disguise?
 
-**10. Check by machine.** Use NumPy to confirm three of your earlier answers: (a) the vector $A\mathbf{x}$ from problem 6; (b) both products $AB$ and $BA$ from problem 7; (c) the cosine similarities of $\mathbf{d}_1$, $\mathbf{d}_2$, $\mathbf{d}_3$ with $\mathbf{q}$ from problem 5(b). Write a small function `cosine(a, b)` and reuse it for part (c).
+**10. Check by machine.** Use NumPy to confirm three of your earlier answers: (a) the vector $A\mathbf{x}$ from problem 6; (b) both products $AB$ and $BA$ from problem 7; (c) the cosine similarities of $`\mathbf{d}_1`$, $`\mathbf{d}_2`$, $`\mathbf{d}_3`$ with $\mathbf{q}$ from problem 5(b). Write a small function `cosine(a, b)` and reuse it for part (c).

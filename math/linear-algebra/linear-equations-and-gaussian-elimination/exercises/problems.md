@@ -15,21 +15,21 @@ Back to the [topic](../README.md).
 **3. A 2 by 2 system.** Solve $2x + 3y = 8$, $4x - y = 2$ by elimination. State the multiplier and the two pivots, then use back substitution.
 
 **4. A 3 by 3 system.** Solve
-$$
+```math
 x + y + z = 2, \qquad 2x + 3y + z = 2, \qquad x - y + 2z = 5
-$$
+```
 by elimination. Write down each multiplier, the triangular system you reach, and the three pivots.
 
 **5. A zero pivot.** Solve
-$$
+```math
 y + 2z = 3, \qquad 2x + y + z = 4, \qquad x + 3z = 4.
-$$
+```
 Which step is needed first, and why? What are the pivots after it?
 
 **6. A singular system.** Consider
-$$
+```math
 x + 2y + z = 4, \qquad 2x + 5y + 4z = 9, \qquad 3x + 7y + 5z = b_3.
-$$
+```
 Eliminate, and find the one value of $b_3$ for which the system has solutions. For that value, give one solution. What happens for any other $b_3$?
 
 ## Elimination with matrices, and applications

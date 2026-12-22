@@ -17,7 +17,7 @@ By the end of this topic you can:
 
 ## Prerequisites
 
-- High-school algebra and the coordinate plane (points like $(2, 3)$).
+- High-school algebra and the coordinate plane (points like $`(2, 3)`$).
 - Basic Python and NumPy from [Python Basics](../../../getting-started/python-basics/README.md). You only need it for the notebook, and the lesson itself can be read without it.
 
 ## Outline
@@ -62,7 +62,7 @@ flowchart LR
 | $v_1, v_2, \dots, v_n$ | the entries of $\mathbf{v}$; the small low number is the position |
 | $A$, $B$, $W$ (capital letters) | a matrix, a grid of numbers |
 | $c$, $d$ (plain lowercase) | a single number, called a **scalar** |
-| $\|\mathbf{v}\|$ | the length of $\mathbf{v}$ |
+| $`\Vert \mathbf{v}\Vert `$ | the length of $\mathbf{v}$ |
 | $\mathbf{v}\cdot\mathbf{w}$ | the dot product of $\mathbf{v}$ and $\mathbf{w}$ |
 
 Handwriting usually draws a small arrow over a vector instead of making it bold. Both mean the same thing.
@@ -91,11 +91,11 @@ $$
 3 \cdot (1, 2) = (3, 6), \qquad -1 \cdot (1, 2) = (-1, -2)
 $$
 
-Do both at once and you get a **linear combination**, $c\,\mathbf{v} + d\,\mathbf{w}$, where $c$ and $d$ are any numbers. Here is one with $c = 2$ and $d = -1$:
+Do both at once and you get a **linear combination**, $`c\,\mathbf{v} + d\,\mathbf{w}`$, where $c$ and $d$ are any numbers. Here is one with $c = 2$ and $d = -1$:
 
-$$
+```math
 2\,(1, 2) + (-1)\,(3, 1) = (2, 4) + (-3, -1) = (-1, 3)
-$$
+```
 
 A simpler one shows the idea behind coordinates: $2\cdot(1,0) + 3\cdot(0,1) = (2,3)$. The point $(2,3)$ means "2 steps along the first direction and 3 along the second". A linear combination is the basic way to mix vectors, and later topics ask which vectors you can reach by mixing a given set.
 
@@ -116,11 +116,11 @@ A simpler one shows the idea behind coordinates: $2\cdot(1,0) + 3\cdot(0,1) = (2
 
 The **length** (or **norm**) of $\mathbf{v} = (v_1, v_2)$ comes straight from Pythagoras:
 
-$$
+```math
 \|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2}
-$$
+```
 
-so $\|(3,4)\| = \sqrt{9 + 16} = 5$. With more entries, you just add more squares under the root.
+so $`\|(3,4)\| = \sqrt{9 + 16} = 5`$. With more entries, you just add more squares under the root.
 
 The **dot product** multiplies matching entries and adds the results:
 
@@ -128,13 +128,13 @@ $$
 \mathbf{v}\cdot\mathbf{w} = v_1 w_1 + v_2 w_2 + \dots + v_n w_n
 $$
 
-For example, $(1,2,3)\cdot(4,-5,2) = 4 - 10 + 6 = 0$. The answer is a single number, not a vector. Notice that $\mathbf{v}\cdot\mathbf{v}$ is the squared length, so $\|\mathbf{v}\| = \sqrt{\mathbf{v}\cdot\mathbf{v}}$.
+For example, $(1,2,3)\cdot(4,-5,2) = 4 - 10 + 6 = 0$. The answer is a single number, not a vector. Notice that $\mathbf{v}\cdot\mathbf{v}$ is the squared length, so $`\|\mathbf{v}\| = \sqrt{\mathbf{v}\cdot\mathbf{v}}`$.
 
 The dot product also has a geometric meaning:
 
-$$
+```math
 \mathbf{v}\cdot\mathbf{w} = \|\mathbf{v}\|\,\|\mathbf{w}\|\cos\theta
-$$
+```
 
 where $\theta$ is the angle between the two arrows. Read it as a measure of how much two vectors point the same way:
 
@@ -146,9 +146,9 @@ where $\theta$ is the angle between the two arrows. Read it as a measure of how 
 
 Divide the dot product by both lengths and you get the **cosine similarity**, a number between $-1$ and $1$ that ignores how long the vectors are and compares only their directions:
 
-$$
+```math
 \cos\theta = \frac{\mathbf{v}\cdot\mathbf{w}}{\|\mathbf{v}\|\,\|\mathbf{w}\|}
-$$
+```
 
 Worked example: take $\mathbf{v} = (3, 1)$ and $\mathbf{w} = (1, 3)$. The dot product is $3\cdot1 + 1\cdot3 = 6$, and each length is $\sqrt{10}$, so the cosine similarity is $6/10 = 0.6$. The arrows lean the same way, but not closely. Now take $\mathbf{w}' = (6, 2)$, which is $\mathbf{v}$ stretched to twice its length. The dot product is $18 + 2 = 20$ and the lengths are $\sqrt{10}$ and $\sqrt{40}$, so the cosine is $20/20 = 1$. Same direction means similarity 1, however long the arrow.
 
@@ -157,7 +157,7 @@ Worked example: take $\mathbf{v} = (3, 1)$ and $\mathbf{w} = (1, 3)$. The dot pr
 
 **Check yourself**
 
-1. Find $\|(5, 12)\|$ and $(2, -1, 3)\cdot(1, 4, 2)$.
+1. Find $`\|(5, 12)\|`$ and $(2, -1, 3)\cdot(1, 4, 2)$.
 2. Two vectors have cosine similarity $-1$. What does that say about their directions?
 
 <details>
@@ -170,7 +170,7 @@ Worked example: take $\mathbf{v} = (3, 1)$ and $\mathbf{w} = (1, 3)$. The dot pr
 
 ### 3. Matrices and matrix-vector multiplication
 
-A **matrix** is a rectangular grid of numbers. A matrix with $m$ rows and $n$ columns is called "$m$ by $n$", and we write $m \times n$. Rows are listed first, then columns.
+A **matrix** is a rectangular grid of numbers. A matrix with $m$ rows and $n$ columns is called "$`m`$ by $`n`$", and we write $m \times n$. Rows are listed first, then columns.
 
 ```math
 A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 5 & 6 \end{bmatrix} \quad \text{is a } 3 \times 2 \text{ matrix.}
@@ -210,7 +210,7 @@ There is a third view, the most important one for machine learning: **a matrix i
 <details>
 <summary>Answers</summary>
 
-1. Rows: $1\cdot3 + 0\cdot5 = 3$ and $0\cdot3 + 2\cdot5 = 10$, so the answer is $(3, 10)$. Columns: $3\,(1,0) + 5\,(0,2) = (3, 10)$. This matrix leaves the first entry alone and doubles the second.
+1. Rows: $1\cdot3 + 0\cdot5 = 3$ and $0\cdot3 + 2\cdot5 = 10$, so the answer is $(3, 10)$. Columns: $`3\,(1,0) + 5\,(0,2) = (3, 10)`$. This matrix leaves the first entry alone and doubles the second.
 2. The vector needs 3 entries (the number of columns), and the answer has 4 entries (the number of rows).
 
 </details>

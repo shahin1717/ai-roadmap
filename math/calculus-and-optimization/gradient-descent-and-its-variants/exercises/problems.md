@@ -14,13 +14,13 @@ Back to the [topic](../README.md).
 
 ## Stochastic and mini-batch
 
-**4. Cost and noise.** A linear model with $d = 500$ weights is trained on $n = 2\,000\,000$ examples. Computing one example's gradient costs about $2d$ multiply-adds. (a) What does one update cost with the full batch, with $B = 64$, and with $B = 1$? (b) How many updates make one epoch in each case? (c) The per-example gradients have a standard deviation of $40$ in some coordinate. What is the standard deviation of a mini-batch gradient for $B = 64$, and how large must $B$ be to bring it down to $1$?
+**4. Cost and noise.** A linear model with $d = 500$ weights is trained on $`n = 2\,000\,000`$ examples. Computing one example's gradient costs about $2d$ multiply-adds. (a) What does one update cost with the full batch, with $B = 64$, and with $B = 1$? (b) How many updates make one epoch in each case? (c) The per-example gradients have a standard deviation of $40$ in some coordinate. What is the standard deviation of a mini-batch gradient for $B = 64$, and how large must $B$ be to bring it down to $1$?
 
 **5. A momentum step by hand.** Let $f(x, y) = \frac12(x^2 + 10y^2)$, start at $(2, 1)$, with $\eta = 0.05$ and $\beta = 0.8$, using $\mathbf{v} \leftarrow \beta\mathbf{v} + \nabla f$ and $\mathbf{x} \leftarrow \mathbf{x} - \eta\mathbf{v}$. Compute the first three points. Compare the first two with plain gradient descent at the same $\eta$. Which coordinate overshoots, and why?
 
 **6. Adam's first steps by hand.** Take $\eta = 0.01$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, and ignore $\varepsilon$. Start at $(1, 1)$. The gradient is $(4, -0.5)$ at step 1 and $(2, -0.5)$ at step 2. Compute $\mathbf{m}$, $\mathbf{v}$, the bias-corrected $\hat{\mathbf{m}}$ and $\hat{\mathbf{v}}$, and the position after each step. Why is the first step the same size in both coordinates?
 
-**7. A schedule.** You train with $n = 50\,000$ examples and $B = 100$ for $1000$ updates. The schedule is a linear warm-up over the first $W = 100$ updates to $\eta_0 = 0.003$, then a cosine decay to $0$ at update $T = 1000$. (a) Give the learning rate at updates $49$, $100$, $550$, and $1000$. (b) How many epochs is that in total? (c) Why use warm-up, and why decay at the end?
+**7. A schedule.** You train with $`n = 50\,000`$ examples and $B = 100$ for $1000$ updates. The schedule is a linear warm-up over the first $W = 100$ updates to $\eta_0 = 0.003$, then a cosine decay to $0$ at update $T = 1000$. (a) Give the learning rate at updates $49$, $100$, $550$, and $1000$. (b) How many epochs is that in total? (c) Why use warm-up, and why decay at the end?
 
 ## Judgement
 

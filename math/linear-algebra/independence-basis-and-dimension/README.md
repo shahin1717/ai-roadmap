@@ -57,7 +57,7 @@ flowchart LR
 
 | You see | It means |
 |---|---|
-| $\mathbf{v}_1, \dots, \mathbf{v}_k$ | a list of vectors; $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k$ is a combination of them |
+| $`\mathbf{v}_1, \dots, \mathbf{v}_k`$ | a list of vectors; $`c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k`$ is a combination of them |
 | span | the set of all combinations of the list |
 | $\dim S$ | the dimension of a subspace $S$: the number of vectors in any basis of $S$ |
 | $r$ | the rank of $A$, now defined precisely as the dimension of the column space |
@@ -66,7 +66,7 @@ flowchart LR
 
 ### 1. Independence and span
 
-Vectors $\mathbf{v}_1, \dots, \mathbf{v}_k$ are **independent** if the only combination that gives the zero vector is the trivial one, with every coefficient $0$:
+Vectors $`\mathbf{v}_1, \dots, \mathbf{v}_k`$ are **independent** if the only combination that gives the zero vector is the trivial one, with every coefficient $0$:
 
 $$
 c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_k\mathbf{v}_k = \mathbf{0} \quad\Longrightarrow\quad c_1 = c_2 = \dots = c_k = 0.
@@ -75,18 +75,18 @@ $$
 If some nontrivial combination gives $\mathbf{0}$, the vectors are **dependent**, which is the same as saying that one of them is a combination of the others. Examples:
 
 - $(1,0)$ and $(0,1)$ are independent: $c_1(1,0) + c_2(0,1) = (c_1, c_2)$ is zero only when both are zero.
-- $(1,2)$ and $(2,4)$ are dependent: $2\,(1,2) - 1\,(2,4) = \mathbf{0}$. They lie on the same line.
+- $(1,2)$ and $(2,4)$ are dependent: $`2\,(1,2) - 1\,(2,4) = \mathbf{0}`$. They lie on the same line.
 - $(1,0,0)$, $(0,1,0)$, and $(1,1,0)$ are dependent: the third is the sum of the first two. All three lie in the $xy$-plane.
 
 **The matrix test.** Put the vectors in the columns of a matrix $A$. A combination of the columns is $A\mathbf{x}$, so the vectors are independent exactly when $A\mathbf{x} = \mathbf{0}$ has only the solution $\mathbf{x} = \mathbf{0}$. In the language of the last topic:
 
-> The columns of $A$ are independent $\iff$ $N(A) = \{\mathbf{0}\}$ $\iff$ there are no free columns $\iff$ the rank equals the number of columns.
+> The columns of $A$ are independent $\iff$ $`N(A) = \{\mathbf{0}\}`$ $\iff$ there are no free columns $\iff$ the rank equals the number of columns.
 
-For example, take $\mathbf{v}_1 = (1,2,1)$, $\mathbf{v}_2 = (0,1,1)$, $\mathbf{v}_3 = (1,3,2)$ as the columns of
+For example, take $`\mathbf{v}_1 = (1,2,1)`$, $`\mathbf{v}_2 = (0,1,1)`$, $`\mathbf{v}_3 = (1,3,2)`$ as the columns of
 ```math
 A = \begin{bmatrix} 1 & 0 & 1 \\ 2 & 1 & 3 \\ 1 & 1 & 2 \end{bmatrix}.
 ```
-Row 2 minus $2\times$ row 1 gives $(0,1,1)$, row 3 minus row 1 gives $(0,1,1)$, and row 3 minus row 2 gives zeros. There are two pivots and one free column, so the rank is $2 < 3$ and the columns are dependent. The special solution is $\mathbf{x} = (-1, -1, 1)$, which says $-\mathbf{v}_1 - \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}$: indeed $\mathbf{v}_3 = \mathbf{v}_1 + \mathbf{v}_2$.
+Row 2 minus $2\times$ row 1 gives $(0,1,1)$, row 3 minus row 1 gives $(0,1,1)$, and row 3 minus row 2 gives zeros. There are two pivots and one free column, so the rank is $2 < 3$ and the columns are dependent. The special solution is $\mathbf{x} = (-1, -1, 1)$, which says $`-\mathbf{v}_1 - \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}`$: indeed $`\mathbf{v}_3 = \mathbf{v}_1 + \mathbf{v}_2`$.
 
 **Too many vectors.** Suppose you have $k > m$ vectors in $\mathbb{R}^m$. The matrix with those columns is $m \times k$, so its rank is at most $m$, which is less than $k$. There must be a free column, so **more than $m$ vectors in $\mathbb{R}^m$ are always dependent**. Three vectors in the plane can never be independent.
 
@@ -109,7 +109,7 @@ Row 2 minus $2\times$ row 1 gives $(0,1,1)$, row 3 minus row 1 gives $(0,1,1)$, 
 
 A **basis** for a space is a list of vectors that is **independent** and **spans** the space. Independence means nothing is wasted, and spanning means nothing is missing. The standard basis of $\mathbb{R}^3$ is $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, but there are many others. A basis of $\mathbb{R}^2$ is any two independent vectors, such as $(1,1)$ and $(1,-1)$.
 
-**Coordinates.** Relative to a basis, every vector has **exactly one** set of coordinates, the combination that builds it. With the basis $\mathbf{b}_1 = (1,1)$, $\mathbf{b}_2 = (1,-1)$ and the vector $\mathbf{v} = (5,1)$, solve $c_1\mathbf{b}_1 + c_2\mathbf{b}_2 = \mathbf{v}$:
+**Coordinates.** Relative to a basis, every vector has **exactly one** set of coordinates, the combination that builds it. With the basis $`\mathbf{b}_1 = (1,1)`$, $`\mathbf{b}_2 = (1,-1)`$ and the vector $\mathbf{v} = (5,1)$, solve $`c_1\mathbf{b}_1 + c_2\mathbf{b}_2 = \mathbf{v}`$:
 $c_1 + c_2 = 5$ and $c_1 - c_2 = 1$, so $c_1 = 3$ and $c_2 = 2$. The same point has coordinates $(5,1)$ in the standard basis and $(3,2)$ in this one: a different grid, the same point. In matrix form, with the basis vectors as the columns of $B$, the coordinates solve $B\mathbf{c} = \mathbf{v}$, which has exactly one solution because the columns are independent and the matrix is square. How coordinates and matrices change when the basis changes is the subject of [linear transformations](../linear-transformations/README.md).
 
 **Dimension.** All bases of a space contain the same number of vectors, and that number is the space's **dimension**. The intuition: if one basis has $k$ vectors, every vector in the space is described by $k$ coordinates, so any list of more than $k$ vectors from the space becomes a list of more than $k$ vectors in $\mathbb{R}^k$, which must be dependent, so it cannot be a basis. Examples: $\dim \mathbb{R}^n = n$, a line through the origin has dimension $1$, a plane has dimension $2$, and the zero space has dimension $0$.
@@ -117,7 +117,7 @@ $c_1 + c_2 = 5$ and $c_1 - c_2 = 1$, so $c_1 = 3$ and $c_2 = 2$. The same point 
 Dimension is **not** the number of entries in a vector. The plane $z = x + y$ in $\mathbb{R}^3$ is made of vectors with three entries, but its dimension is $2$: it has two free directions, for example $(1,0,1)$ and $(0,1,1)$.
 
 **Finding a basis.** To get a basis for the span of some vectors, make them the columns of a matrix and row reduce. **The pivot columns of the original matrix** form a basis for the column space. (The pivot columns of $R$ do not, since row operations change the columns. What row operations preserve is which columns depend on which.) Here is a worked example. Four vectors in $\mathbb{R}^3$:
-$\mathbf{v}_1 = (1,2,1)$, $\mathbf{v}_2 = (2,4,2)$, $\mathbf{v}_3 = (0,1,1)$, $\mathbf{v}_4 = (1,3,2)$. As columns, row reduction gives
+$`\mathbf{v}_1 = (1,2,1)`$, $`\mathbf{v}_2 = (2,4,2)`$, $`\mathbf{v}_3 = (0,1,1)`$, $`\mathbf{v}_4 = (1,3,2)`$. As columns, row reduction gives
 
 ```math
 \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 1 & 2 & 1 & 2 \end{bmatrix}
@@ -125,13 +125,13 @@ $\mathbf{v}_1 = (1,2,1)$, $\mathbf{v}_2 = (2,4,2)$, $\mathbf{v}_3 = (0,1,1)$, $\
 R = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
 ```
 
-The pivot columns are columns $1$ and $3$, so $\mathbf{v}_1$ and $\mathbf{v}_3$ form a basis for the span, which has dimension $2$. The free columns of $R$ give the recipes for the other two vectors: column 2 of $R$ is $2$ times column 1, so $\mathbf{v}_2 = 2\mathbf{v}_1$, and column 4 is column 1 plus column 3, so $\mathbf{v}_4 = \mathbf{v}_1 + \mathbf{v}_3$. Check: $(1,2,1) + (0,1,1) = (1,3,2)$. The four vectors lie in a plane, and two of them are enough to describe it.
+The pivot columns are columns $1$ and $3$, so $`\mathbf{v}_1`$ and $`\mathbf{v}_3`$ form a basis for the span, which has dimension $2$. The free columns of $R$ give the recipes for the other two vectors: column 2 of $R$ is $2$ times column 1, so $`\mathbf{v}_2 = 2\mathbf{v}_1`$, and column 4 is column 1 plus column 3, so $`\mathbf{v}_4 = \mathbf{v}_1 + \mathbf{v}_3`$. Check: $(1,2,1) + (0,1,1) = (1,3,2)$. The four vectors lie in a plane, and two of them are enough to describe it.
 
-**A basis from equations.** Sometimes a subspace is described by an equation rather than by vectors. The plane $x + y + z = 0$ in $\mathbb{R}^3$ is the nullspace of the $1 \times 3$ matrix $[\,1\ 1\ 1\,]$. That matrix has one pivot (column 1) and two free columns, so there are two special solutions, $(-1, 1, 0)$ and $(-1, 0, 1)$. They are independent and span the plane, so they are a basis, and the dimension is $3 - 1 = 2$.
+**A basis from equations.** Sometimes a subspace is described by an equation rather than by vectors. The plane $x + y + z = 0$ in $\mathbb{R}^3$ is the nullspace of the $1 \times 3$ matrix $`[\,1\ 1\ 1\,]`$. That matrix has one pivot (column 1) and two free columns, so there are two special solutions, $(-1, 1, 0)$ and $(-1, 0, 1)$. They are independent and span the plane, so they are a basis, and the dimension is $3 - 1 = 2$.
 
 ![A skewed grid made from two basis vectors, with a point reached by one step along the first and two along the second.](assets/skewed-grid-coordinates.png)
 
-*The basis $(2,1)$, $(1,2)$ draws a skewed grid. The point $(4,5)$ sits one step along the first basis vector and two along the second, so its coordinates in this basis are $(1,2)$.*
+*The basis $`(2,1)`$, $`(1,2)`$ draws a skewed grid. The point $`(4,5)`$ sits one step along the first basis vector and two along the second, so its coordinates in this basis are $`(1,2)`$.*
 
 **Check yourself**
 
@@ -171,17 +171,17 @@ R = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix
 - **Column space** (dimension $2$, in $\mathbb{R}^3$): the pivot columns of $A$, which are columns $1$ and $3$: $(1,2,3)$ and $(1,3,4)$.
 - **Row space** (dimension $2$, in $\mathbb{R}^4$): the nonzero rows of $R$: $(1,2,0,1)$ and $(0,0,1,2)$.
 - **Nullspace** (dimension $4 - 2 = 2$, in $\mathbb{R}^4$): the special solutions $(-2,1,0,0)$ and $(-1,0,-2,1)$.
-- **Left nullspace** (dimension $3 - 2 = 1$, in $\mathbb{R}^3$): the row operations turned row 3 into zero, so some combination of rows of $A$ is zero. Row 3 equals row 1 plus row 2, so $\mathbf{y} = (1, 1, -1)$ works: $1\cdot\text{row}_1 + 1\cdot\text{row}_2 - 1\cdot\text{row}_3 = \mathbf{0}$. To find it mechanically, row reduce $[A \mid I]$ and read the right half of every row whose left half became zero.
+- **Left nullspace** (dimension $3 - 2 = 1$, in $\mathbb{R}^3$): the row operations turned row 3 into zero, so some combination of rows of $A$ is zero. Row 3 equals row 1 plus row 2, so $\mathbf{y} = (1, 1, -1)$ works: $`1\cdot\text{row}_1 + 1\cdot\text{row}_2 - 1\cdot\text{row}_3 = \mathbf{0}`$. To find it mechanically, row reduce $[A \mid I]$ and read the right half of every row whose left half became zero.
 
 The dimensions add up as promised: $2 + 2 = 4 = n$ and $2 + 1 = 3 = m$.
 
-**Link to solvability.** The four cases of the last topic are statements about rank. If $r = n$ the columns are independent and $N(A) = \{\mathbf{0}\}$, so a solution, if there is one, is unique. If $r = m$ the column space is all of $\mathbb{R}^m$ and the left nullspace is $\{\mathbf{0}\}$, so $A\mathbf{x} = \mathbf{b}$ is solvable for every $\mathbf{b}$. If both hold, the matrix is square and invertible.
+**Link to solvability.** The four cases of the last topic are statements about rank. If $r = n$ the columns are independent and $`N(A) = \{\mathbf{0}\}`$, so a solution, if there is one, is unique. If $r = m$ the column space is all of $\mathbb{R}^m$ and the left nullspace is $`\{\mathbf{0}\}`$, so $A\mathbf{x} = \mathbf{b}$ is solvable for every $\mathbf{b}$. If both hold, the matrix is square and invertible.
 
 **A preview of right angles.** The equation $A\mathbf{x} = \mathbf{0}$ says that every row of $A$ has dot product $0$ with $\mathbf{x}$. So every vector in the nullspace is perpendicular to every row, and hence to the whole row space. In the same way, $\mathbf{y}^\top A = \mathbf{0}$ says $\mathbf{y}$ is perpendicular to every column, so the left nullspace is perpendicular to the column space. Check with the example: $(1,2,0,1)\cdot(-2,1,0,0) = 0$. The full story of perpendicular subspaces and orthogonal complements is the topic [orthogonality and Gram-Schmidt](../orthogonality-and-gram-schmidt/README.md).
 
 ![A diagram of the four fundamental subspaces: row space and nullspace sit in R^n, column space and left nullspace sit in R^m, with dimensions r, n minus r, r, m minus r.](assets/four-subspaces.png)
 
-*The four subspaces of an $m \times n$ matrix. On the left, $\mathbb{R}^n$ splits into the row space and the nullspace; on the right, $\mathbb{R}^m$ splits into the column space and the left nullspace. The dimensions are $r$, $n-r$, $r$, $m-r$.*
+*The four subspaces of an $`m \times n`$ matrix. On the left, $`\mathbb{R}^n`$ splits into the row space and the nullspace; on the right, $`\mathbb{R}^m`$ splits into the column space and the left nullspace. The dimensions are $`r`$, $`n-r`$, $`r`$, $`m-r`$.*
 
 **Check yourself**
 
@@ -307,7 +307,7 @@ The exact matrix has rank $2$. The perturbed one is nominally rank $3$, but a to
 
 ## Summary
 
-- Vectors are independent when only the zero combination gives zero. For the columns of a matrix this means $N(A) = \{\mathbf{0}\}$, no free columns, and rank equal to the number of columns. More than $m$ vectors in $\mathbb{R}^m$ are always dependent.
+- Vectors are independent when only the zero combination gives zero. For the columns of a matrix this means $`N(A) = \{\mathbf{0}\}`$, no free columns, and rank equal to the number of columns. More than $m$ vectors in $\mathbb{R}^m$ are always dependent.
 - The span is the set of all combinations. A basis is independent and spans, and gives every vector exactly one set of coordinates.
 - The dimension is the number of vectors in any basis. A basis for $C(A)$ is the set of pivot columns of $A$.
 - The four subspaces have dimensions $r$, $n - r$, $r$, $m - r$, and rank-nullity says $r + (n - r) = n$. Column rank equals row rank.

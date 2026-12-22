@@ -56,11 +56,11 @@ By the end of this topic you can:
 
 | You see | It means |
 |---|---|
-| $\int_a^b f(x)\,dx$ | the **definite integral**: signed area between the graph of $f$ and the $x$-axis from $x=a$ to $x=b$. The stretched S is a "sum", and $dx$ is the width of an infinitely thin strip |
-| $\int f(x)\,dx$ | the **indefinite integral**: all functions whose derivative is $f$ |
+| $`\int_a^b f(x)\,dx`$ | the **definite integral**: signed area between the graph of $f$ and the $x$-axis from $x=a$ to $x=b$. The stretched S is a "sum", and $dx$ is the width of an infinitely thin strip |
+| $`\int f(x)\,dx`$ | the **indefinite integral**: all functions whose derivative is $f$ |
 | $F(x) + C$ | an antiderivative $F$ plus an arbitrary constant $C$ |
-| $[F(x)]_a^b$ | shorthand for $F(b) - F(a)$ |
-| $\int_a^\infty f(x)\,dx$ | an **improper integral**: the upper end runs off to infinity |
+| $`[F(x)]_a^b`$ | shorthand for $F(b) - F(a)$ |
+| $`\int_a^\infty f(x)\,dx`$ | an **improper integral**: the upper end runs off to infinity |
 
 ### 1. Area as a sum of thin rectangles
 
@@ -68,9 +68,9 @@ To find the area under a curve, cover the region with thin rectangles of equal w
 
 ![Three panels with four rectangles each under y = x squared on 0 to 1: left rectangles sit under the curve with sum 0.2188, midpoint rectangles with sum 0.3281, right rectangles stick out above with sum 0.4688.](assets/riemann-rectangles.png)
 
-*With four strips the left sum is too small, the right sum too big, and the midpoint sum is already close. The exact area is $1/3$.*
+*With four strips the left sum is too small, the right sum too big, and the midpoint sum is already close. The exact area is $`1/3`$.*
 
-Now let the strips get thinner (for $n = 4$ by hand, the left sum is $0.25\,(0 + 0.0625 + 0.25 + 0.5625) = 0.21875$):
+Now let the strips get thinner (for $n = 4$ by hand, the left sum is $`0.25\,(0 + 0.0625 + 0.25 + 0.5625) = 0.21875`$):
 
 | $n$ | left | right | midpoint |
 |---|---|---|---|
@@ -81,9 +81,9 @@ Now let the strips get thinner (for $n = 4$ by hand, the left sum is $0.25\,(0 +
 
 All three columns close in on $1/3$. Because $x^2$ is rising, the left sum is always below the true area and the right sum above it, and the gap between them (one strip's width times the total rise) shrinks to $0$.
 
-**Definition.** The **definite integral** is the limit of the Riemann sums as the strips get thinner, $\int_a^b f(x)\,dx = \lim_{n\to\infty} \sum_{i=1}^{n} f(x_i^*)\,\Delta x$, where $x_i^*$ is any chosen point in the $i$-th strip. For a continuous function the limit exists and does not depend on that choice.
+**Definition.** The **definite integral** is the limit of the Riemann sums as the strips get thinner, $`\int_a^b f(x)\,dx = \lim_{n\to\infty} \sum_{i=1}^{n} f(x_i^*)\,\Delta x`$, where $`x_i^*`$ is any chosen point in the $i$-th strip. For a continuous function the limit exists and does not depend on that choice.
 
-The integral measures **signed** area: parts above the $x$-axis count positive, parts below count negative, so contributions can cancel. For $\sin x$ on $[0, 2\pi]$ the two humps have area $2$ each, so $\int_0^{2\pi}\sin x\,dx = 0$ although the total unsigned area is $4$. Since it is a limit of sums, the integral inherits their rules: it is **linear** ($\int (cf + g) = c\int f + \int g$), it **splits** over intervals ($\int_a^c = \int_a^b + \int_b^c$), swapping the limits flips the sign ($\int_b^a f = -\int_a^b f$), and $f \le g$ implies $\int f \le \int g$.
+The integral measures **signed** area: parts above the $x$-axis count positive, parts below count negative, so contributions can cancel. For $\sin x$ on $[0, 2\pi]$ the two humps have area $2$ each, so $`\int_0^{2\pi}\sin x\,dx = 0`$ although the total unsigned area is $4$. Since it is a limit of sums, the integral inherits their rules: it is **linear** ($\int (cf + g) = c\int f + \int g$), it **splits** over intervals ($\int_a^c = \int_a^b + \int_b^c$), swapping the limits flips the sign ($\int_b^a f = -\int_a^b f$), and $f \le g$ implies $\int f \le \int g$.
 
 **Check yourself:** (1) With $n=2$ strips, find the left and right sums for $f(x)=x$ on $[0,2]$, and the true area. (2) Given $\int_0^3 f = 5$ and $\int_3^7 f = -2$, find $\int_0^7 f$ and $\int_7^0 f$.
 <details>
@@ -94,9 +94,9 @@ The integral measures **signed** area: parts above the $x$-axis count positive, 
 
 ### 2. Antiderivatives and the indefinite integral
 
-Adding rectangles is slow. The shortcut starts with running the derivative backwards. An **antiderivative** of $f$ is a function $F$ with $F'(x) = f(x)$. Since $\frac{d}{dx}x^3 = 3x^2$, the function $x^3$ is an antiderivative of $3x^2$, and so are $x^3 + 5$ and $x^3 - 100$, because constants vanish when you differentiate. Any two antiderivatives differ by a constant, so we write the whole family as the **indefinite integral** $\int f(x)\,dx = F(x) + C$, where $C$ is the **constant of integration**. Reading the derivative rules backwards gives a table:
+Adding rectangles is slow. The shortcut starts with running the derivative backwards. An **antiderivative** of $f$ is a function $F$ with $F'(x) = f(x)$. Since $\frac{d}{dx}x^3 = 3x^2$, the function $x^3$ is an antiderivative of $3x^2$, and so are $x^3 + 5$ and $x^3 - 100$, because constants vanish when you differentiate. Any two antiderivatives differ by a constant, so we write the whole family as the **indefinite integral** $`\int f(x)\,dx = F(x) + C`$, where $C$ is the **constant of integration**. Reading the derivative rules backwards gives a table:
 
-| $f(x)$ | $\int f(x)\,dx$ |
+| $f(x)$ | $`\int f(x)\,dx`$ |
 |---|---|
 | $x^n$, for $n \ne -1$ | $\dfrac{x^{n+1}}{n+1} + C$ |
 | $\dfrac1x$ | $\ln\lvert x\rvert + C$ |
@@ -104,7 +104,7 @@ Adding rectangles is slow. The shortcut starts with running the derivative backw
 | $\sin x$ | $-\cos x + C$ |
 | $\cos x$ | $\sin x + C$ |
 
-The power rule backwards says: raise the power by one and divide by the new power. It fails for $n=-1$ (division by $0$), and the logarithm fills that gap. Linearity lets you go term by term, and you can always check an answer by differentiating it. Example: $\int (6x^2 - 4\cos x + e^x)\,dx = 2x^3 - 4\sin x + e^x + C$, and differentiating returns $6x^2 - 4\cos x + e^x$.
+The power rule backwards says: raise the power by one and divide by the new power. It fails for $n=-1$ (division by $0$), and the logarithm fills that gap. Linearity lets you go term by term, and you can always check an answer by differentiating it. Example: $`\int (6x^2 - 4\cos x + e^x)\,dx = 2x^3 - 4\sin x + e^x + C`$, and differentiating returns $6x^2 - 4\cos x + e^x$.
 
 **Check yourself:** (1) Find $\int \left(x^3 + \frac1x\right)dx$. (2) Find $f$ with $f'(x) = 2x$ and $f(1) = 5$.
 <details>
@@ -115,34 +115,36 @@ The power rule backwards says: raise the power by one and divide by the new powe
 
 ### 3. The fundamental theorem of calculus
 
-Area under a curve and slope of a curve look unrelated, yet they undo each other. Fix a start $a$ and define the **area function** $A(x) = \int_a^x f(t)\,dt$, the area collected from $a$ up to $x$ (the dummy variable is $t$ so it does not clash with the limit $x$).
+Area under a curve and slope of a curve look unrelated, yet they undo each other. Fix a start $a$ and define the **area function** $`A(x) = \int_a^x f(t)\,dt`$, the area collected from $a$ up to $x$ (the dummy variable is $t$ so it does not clash with the limit $x$).
 
 **Part 1.** The rate at which area grows is the height of the curve: $A'(x) = f(x)$. Differentiating an integral with respect to its upper limit gives back the function inside.
 
-**Part 2.** If $F$ is any antiderivative of $f$, then $\int_a^b f(x)\,dx = F(b) - F(a) = [F(x)]_a^b$. To get an area, find an antiderivative and subtract its values at the two ends. No rectangles needed.
+**Part 2.** If $F$ is any antiderivative of $f$, then $`\int_a^b f(x)\,dx = F(b) - F(a) = [F(x)]_a^b`$. To get an area, find an antiderivative and subtract its values at the two ends. No rectangles needed.
 
 ![Top: the curve f(t) = 1 + sin t with the area up to t = 3 shaded and the height f(3) marked. Bottom: the area function A(x) rising, with a tangent line at x = 3 whose slope equals the height f(3).](assets/area-function.png)
 
-*Where the curve is high the running total climbs steeply, and where it dips toward $0$ the total flattens.*
+*Where the curve is high the running total climbs steeply, and where it dips toward $`0`$ the total flattens.*
 
-**Why it works.** Move the right end from $x$ to $x+h$. The area gains a thin strip about $f(x)$ tall and $h$ wide, so $A(x+h) - A(x) \approx f(x)\,h$. Divide by $h$ and let $h \to 0$: that is Part 1. For Part 2, $A$ and $F$ are both antiderivatives of $f$, so $A(x) = F(x) + C$. Since $A(a) = 0$, $C = -F(a)$, and then $A(b) = F(b) - F(a)$.
+**Why it works.** Move the right end from $x$ to $x+h$. The area gains a thin strip about $f(x)$ tall and $h$ wide, so $`A(x+h) - A(x) \approx f(x)\,h`$. Divide by $h$ and let $h \to 0$: that is Part 1. For Part 2, $A$ and $F$ are both antiderivatives of $f$, so $A(x) = F(x) + C$. Since $A(a) = 0$, $C = -F(a)$, and then $A(b) = F(b) - F(a)$.
 
-Example, Part 1: for $A(x) = \int_0^x (t^2+1)\,dt$ the theorem gives $A'(x) = x^2 + 1$ at once. Check: $A(x) = \frac{x^3}{3} + x$. Example, Part 2: $\int_0^\pi \sin x\,dx = [-\cos x]_0^\pi = 1 + 1 = 2$, and $\int_0^1 x^2\,dx = \left[\frac{x^3}{3}\right]_0^1 = \frac13$, matching section 1.
+Example, Part 1: for $`A(x) = \int_0^x (t^2+1)\,dt`$ the theorem gives $A'(x) = x^2 + 1$ at once. Check: $A(x) = \frac{x^3}{3} + x$. Example, Part 2: $`\int_0^\pi \sin x\,dx = [-\cos x]_0^\pi = 1 + 1 = 2`$, and $`\int_0^1 x^2\,dx = \left[\frac{x^3}{3}\right]_0^1 = \frac13`$, matching section 1.
 
-**Check yourself:** (1) Find $\frac{d}{dx}\int_1^x \frac{\sin t}{t}\,dt$ (the integrand has no closed-form antiderivative, and you do not need one). (2) Evaluate $\int_1^4 (2x+1)\,dx$.
+**Check yourself:** (1) Find $`\frac{d}{dx}\int_1^x \frac{\sin t}{t}\,dt`$ (the integrand has no closed-form antiderivative, and you do not need one). (2) Evaluate $`\int_1^4 (2x+1)\,dx`$.
 <details>
 <summary>Answers</summary>
 
-(1) $\frac{\sin x}{x}$, by Part 1. (2) $[x^2 + x]_1^4 = 20 - 2 = 18$.
+(1) $\frac{\sin x}{x}$, by Part 1. (2) $`[x^2 + x]_1^4 = 20 - 2 = 18`$.
 </details>
 
 ### 4. Area between curves and average value
 
 To find the area between two graphs, integrate (top minus bottom) over the stretch where the top stays on top. Take $y = x+2$ and $y = x^2$. They meet where $x^2 - x - 2 = (x-2)(x+1) = 0$, at $x=-1$ and $x=2$, and the line is above between them:
 
-$$\text{Area} = \int_{-1}^{2} (x + 2 - x^2)\,dx = \left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_{-1}^{2} = \frac{10}{3} - \left(-\frac76\right) = \frac92.$$
+```math
+\text{Area} = \int_{-1}^{2} (x + 2 - x^2)\,dx = \left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_{-1}^{2} = \frac{10}{3} - \left(-\frac76\right) = \frac92.
+```
 
-The **average value** of $f$ on $[a, b]$ is the height of the flat rectangle with the same area as the region under $f$: $\bar f = \frac{1}{b-a}\int_a^b f(x)\,dx$. It is the continuous version of "add the values and divide by how many". For $x^2$ on $[0, 3]$ the area is $9$, so the average is $9/3 = 3$.
+The **average value** of $f$ on $[a, b]$ is the height of the flat rectangle with the same area as the region under $f$: $`\bar f = \frac{1}{b-a}\int_a^b f(x)\,dx`$. It is the continuous version of "add the values and divide by how many". For $x^2$ on $[0, 3]$ the area is $9$, so the average is $9/3 = 3$.
 
 ![Left: the region between the line y = x + 2 and the parabola y = x squared, shaded, with area 9/2. Right: the curve y = x squared on 0 to 3 with a dashed rectangle of height 3 that has the same area as the region under the curve.](assets/between-and-average.png)
 
@@ -152,72 +154,74 @@ The **average value** of $f$ on $[a, b]$ is the height of the flat rectangle wit
 <details>
 <summary>Answers</summary>
 
-(1) $\int_0^1 (x - x^2)\,dx = \frac12 - \frac13 = \frac16$. (2) $\frac1\pi\int_0^\pi\sin x\,dx = \frac2\pi \approx 0.637$.
+(1) $`\int_0^1 (x - x^2)\,dx = \frac12 - \frac13 = \frac16`$. (2) $`\frac1\pi\int_0^\pi\sin x\,dx = \frac2\pi \approx 0.637`$.
 </details>
 
 ### 5. Volumes by discs
 
-Slice a solid into thin discs, add up their volumes, and you have an integral again. Spin the region under $y=f(x)$, $a\le x\le b$, around the $x$-axis. The slice at $x$ is a round disc of radius $f(x)$ and thickness $dx$, with volume about $\pi f(x)^2\,dx$, so $V = \int_a^b \pi\,[f(x)]^2\,dx$. Example: spin $y=\sqrt x$ on $[0,4]$. The radius squared is $x$, so $V = \pi\int_0^4 x\,dx = \pi\left[\frac{x^2}{2}\right]_0^4 = 8\pi \approx 25.13$.
+Slice a solid into thin discs, add up their volumes, and you have an integral again. Spin the region under $y=f(x)$, $a\le x\le b$, around the $x$-axis. The slice at $x$ is a round disc of radius $f(x)$ and thickness $dx$, with volume about $`\pi f(x)^2\,dx`$, so $`V = \int_a^b \pi\,[f(x)]^2\,dx`$. Example: spin $y=\sqrt x$ on $[0,4]$. The radius squared is $x$, so $`V = \pi\int_0^4 x\,dx = \pi\left[\frac{x^2}{2}\right]_0^4 = 8\pi \approx 25.13`$.
 
 **Check yourself:** (1) Spin $y=x$ on $[0,3]$. What solid is it, and what is its volume? (2) Write the volume integral for spinning $y=x^2$ on $[0,1]$, and evaluate it.
 <details>
 <summary>Answers</summary>
 
-(1) A cone of radius $3$ and height $3$: $\pi\int_0^3 x^2\,dx = 9\pi$, which matches $\frac13\pi r^2h$. (2) $\pi\int_0^1 x^4\,dx = \frac\pi5$.
+(1) A cone of radius $3$ and height $3$: $`\pi\int_0^3 x^2\,dx = 9\pi`$, which matches $\frac13\pi r^2h$. (2) $`\pi\int_0^1 x^4\,dx = \frac\pi5`$.
 </details>
 
 ### 6. Accumulation, total change, and probability as area
 
-Part 2 has a plain reading: **the integral of a rate of change is the total change**, $\int_a^b F'(x)\,dx = F(b)-F(a)$. If water enters a tank at $r(t)=2t$ litres per minute, the gain over ten minutes is $\int_0^{10} 2t\,dt = 100$ litres. For a velocity $v(t)$, $\int v\,dt$ is the **displacement** (net change of position, backward motion counts negative), and $\int\lvert v\rvert\,dt$ is the **distance travelled**. With $v(t) = 3-t$ on $[0,5]$ the displacement is $\left[3t - \frac{t^2}{2}\right]_0^5 = 2.5$. The car moves forward until $t=3$ (area $4.5$) and backward after (area $2$), so it travels $4.5 + 2 = 6.5$.
+Part 2 has a plain reading: **the integral of a rate of change is the total change**, $`\int_a^b F'(x)\,dx = F(b)-F(a)`$. If water enters a tank at $r(t)=2t$ litres per minute, the gain over ten minutes is $`\int_0^{10} 2t\,dt = 100`$ litres. For a velocity $v(t)$, $`\int v\,dt`$ is the **displacement** (net change of position, backward motion counts negative), and $`\int\lvert v\rvert\,dt`$ is the **distance travelled**. With $v(t) = 3-t$ on $[0,5]$ the displacement is $`\left[3t - \frac{t^2}{2}\right]_0^5 = 2.5`$. The car moves forward until $t=3$ (area $4.5$) and backward after (area $2$), so it travels $4.5 + 2 = 6.5$.
 
-**Probability as area (a preview).** A **probability density** is a function $f(x)\ge0$ with total area $1$, and the chance that a random quantity $X$ lands in $[a,b]$ is the area $P(a\le X\le b) = \int_a^b f(x)\,dx$. For $f(x)=2x$ on $[0,1]$ the total is $[x^2]_0^1 = 1$ and $P(X\le0.5) = 0.25$. A single value like $X=0.5$ has probability $0$, since a line has no width. The full story is in [random variables](../../probability-and-statistics/random-variables/README.md).
+**Probability as area (a preview).** A **probability density** is a function $f(x)\ge0$ with total area $1$, and the chance that a random quantity $X$ lands in $[a,b]$ is the area $`P(a\le X\le b) = \int_a^b f(x)\,dx`$. For $f(x)=2x$ on $[0,1]$ the total is $`[x^2]_0^1 = 1`$ and $P(X\le0.5) = 0.25$. A single value like $X=0.5$ has probability $0$, since a line has no width. The full story is in [random variables](../../probability-and-statistics/random-variables/README.md).
 
 **Check yourself:** (1) Water enters at $r(t)=4t+1$ litres per minute. How much enters in the first $3$ minutes? (2) For the density $2x$ on $[0,1]$, find $P(X>0.5)$.
 <details>
 <summary>Answers</summary>
 
-(1) $[2t^2+t]_0^3 = 21$ litres. (2) $\int_{0.5}^1 2x\,dx = 1 - 0.25 = 0.75$.
+(1) $`[2t^2+t]_0^3 = 21`$ litres. (2) $`\int_{0.5}^1 2x\,dx = 1 - 0.25 = 0.75`$.
 </details>
 
 ### 7. Substitution
 
-The chain rule says $\frac{d}{dx}F(g(x)) = f(g(x))\,g'(x)$ when $F'=f$. Backwards, an integral containing an inner function and its derivative simplifies. Put $u = g(x)$, so $du = g'(x)\,dx$, and $\int f(g(x))\,g'(x)\,dx = \int f(u)\,du$.
+The chain rule says $`\frac{d}{dx}F(g(x)) = f(g(x))\,g'(x)`$ when $F'=f$. Backwards, an integral containing an inner function and its derivative simplifies. Put $u = g(x)$, so $`du = g'(x)\,dx`$, and $`\int f(g(x))\,g'(x)\,dx = \int f(u)\,du`$.
 
-Example: $\int 2x\cos(x^2)\,dx$. With $u = x^2$ the piece $2x\,dx$ is exactly $du$, so we get $\int\cos u\,du = \sin(x^2) + C$. Check: the derivative of $\sin(x^2)$ is $\cos(x^2)\cdot2x$. If the factor is off by a constant, compensate: for $\int e^{3x}dx$ take $u=3x$, $dx = du/3$, giving $\frac{e^{3x}}{3} + C$.
+Example: $`\int 2x\cos(x^2)\,dx`$. With $u = x^2$ the piece $`2x\,dx`$ is exactly $du$, so we get $`\int\cos u\,du = \sin(x^2) + C`$. Check: the derivative of $\sin(x^2)$ is $\cos(x^2)\cdot2x$. If the factor is off by a constant, compensate: for $\int e^{3x}dx$ take $u=3x$, $dx = du/3$, giving $\frac{e^{3x}}{3} + C$.
 
-**Changing the limits.** In a definite integral, convert the limits too and you never return to $x$. For $\int_0^1 2x(x^2+1)^3\,dx$ let $u = x^2+1$. At $x=0$, $u=1$, and at $x=1$, $u=2$, so the integral is $\int_1^2 u^3\,du = \left[\frac{u^4}{4}\right]_1^2 = \frac{15}{4}$.
+**Changing the limits.** In a definite integral, convert the limits too and you never return to $x$. For $`\int_0^1 2x(x^2+1)^3\,dx`$ let $u = x^2+1$. At $x=0$, $u=1$, and at $x=1$, $u=2$, so the integral is $`\int_1^2 u^3\,du = \left[\frac{u^4}{4}\right]_1^2 = \frac{15}{4}`$.
 
-**Check yourself:** (1) Find $\int\sin(3x)\,dx$. (2) Evaluate $\int_0^2\frac{x}{x^2+1}\,dx$ by changing the limits.
+**Check yourself:** (1) Find $`\int\sin(3x)\,dx`$. (2) Evaluate $`\int_0^2\frac{x}{x^2+1}\,dx`$ by changing the limits.
 <details>
 <summary>Answers</summary>
 
-(1) $-\frac{\cos(3x)}{3} + C$. (2) With $u=x^2+1$, $x\,dx = du/2$ and the limits become $1$ and $5$: $\frac12\int_1^5\frac{du}{u} = \frac12\ln5 \approx 0.805$.
+(1) $-\frac{\cos(3x)}{3} + C$. (2) With $u=x^2+1$, $`x\,dx = du/2`$ and the limits become $1$ and $5$: $\frac12\int_1^5\frac{du}{u} = \frac12\ln5 \approx 0.805$.
 </details>
 
 ### 8. Integration by parts
 
-The product rule $(uv)' = u'v + uv'$, integrated and rearranged, gives $\int u\,dv = uv - \int v\,du$: it trades an integral for one that may be easier. Here $u$ is the factor you differentiate and $dv$ the factor you integrate. Example: $\int xe^x\,dx$ with $u=x$, $dv=e^x\,dx$, so $du=dx$ and $v=e^x$:
+The product rule $(uv)' = u'v + uv'$, integrated and rearranged, gives $`\int u\,dv = uv - \int v\,du`$: it trades an integral for one that may be easier. Here $u$ is the factor you differentiate and $dv$ the factor you integrate. Example: $`\int xe^x\,dx`$ with $u=x$, $`dv=e^x\,dx`$, so $du=dx$ and $v=e^x$:
 
-$$\int xe^x\,dx = xe^x - \int e^x\,dx = (x-1)e^x + C.$$
+```math
+\int xe^x\,dx = xe^x - \int e^x\,dx = (x-1)e^x + C.
+```
 
-Check: the derivative of $(x-1)e^x$ is $e^x + (x-1)e^x = xe^x$. With limits, $\int_0^1 xe^x\,dx = [(x-1)e^x]_0^1 = 0-(-1) = 1$. The same trick gives $\int\ln x\,dx = x\ln x - x + C$ (take $u=\ln x$, $dv=dx$).
+Check: the derivative of $(x-1)e^x$ is $e^x + (x-1)e^x = xe^x$. With limits, $`\int_0^1 xe^x\,dx = [(x-1)e^x]_0^1 = 0-(-1) = 1`$. The same trick gives $`\int\ln x\,dx = x\ln x - x + C`$ (take $u=\ln x$, $dv=dx$).
 
 To pick $u$, use the rule of thumb LIATE: take the first of Logarithm, Inverse trig, Algebraic (powers), Trig, Exponential that appears, so differentiating it simplifies the problem. **Partial fractions** and **trigonometric integrals** are further techniques that exist and fill whole chapters, but we do not need them here: hard integrals go to a computer algebra system or to numerical integration (next sections).
 
-**Check yourself:** (1) Find $\int x\cos x\,dx$. (2) Evaluate $\int_1^e\ln x\,dx$.
+**Check yourself:** (1) Find $`\int x\cos x\,dx`$. (2) Evaluate $`\int_1^e\ln x\,dx`$.
 <details>
 <summary>Answers</summary>
 
-(1) $u=x$, $v=\sin x$: $x\sin x - \int\sin x\,dx = x\sin x + \cos x + C$. (2) $[x\ln x - x]_1^e = 0 - (-1) = 1$.
+(1) $u=x$, $v=\sin x$: $`x\sin x - \int\sin x\,dx = x\sin x + \cos x + C`$. (2) $`[x\ln x - x]_1^e = 0 - (-1) = 1`$.
 </details>
 
 ### 9. Improper integrals
 
-What is the area under $e^{-x}$ from $0$ out to infinity? The region never ends, yet the area can be finite because the curve drops fast. An **improper integral** replaces the infinite end by a limit, $\int_a^\infty f\,dx = \lim_{b\to\infty}\int_a^b f\,dx$. If the limit is a finite number the integral **converges**, and if it grows without bound it **diverges**. For $e^{-x}$, $\int_0^b e^{-x}dx = 1 - e^{-b}$: it is $0.632$ at $b=1$, $0.9933$ at $b=5$, $0.99995$ at $b=10$, and tends to $1$.
+What is the area under $e^{-x}$ from $0$ out to infinity? The region never ends, yet the area can be finite because the curve drops fast. An **improper integral** replaces the infinite end by a limit, $`\int_a^\infty f\,dx = \lim_{b\to\infty}\int_a^b f\,dx`$. If the limit is a finite number the integral **converges**, and if it grows without bound it **diverges**. For $e^{-x}$, $\int_0^b e^{-x}dx = 1 - e^{-b}$: it is $0.632$ at $b=1$, $0.9933$ at $b=5$, $0.99995$ at $b=10$, and tends to $1$.
 
-For powers, $\int_1^b x^{-p}\,dx = \frac{b^{1-p}-1}{1-p}$ when $p\ne1$. If $p>1$ then $b^{1-p}\to0$ and the integral converges to $\frac{1}{p-1}$. If $p<1$ it blows up, and for $p=1$ it equals $\ln b\to\infty$. So $\int_1^\infty x^{-2}dx = 1$ ($0.9$ at $b=10$, $0.999$ at $b=1000$), but $\int_1^\infty\frac1x\,dx$ diverges, very slowly: $\ln b$ is about $2.3$, $6.9$, $13.8$ at $b = 10, 10^3, 10^6$. The function $1/x$ shrinks, but not fast enough. (Near $0$ the roles swap: $\int_0^1 x^{-p}dx$ converges when $p<1$.) For $\int_{-\infty}^{\infty}$, split at any point and require both halves to converge.
+For powers, $`\int_1^b x^{-p}\,dx = \frac{b^{1-p}-1}{1-p}`$ when $p\ne1$. If $p>1$ then $b^{1-p}\to0$ and the integral converges to $\frac{1}{p-1}$. If $p<1$ it blows up, and for $p=1$ it equals $\ln b\to\infty$. So $\int_1^\infty x^{-2}dx = 1$ ($0.9$ at $b=10$, $0.999$ at $b=1000$), but $`\int_1^\infty\frac1x\,dx`$ diverges, very slowly: $\ln b$ is about $2.3$, $6.9$, $13.8$ at $b = 10, 10^3, 10^6$. The function $1/x$ shrinks, but not fast enough. (Near $0$ the roles swap: $\int_0^1 x^{-p}dx$ converges when $p<1$.) For $\int_{-\infty}^{\infty}$, split at any point and require both halves to converge.
 
-**Check yourself:** (1) Evaluate $\int_0^\infty e^{-2x}\,dx$. (2) Do $\int_1^\infty x^{-1/2}dx$ and $\int_1^\infty x^{-3/2}dx$ converge?
+**Check yourself:** (1) Evaluate $`\int_0^\infty e^{-2x}\,dx`$. (2) Do $\int_1^\infty x^{-1/2}dx$ and $\int_1^\infty x^{-3/2}dx$ converge?
 <details>
 <summary>Answers</summary>
 
@@ -234,11 +238,13 @@ trapezoid:  h * ( f(x_0)/2 + f(x_1) + ... + f(x_{n-1}) + f(x_n)/2 )
 simpson:    (h/3) * ( f(x_0) + 4 f(x_1) + 2 f(x_2) + 4 f(x_3) + ... + 4 f(x_{n-1}) + f(x_n) )   n even
 ```
 
-By hand for $\int_0^1 x^2dx$ with $n=4$ ($h=0.25$): midpoint $0.328125$; trapezoid $0.25\,(0 + 0.0625 + 0.25 + 0.5625 + 0.5) = 0.34375$; Simpson $\frac{0.25}{3}(0 + 4\cdot0.0625 + 2\cdot0.25 + 4\cdot0.5625 + 1) = \frac13$, exact (Simpson is exact for polynomials up to degree $3$). For a smooth $f$, the midpoint and trapezoid errors are proportional to $h^2$, so **halving $h$ cuts the error about four times**, and Simpson's error is proportional to $h^4$, about sixteen times. In practice use a library: `scipy.integrate.quad` picks its points adaptively, accepts infinite limits, and returns a value with an error estimate.
+By hand for $\int_0^1 x^2dx$ with $n=4$ ($h=0.25$): midpoint $0.328125$; trapezoid $`0.25\,(0 + 0.0625 + 0.25 + 0.5625 + 0.5) = 0.34375`$; Simpson $\frac{0.25}{3}(0 + 4\cdot0.0625 + 2\cdot0.25 + 4\cdot0.5625 + 1) = \frac13$, exact (Simpson is exact for polynomials up to degree $3$). For a smooth $f$, the midpoint and trapezoid errors are proportional to $h^2$, so **halving $h$ cuts the error about four times**, and Simpson's error is proportional to $h^4$, about sixteen times. In practice use a library: `scipy.integrate.quad` picks its points adaptively, accepts infinite limits, and returns a value with an error estimate.
 
 **No formula, but a clean total.** Some integrands have no antiderivative made of powers, exponentials, logs, and trig functions. The most important is $e^{-x^2}$, the bell curve. The area up to any point is well defined and has a name, the **error function** $\mathrm{erf}$, but no finite formula in the usual functions differentiates to $e^{-x^2}$. Still, the area over the whole line is a clean number:
 
-$$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi} \approx 1.7725.$$
+```math
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi} \approx 1.7725.
+```
 
 The classic proof squares the integral and switches to polar coordinates, so it waits for [multivariable calculus](../multivariable-calculus/README.md). We check it numerically below. Rescaling $x$ gives $\int_{-\infty}^\infty e^{-x^2/2}dx = \sqrt{2\pi}$.
 
@@ -299,7 +305,7 @@ sin(x**2) 15/4
 sqrt(pi) sqrt(pi)*erf(x)/2
 ```
 
-The last line shows both facts about the Gaussian: the total is $\sqrt\pi$, and the antiderivative needs the special function `erf`. Now the three numerical rules from scratch, their errors on $\int_0^1 e^x\,dx = e-1$ (each doubling of $n$ divides the first two columns by about $4$ and Simpson's by about $16$), `quad`, and the Gaussian totals:
+The last line shows both facts about the Gaussian: the total is $\sqrt\pi$, and the antiderivative needs the special function `erf`. Now the three numerical rules from scratch, their errors on $`\int_0^1 e^x\,dx = e-1`$ (each doubling of $n$ divides the first two columns by about $4$ and Simpson's by about $16$), `quad`, and the Gaussian totals:
 
 ```python
 from scipy.integrate import quad
@@ -339,17 +345,17 @@ True True
 ## Common mistakes
 
 - **Forgetting the $+C$** on an indefinite integral. A definite integral does not need it, because $C$ cancels in $F(b)-F(a)$. That difference is always upper minus lower, and swapping the limits flips the sign.
-- **Confusing signed area with total area.** $\int_0^{2\pi}\sin x\,dx = 0$ does not mean there is no area. For the unsigned area, split at the sign changes and integrate $\lvert f\rvert$.
-- **Dropping the inner derivative in a substitution.** $\int\cos(x^2)\,dx$ is not $\sin(x^2)$, because the factor $2x$ is missing and no constant can patch that. Also convert the limits, or go back to $x$ before plugging in.
-- **Believing an infinite region always has infinite area, or that a shrinking function always has finite area.** $\int_1^\infty x^{-2}dx = 1$, yet $\int_1^\infty\frac1x\,dx$ diverges even though $\frac1x\to0$.
+- **Confusing signed area with total area.** $`\int_0^{2\pi}\sin x\,dx = 0`$ does not mean there is no area. For the unsigned area, split at the sign changes and integrate $\lvert f\rvert$.
+- **Dropping the inner derivative in a substitution.** $`\int\cos(x^2)\,dx`$ is not $\sin(x^2)$, because the factor $2x$ is missing and no constant can patch that. Also convert the limits, or go back to $x$ before plugging in.
+- **Believing an infinite region always has infinite area, or that a shrinking function always has finite area.** $\int_1^\infty x^{-2}dx = 1$, yet $`\int_1^\infty\frac1x\,dx`$ diverges even though $\frac1x\to0$.
 
 ## Why this matters for AI/ML
 
 ### Probabilities are areas and averages are integrals
 
-A continuous random quantity has a density $f$ with $\int f = 1$ and $P(a\le X\le b) = \int_a^b f$. Its **expected value** (the average of all outcomes weighted by density) is $E[X] = \int x\,f(x)\,dx$, and every continuous "expected" quantity in ML, a mean, an expected loss, an expected reward, has this form. For $f(x)=2x$ on $[0,1]$, $E[X] = \int_0^1 x\cdot2x\,dx = \frac23$. For the density $e^{-x}$ on $[0,\infty)$, by parts and an improper limit, $E[X] = \int_0^\infty xe^{-x}dx = 1$. The **cumulative distribution function** (CDF) $F(x) = P(X\le x) = \int_{-\infty}^x f(t)\,dt$ is an area function, so Part 1 of the fundamental theorem says $F'(x)=f(x)$: the density is the slope of the CDF.
+A continuous random quantity has a density $f$ with $\int f = 1$ and $P(a\le X\le b) = \int_a^b f$. Its **expected value** (the average of all outcomes weighted by density) is $`E[X] = \int x\,f(x)\,dx`$, and every continuous "expected" quantity in ML, a mean, an expected loss, an expected reward, has this form. For $f(x)=2x$ on $[0,1]$, $`E[X] = \int_0^1 x\cdot2x\,dx = \frac23`$. For the density $e^{-x}$ on $[0,\infty)$, by parts and an improper limit, $E[X] = \int_0^\infty xe^{-x}dx = 1$. The **cumulative distribution function** (CDF) $`F(x) = P(X\le x) = \int_{-\infty}^x f(t)\,dt`$ is an area function, so Part 1 of the fundamental theorem says $F'(x)=f(x)$: the density is the slope of the CDF.
 
-The **normal density** is $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ because $e^{-x^2/2}$ has total area $\sqrt{2\pi}$ (section 10) and a density needs area $1$. The factor is the reciprocal of one integral, and every normalising constant arises the same way (see [probability distributions](../../probability-and-statistics/probability-distributions/README.md)). The **softplus** $\ln(1+e^x)$, a smooth ReLU, is an antiderivative of the sigmoid $\sigma(x)=\frac{1}{1+e^{-x}}$, because $\frac{d}{dx}\ln(1+e^x) = \frac{e^x}{1+e^x} = \sigma(x)$ (the sigmoid's own derivative is $\sigma(1-\sigma)$). A numerical check of all three claims:
+The **normal density** is $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ because $e^{-x^2/2}$ has total area $\sqrt{2\pi}$ (section 10) and a density needs area $1$. The factor is the reciprocal of one integral, and every normalising constant arises the same way (see [probability distributions](../../probability-and-statistics/probability-distributions/README.md)). The **softplus** $\ln(1+e^x)$, a smooth ReLU, is an antiderivative of the sigmoid $\sigma(x)=\frac{1}{1+e^{-x}}$, because $\frac{d}{dx}\ln(1+e^x) = \frac{e^x}{1+e^x} = \sigma(x)$ (the sigmoid's own derivative is $`\sigma(1-\sigma)`$). A numerical check of all three claims:
 
 ```python
 density = lambda x: 2 * x                            # a density on [0, 1]
@@ -416,7 +422,7 @@ print(round(trapezoid(tpr, fpr), 4))
 
 ### Two more connections, and a caveat
 
-- The sum of a learning-rate schedule, $\sum_t\eta_t\approx\int\eta(t)\,dt$, is the total distance the iterates can travel, so a schedule that decays too fast can stall far from a good solution. As the step size shrinks toward $0$, gradient descent approximates a smooth path called a **gradient flow**, found by integrating a differential equation over time. That is a useful picture, not a claim about every optimizer.
+- The sum of a learning-rate schedule, $`\sum_t\eta_t\approx\int\eta(t)\,dt`$, is the total distance the iterates can travel, so a schedule that decays too fast can stall far from a good solution. As the step size shrinks toward $0$, gradient descent approximates a smooth path called a **gradient flow**, found by integrating a differential equation over time. That is a useful picture, not a claim about every optimizer.
 - Closed-form integration is the exception. Real densities rarely have antiderivatives you can write, and a hard integral in many dimensions is usually estimated by sampling. Likewise, an expected loss is estimated by averaging over data, not by integrating a known density.
 
 ## Summary

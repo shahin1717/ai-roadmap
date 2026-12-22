@@ -4,7 +4,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 ## 1. Roots by hand
 
-(a) $g'(x) = 2x$, so $x_1 = 3 - \frac{9 - 7}{6} = 2.666667$ and $x_2 = 2.666667 - \frac{7.111111 - 7}{5.333333} = 2.645833$. (b) The errors are $0.354$, $0.0209$, and $8.2\cdot10^{-5}$. Each is about $0.19$ times the square of the previous one ($0.19 \approx 1/(2\sqrt7)$), which is quadratic convergence: the correct digits go from $0$ to $1$ to $4$. (c) At $x_0 = 0$ the slope $g'(0) = 0$, so the tangent line is horizontal and never crosses zero, and the formula divides by zero.
+(a) $g'(x) = 2x$, so $x_1 = 3 - \frac{9 - 7}{6} = 2.666667$ and $x_2 = 2.666667 - \frac{7.111111 - 7}{5.333333} = 2.645833$. (b) The errors are $0.354$, $0.0209$, and $8.2\cdot10^{-5}$. Each is about $0.19$ times the square of the previous one ($`0.19 \approx 1/(2\sqrt7)`$), which is quadratic convergence: the correct digits go from $0$ to $1$ to $4$. (c) At $x_0 = 0$ the slope $g'(0) = 0$, so the tangent line is horizontal and never crosses zero, and the formula divides by zero.
 
 ```python
 import numpy as np
@@ -194,7 +194,7 @@ one Newton step: 1000000.0 s = 11.6 days;  gradient steps in that time: 1e+10
 
 ## 10. Race on a stretched quadratic
 
-(a) The best constant step is $2/(\lambda_{\max} + \lambda_{\min})$, which gives the per-step factor $(\kappa - 1)/(\kappa + 1) = 0.998$ in the slowest direction, so the worst-case estimate for shrinking by $10^6$ is $\ln(10^{-6})/\ln(0.998) \approx 6900$ steps. The run below needs a little fewer, because this start has only a small part along the slowest direction. (b) $H = A$, so one solve gives $\mathbf{x}_0 - A^{-1}A\mathbf{x}_0 = \mathbf{0}$. (c) The code prints the iteration counts of SciPy's two solvers (the two use different stopping rules, so compare the sizes of the counts, not the exact values). (d) Gradient descent pays for the condition number with thousands of steps. Newton uses the full curvature and needs one step, but each step is a solve costing $O(n^3)$. BFGS and L-BFGS learn enough curvature from gradients to finish in tens or a couple of hundred iterations, with no Hessian and with $O(n^2)$ or $O(mn)$ memory.
+(a) The best constant step is $2/(\lambda_{\max} + \lambda_{\min})$, which gives the per-step factor $(\kappa - 1)/(\kappa + 1) = 0.998$ in the slowest direction, so the worst-case estimate for shrinking by $10^6$ is $\ln(10^{-6})/\ln(0.998) \approx 6900$ steps. The run below needs a little fewer, because this start has only a small part along the slowest direction. (b) $H = A$, so one solve gives $`\mathbf{x}_0 - A^{-1}A\mathbf{x}_0 = \mathbf{0}`$. (c) The code prints the iteration counts of SciPy's two solvers (the two use different stopping rules, so compare the sizes of the counts, not the exact values). (d) Gradient descent pays for the condition number with thousands of steps. Newton uses the full curvature and needs one step, but each step is a solve costing $O(n^3)$. BFGS and L-BFGS learn enough curvature from gradients to finish in tens or a couple of hundred iterations, with no Hessian and with $O(n^2)$ or $O(mn)$ memory.
 
 ```python
 from scipy.optimize import minimize

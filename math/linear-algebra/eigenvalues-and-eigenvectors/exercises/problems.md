@@ -24,7 +24,7 @@ Back to the [topic](../README.md).
 
 **8. A defective matrix.** Find the eigenvalues and eigenvectors of $`\begin{bmatrix} 3 & 1 \\ 0 & 3 \end{bmatrix}`$. Is it diagonalizable? Compare with $`\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}`$, which has the same eigenvalues.
 
-**9. The spectral theorem.** For $`C = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$, find $Q$ and $\Lambda$ with $C = Q\Lambda Q^\top$, and write $C$ as $\lambda_1\mathbf{q}_1\mathbf{q}_1^\top + \lambda_2\mathbf{q}_2\mathbf{q}_2^\top$. Is $C$ positive definite? Evaluate $\mathbf{x}^\top C\mathbf{x}$ for $\mathbf{x} = (1,-1)$. Then decide whether $`\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}`$ is positive definite.
+**9. The spectral theorem.** For $`C = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}`$, find $Q$ and $\Lambda$ with $C = Q\Lambda Q^\top$, and write $C$ as $`\lambda_1\mathbf{q}_1\mathbf{q}_1^\top + \lambda_2\mathbf{q}_2\mathbf{q}_2^\top`$. Is $C$ positive definite? Evaluate $\mathbf{x}^\top C\mathbf{x}$ for $\mathbf{x} = (1,-1)$. Then decide whether $`\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}`$ is positive definite.
 
 ## Code
 

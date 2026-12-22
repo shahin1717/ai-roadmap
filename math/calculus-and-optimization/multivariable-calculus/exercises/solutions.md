@@ -4,7 +4,7 @@ Worked answers to the [problems](problems.md). The code outputs were produced by
 
 ## 1. Partials by hand
 
-(a) Treat $y$ as a constant for $f_x$ and $x$ as a constant for $f_y$: $f_x = 6xy + 5$ and $f_y = 3x^2 - 3y^2$. At $(1, 2)$ these are $17$ and $-9$. (b) $g_x = e^{2y}$ and $g_y = 2x\,e^{2y}$ (the chain rule on $e^{2y}$). (c) $h_x = yz$, $h_y = xz$, $h_z = xy + 2z$. (d) $f(1, 2+h) - f(1, 2) = (2+h)^2 - 4 = 4h + h^2$, so the quotient is $4 + h \to 4$.
+(a) Treat $y$ as a constant for $f_x$ and $x$ as a constant for $f_y$: $f_x = 6xy + 5$ and $f_y = 3x^2 - 3y^2$. At $(1, 2)$ these are $17$ and $-9$. (b) $g_x = e^{2y}$ and $`g_y = 2x\,e^{2y}`$ (the chain rule on $e^{2y}$). (c) $h_x = yz$, $h_y = xz$, $h_z = xy + 2z$. (d) $f(1, 2+h) - f(1, 2) = (2+h)^2 - 4 = 4h + h^2$, so the quotient is $4 + h \to 4$.
 
 ```python
 import numpy as np
@@ -30,7 +30,7 @@ print("(d) limit of ((1)(2+h)^2 - 4)/h =", sp.limit(((2 + hh) ** 2 - 4) / hh, hh
 
 ## 2. Mixed partials
 
-$g_x = e^{y^2} - y\sin(xy)$, so $g_{xy} = 2y\,e^{y^2} - \sin(xy) - xy\cos(xy)$. And $g_y = 2xy\,e^{y^2} - x\sin(xy)$, so $g_{yx} = 2y\,e^{y^2} - \sin(xy) - xy\cos(xy)$. The same expression, as Clairaut's theorem promises for smooth functions.
+$g_x = e^{y^2} - y\sin(xy)$, so $`g_{xy} = 2y\,e^{y^2} - \sin(xy) - xy\cos(xy)`$. And $`g_y = 2xy\,e^{y^2} - x\sin(xy)`$, so $`g_{yx} = 2y\,e^{y^2} - \sin(xy) - xy\cos(xy)`$. The same expression, as Clairaut's theorem promises for smooth functions.
 
 ```python
 g2 = x * sp.exp(y**2) + sp.cos(x * y)
@@ -85,7 +85,7 @@ print("    df/dy at (1, 2):", dfy.subs({x: 1, y: 2}), " direct:", sp.diff(direct
 
 ## 4. Gradient and directional derivative
 
-$\nabla f = (2xy,\; x^2 + 2y) = (4, 5)$ at $(1, 2)$. The unit vector along $(3, 4)$ is $(0.6, 0.8)$, so the slope is $4(0.6) + 5(0.8) = 6.4$. The fastest increase is along $\nabla f/\lVert\nabla f\rVert = (4, 5)/\sqrt{41}$, at the rate $\lVert\nabla f\rVert = \sqrt{41}\approx 6.40$. A direction with no change is perpendicular to the gradient, for example $(5, -4)/\sqrt{41}$.
+$`\nabla f = (2xy,\; x^2 + 2y) = (4, 5)`$ at $(1, 2)$. The unit vector along $(3, 4)$ is $(0.6, 0.8)$, so the slope is $4(0.6) + 5(0.8) = 6.4$. The fastest increase is along $\nabla f/\lVert\nabla f\rVert = (4, 5)/\sqrt{41}$, at the rate $\lVert\nabla f\rVert = \sqrt{41}\approx 6.40$. A direction with no change is perpendicular to the gradient, for example $(5, -4)/\sqrt{41}$.
 
 ```python
 f4 = x**2 * y + y**2
@@ -108,7 +108,7 @@ print("(d) a zero-change direction:", np.round(zero, 4), "  slope there:", np.ro
 
 ## 5. A Jacobian
 
-(a) $`J_F = \begin{pmatrix} e^x\cos y & -e^x\sin y \\ e^x\sin y & e^x\cos y\end{pmatrix}`$ and $\det J_F = e^{2x}(\cos^2 y + \sin^2 y) = e^{2x}$. At $(0, \pi/2)$ the matrix is a quarter-turn rotation, with determinant $1$. (b) $J_G = (2u,\; 2v)$, evaluated at $F(x, y)$. The product $J_G\,J_F$ simplifies to $(2e^{2x},\; 0)$. Directly, $G(F(x, y)) = e^{2x}$, whose gradient is $(2e^{2x}, 0)$.
+(a) $`J_F = \begin{pmatrix} e^x\cos y & -e^x\sin y \\ e^x\sin y & e^x\cos y\end{pmatrix}`$ and $\det J_F = e^{2x}(\cos^2 y + \sin^2 y) = e^{2x}$. At $(0, \pi/2)$ the matrix is a quarter-turn rotation, with determinant $1$. (b) $`J_G = (2u,\; 2v)`$, evaluated at $F(x, y)$. The product $`J_G\,J_F`$ simplifies to $`(2e^{2x},\; 0)`$. Directly, $G(F(x, y)) = e^{2x}$, whose gradient is $(2e^{2x}, 0)$.
 
 ```python
 F5 = sp.Matrix([sp.exp(x) * sp.cos(y), sp.exp(x) * sp.sin(y)])
@@ -129,7 +129,7 @@ print("(b) J_G(F) * J_F =", prod, "   gradient of exp(2x):", sp.Matrix([sp.diff(
 
 ## 6. Classify the critical points
 
-$\nabla f = (3x^2 - 3y,\; 3y^2 - 3x) = \mathbf{0}$. From the first equation $y = x^2$, and substituting gives $x^4 = x$, so $x = 0$ or $x = 1$ (the other roots of $x^3 = 1$ are complex). The critical points are $(0, 0)$ and $(1, 1)$. The Hessian is $`\begin{pmatrix} 6x & -3 \\ -3 & 6y\end{pmatrix}`$. At $(0, 0)$ it has eigenvalues $\pm3$: a saddle. At $(1, 1)$ the eigenvalues are $3$ and $9$: a minimum, with condition number $9/3 = 3$.
+$`\nabla f = (3x^2 - 3y,\; 3y^2 - 3x) = \mathbf{0}`$. From the first equation $y = x^2$, and substituting gives $x^4 = x$, so $x = 0$ or $x = 1$ (the other roots of $x^3 = 1$ are complex). The critical points are $(0, 0)$ and $(1, 1)$. The Hessian is $`\begin{pmatrix} 6x & -3 \\ -3 & 6y\end{pmatrix}`$. At $(0, 0)$ it has eigenvalues $\pm3$: a saddle. At $(1, 1)$ the eigenvalues are $3$ and $9$: a minimum, with condition number $9/3 = 3$.
 
 ```python
 f6 = x**3 + y**3 - 3 * x * y
@@ -174,7 +174,7 @@ errors: 0.0002499937503133154 6.249686990145165e-09
 
 ## 8. Iterated integrals
 
-(a) $\int_0^2 (3x^2 + 2xy)\,dy = 6x^2 + 4x$, then $\int_0^1 (6x^2 + 4x)\,dx = 2 + 2 = 4$. (b) For each $x$, $y$ runs from $x^2$ up to $x$: $\int_0^1\int_{x^2}^{x} xy\,dy\,dx = \int_0^1 \frac{x(x^2 - x^4)}{2}\,dx = \frac12\left(\frac14 - \frac16\right) = \frac1{24}$. Swapped, each $y$ in $[0, 1]$ has $x$ running from $y$ to $\sqrt{y}$: $\int_0^1\int_y^{\sqrt y} xy\,dx\,dy = \int_0^1\frac{y(y - y^2)}{2}\,dy = \frac12\left(\frac13 - \frac14\right) = \frac1{24}$.
+(a) $`\int_0^2 (3x^2 + 2xy)\,dy = 6x^2 + 4x`$, then $`\int_0^1 (6x^2 + 4x)\,dx = 2 + 2 = 4`$. (b) For each $x$, $y$ runs from $x^2$ up to $x$: $`\int_0^1\int_{x^2}^{x} xy\,dy\,dx = \int_0^1 \frac{x(x^2 - x^4)}{2}\,dx = \frac12\left(\frac14 - \frac16\right) = \frac1{24}`$. Swapped, each $y$ in $[0, 1]$ has $x$ running from $y$ to $\sqrt{y}$: $`\int_0^1\int_y^{\sqrt y} xy\,dx\,dy = \int_0^1\frac{y(y - y^2)}{2}\,dy = \frac12\left(\frac13 - \frac14\right) = \frac1{24}`$.
 
 ```python
 print("(a)", sp.integrate(3 * x**2 + 2 * x * y, (y, 0, 2), (x, 0, 1)))
@@ -188,7 +188,7 @@ print("(b) dy first:", sp.integrate(x * y, (y, x**2, x), (x, 0, 1)), "  dx first
 
 ## 9. Polar coordinates
 
-(a) $\int_0^{2\pi}\int_0^2 e^{-r^2}\,r\,dr\,d\theta = 2\pi\cdot\frac{1 - e^{-4}}{2} = \pi(1 - e^{-4})$. (b) $\iint (x^2 + y^2)\,dA = \int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta = \frac{\pi}{2}$, and dividing by the area $\pi$ gives an average of $\frac12$. (c) With $xy = r^2\cos\theta\sin\theta$ and $\theta$ from $0$ to $\pi/2$: $\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\cdot\int_0^1 r^3\,dr = \frac12\cdot\frac14 = \frac18$.
+(a) $`\int_0^{2\pi}\int_0^2 e^{-r^2}\,r\,dr\,d\theta = 2\pi\cdot\frac{1 - e^{-4}}{2} = \pi(1 - e^{-4})`$. (b) $`\iint (x^2 + y^2)\,dA = \int_0^{2\pi}\int_0^1 r^3\,dr\,d\theta = \frac{\pi}{2}`$, and dividing by the area $\pi$ gives an average of $\frac12$. (c) With $xy = r^2\cos\theta\sin\theta$ and $\theta$ from $0$ to $\pi/2$: $`\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\cdot\int_0^1 r^3\,dr = \frac12\cdot\frac14 = \frac18`$.
 
 ```python
 rr, th = sp.symbols("r theta", positive=True)
