@@ -28,7 +28,7 @@ By the end of this topic you can:
 - [3. When one-variable Newton goes wrong](#3-when-one-variable-newton-goes-wrong)
 - [4. Newton's method in many variables](#4-newtons-method-in-many-variables)
 - [5. Why Newton beats the zig-zag, and what it costs](#5-why-newton-beats-the-zig-zag-and-what-it-costs)
-- [6. Non-convex trouble: damping and adding $`\mu I`$](#6-non-convex-trouble-damping-and-adding-mu-i)
+- [6. Non-convex trouble: damping and shifting the Hessian](#6-non-convex-trouble-damping-and-shifting-the-hessian)
 - [7. Line search: Armijo and Wolfe](#7-line-search-armijo-and-wolfe)
 - [8. Quasi-Newton: learning curvature from gradients](#8-quasi-newton-learning-curvature-from-gradients)
 - [9. BFGS](#9-bfgs)
@@ -164,7 +164,7 @@ Each Newton step costs far more than a gradient step, though. It needs the gradi
 (1) One Newton step. For gradient descent $\kappa = 100$ and the factor is $99/101 = 0.980$ per step, so $\ln(0.01)/\ln(0.980) \approx 230$ steps. (2) $10^8$ entries times $8$ bytes is $800$ MB, which still fits in memory.
 </details>
 
-### 6. Non-convex trouble: damping and adding $\mu I$
+### 6. Non-convex trouble: damping and shifting the Hessian
 
 Newton's step finds the stationary point of the quadratic model, whether that is a bowl, a dome, or a saddle. When $H$ has a negative eigenvalue (it is **indefinite**), two things go wrong. The step may point uphill: for $H = \operatorname{diag}(3, -1)$ and $\nabla f = (1, 3)$ the Newton step is $\mathbf{d} = (-\tfrac13, 3)$ and $\nabla f\cdot\mathbf{d} = -\tfrac13 + 9 > 0$, a climb. And **saddle points attract Newton's method**: for $f = x^2 - y^2$ at $(1, 1)$, $\nabla f = (2, -2)$ and $H = \operatorname{diag}(2, -2)$ give $\mathbf{d} = (-1, 1)$, one step lands exactly on the saddle $(0, 0)$, and with a zero gradient the method happily stops.
 
