@@ -1,8 +1,11 @@
 # Probability and Statistics
 
-> **Status:** planned. Topics are being written one at a time.
+> **Status:** in progress. Topics are written one at a time, in study order. A topic page that starts with "Status: planned" has not been written yet.
 
 ## Prerequisites
+
+- High-school math, and basic NumPy from [Python Basics](../../getting-started/python-basics/README.md).
+- [Integrals](../calculus-and-optimization/integrals/README.md) before Random Variables, and double integrals from [Multivariable Calculus](../calculus-and-optimization/multivariable-calculus/README.md) before Probability Distributions.
 
 ## Study order
 

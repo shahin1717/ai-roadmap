@@ -58,7 +58,10 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Gradients and the Hessian | [multivariable-calculus](../math/calculus-and-optimization/multivariable-calculus/README.md) | deep-learning/backpropagation, deep-learning/optimization |
 | Gradient descent, SGD, momentum, Adam | [gradient-descent-and-its-variants](../math/calculus-and-optimization/gradient-descent-and-its-variants/README.md) | machine-learning/linear-regression, deep-learning/optimization |
 | Lagrange multipliers and KKT | [constrained-optimization-and-kkt](../math/calculus-and-optimization/constrained-optimization-and-kkt/README.md) | machine-learning/support-vector-machines |
+| Events, conditional probability, independence | [probability-basics](../math/probability-and-statistics/probability-basics/README.md) | math/probability-and-statistics/bayesian-probability, machine-learning/logistic-regression-and-naive-bayes |
+| Random variables, PMF, PDF, CDF, quantiles | [random-variables](../math/probability-and-statistics/random-variables/README.md) | math/probability-and-statistics/probability-distributions |
 | Probability distributions (Bernoulli, Gaussian, ...) | [probability-distributions](../math/probability-and-statistics/probability-distributions/README.md) | machine-learning/logistic-regression-and-naive-bayes, machine-learning/density-estimation-and-gmm |
+| Joint, marginal, and conditional distributions | [probability-distributions](../math/probability-and-statistics/probability-distributions/README.md) | math/probability-and-statistics/expectation-variance-and-covariance |
 | Bayes' theorem | [bayesian-probability](../math/probability-and-statistics/bayesian-probability/README.md) | machine-learning/logistic-regression-and-naive-bayes |
 | MLE | [estimation-and-mle](../math/probability-and-statistics/estimation-and-mle/README.md) | machine-learning/linear-regression, deep-learning/neural-network-basics (loss functions) |
 | Markov chains | [markov-chains-and-sampling](../math/probability-and-statistics/markov-chains-and-sampling/README.md) | machine-learning/reinforcement-learning-intro |
