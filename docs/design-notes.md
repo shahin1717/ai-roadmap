@@ -76,9 +76,9 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Naming, function design, style tools, code smells, refactoring, technical debt, code review | [clean-code-and-refactoring](../software-engineering/clean-code-and-refactoring/README.md) | software-engineering/software-design-and-patterns |
 | Unit tests, pytest, coverage, debugging method, the debugger, logging levels, git bisect | [testing-and-debugging](../software-engineering/testing-and-debugging/README.md) | software-engineering/docker-deployment-and-ci-cd, deep-learning/mlops |
 | Coupling, layers, SOLID, dependency injection, function decorators, design patterns | [software-design-and-patterns](../software-engineering/software-design-and-patterns/README.md) | later software-engineering topics |
-| SQL and relational databases | [databases-and-sql](../software-engineering/databases-and-sql/README.md) | machine-learning/data-cleaning |
-| HTTP, REST APIs | [apis-and-web-services](../software-engineering/apis-and-web-services/README.md) | deep-learning/mlops |
-| Threads, processes, asyncio | [concurrency-in-python](../software-engineering/concurrency-in-python/README.md) | deep-learning/mlops |
+| Relational tables, SQL, keys, joins, transactions, indexes, normalization, SQL injection | [databases-and-sql](../software-engineering/databases-and-sql/README.md) | machine-learning/data-cleaning |
+| HTTP, status codes, REST, API clients, FastAPI and request validation, API keys and tokens | [apis-and-web-services](../software-engineering/apis-and-web-services/README.md) | deep-learning/mlops |
+| Threads, processes, the GIL, locks, race conditions, deadlock, queues, executors, asyncio | [concurrency-in-python](../software-engineering/concurrency-in-python/README.md) | deep-learning/mlops |
 | Docker, CI/CD | [docker-deployment-and-ci-cd](../software-engineering/docker-deployment-and-ci-cd/README.md) | deep-learning/mlops |
 | Train/validation/test split, cross-validation, metrics | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | every later ML and DL topic |
 | Bias-variance trade-off | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | machine-learning/regularization-and-hyperparameter-tuning |
