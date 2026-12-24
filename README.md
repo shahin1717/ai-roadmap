@@ -36,7 +36,7 @@ flowchart LR
         LA["Linear Algebra"] --> CO["Calculus & Optimization"] --> PS["Probability & Statistics"]
     end
 
-    SE["🛠️ Software Engineering<br/>coming soon"]
+    SE["🛠️ Software Engineering<br/>Git · testing · APIs"]
 
     ML["🤖 Machine Learning<br/>models · data · evaluation"]
 
@@ -52,7 +52,7 @@ flowchart LR
 |:---:|---|---|
 | 1 | 🚀 [Getting Started](getting-started/README.md) | Set up Python and Jupyter (or just use Colab), learn just enough Python and NumPy |
 | 2 | 📐 [Math for AI](math/README.md) | Vectors and matrices, derivatives and gradients, probability and statistics: the language of ML |
-| 3 | 🛠️ [Software Engineering](software-engineering/README.md) | *Coming soon* |
+| 3 | 🛠️ [Software Engineering](software-engineering/README.md) | Git, clean code, testing, databases, APIs, and deployment: code that others can use and trust |
 | 4 | 🤖 [Machine Learning](machine-learning/README.md) | Regression, classification, trees and ensembles, clustering, data preparation, evaluation |
 | 5 | 🧠 [Deep Learning](deep-learning/README.md) | Neural networks, CNNs, Transformers, LLMs, RAG, alignment, MLOps, and a capstone project |
 
@@ -119,7 +119,16 @@ Study the topics in this order. Click a course to expand it.
 <details>
 <summary><b>🛠️ Software Engineering</b></summary>
 
-Coming soon.
+1. [Python beyond the basics](software-engineering/python-beyond-the-basics/README.md)
+2. [Git and GitHub](software-engineering/git-and-github/README.md)
+3. [Object-oriented programming](software-engineering/object-oriented-programming/README.md)
+4. [Clean code and refactoring](software-engineering/clean-code-and-refactoring/README.md)
+5. [Testing and debugging](software-engineering/testing-and-debugging/README.md)
+6. [Software design and patterns](software-engineering/software-design-and-patterns/README.md)
+7. [Databases and SQL](software-engineering/databases-and-sql/README.md)
+8. [APIs and web services](software-engineering/apis-and-web-services/README.md)
+9. [Concurrency in Python](software-engineering/concurrency-in-python/README.md)
+10. [Docker, deployment and CI/CD](software-engineering/docker-deployment-and-ci-cd/README.md)
 
 </details>
 
