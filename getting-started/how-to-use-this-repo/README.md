@@ -45,7 +45,7 @@ The roadmap has five stages. Each course is a folder at the top of the repo.
 ```mermaid
 flowchart LR
     GS["Getting Started<br/>3 topics"] --> M["Math<br/>29 topics"]
-    M --> SE["Software Engineering<br/>coming soon"]
+    M --> SE["Software Engineering<br/>10 topics"]
     SE --> ML["Machine Learning<br/>20 topics"]
     ML --> DL["Deep Learning<br/>21 topics"]
 ```
@@ -54,7 +54,7 @@ flowchart LR
 |:---:|---|---|
 | 1 | [Getting Started](../README.md) | A place to run code, and just enough Python and NumPy to follow the notebooks. |
 | 2 | [Math](../../math/README.md) | Linear algebra, calculus and optimization, probability and statistics: the language the rest is written in. |
-| 3 | [Software Engineering](../../software-engineering/README.md) | A placeholder for now. It will be filled in once its content is ready. |
+| 3 | [Software Engineering](../../software-engineering/README.md) | Git, clean code, testing, databases, APIs and deployment: how to turn code that works once into code others can use. |
 | 4 | [Machine Learning](../../machine-learning/README.md) | Models that learn from data: regression, classification, trees, clustering, and how to judge them honestly. |
 | 5 | [Deep Learning](../../deep-learning/README.md) | Neural networks, vision, Transformers, large language models, and shipping a model. |
 
@@ -262,7 +262,7 @@ Machine learning looks like a pile of separate techniques until you notice they 
 
 ## Summary
 
-- The path runs Getting Started, Math, Software Engineering (coming), Machine Learning, Deep Learning, and each stage supplies tools for the next.
+- The path runs Getting Started, Math, Software Engineering, Machine Learning, Deep Learning, and each stage supplies tools for the next.
 - Folders have no numbers. Order lives in each course's Study order list and in the Previous / Next links.
 - A topic always has a lesson and a resources list. Notebooks, exercises, assignments, and (for deep learning) paper and lab files appear where they help.
 - Study with a routine: read, run, change the numbers, practise before peeking, recap in your own words.

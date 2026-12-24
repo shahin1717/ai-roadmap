@@ -40,9 +40,9 @@ Notebooks, exercises, assignments, paper notes, and labs are added only where th
 
 The first topic where a concept appears teaches it fully. Later topics give a short recap, link back, and cover only what is new.
 
-### Software engineering is a placeholder
+### Software engineering covers what ML work needs
 
-It stays empty until its syllabus is provided.
+Ten topics, from Python beyond the basics to deployment. It teaches Docker and CI/CD in general; the MLOps topic applies them to models.
 
 ## Concept ownership map
 
@@ -70,6 +70,15 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Estimators, bias, MSE, maximum likelihood (MLE), Fisher information | [estimation-and-mle](../math/probability-and-statistics/estimation-and-mle/README.md) | machine-learning/linear-regression, deep-learning/neural-network-basics (loss functions) |
 | Markov chains | [markov-chains-and-sampling](../math/probability-and-statistics/markov-chains-and-sampling/README.md) | machine-learning/reinforcement-learning-intro |
 | Monte Carlo, multivariate Gaussian, importance sampling, MCMC, Gibbs sampling | [markov-chains-and-sampling](../math/probability-and-statistics/markov-chains-and-sampling/README.md) | machine-learning/density-estimation-and-gmm, deep-learning/generative-models |
+| Files, exceptions, comprehensions, generators, modules and packages | [python-beyond-the-basics](../software-engineering/python-beyond-the-basics/README.md) | every later software-engineering topic |
+| Git, branches, pull requests | [git-and-github](../software-engineering/git-and-github/README.md) | software-engineering/docker-deployment-and-ci-cd |
+| Classes, inheritance, composition | [object-oriented-programming](../software-engineering/object-oriented-programming/README.md) | software-engineering/software-design-and-patterns |
+| Code smells, refactoring | [clean-code-and-refactoring](../software-engineering/clean-code-and-refactoring/README.md) | software-engineering/software-design-and-patterns |
+| Unit tests, pytest, the debugger | [testing-and-debugging](../software-engineering/testing-and-debugging/README.md) | software-engineering/docker-deployment-and-ci-cd, deep-learning/mlops |
+| SQL and relational databases | [databases-and-sql](../software-engineering/databases-and-sql/README.md) | machine-learning/data-cleaning |
+| HTTP, REST APIs | [apis-and-web-services](../software-engineering/apis-and-web-services/README.md) | deep-learning/mlops |
+| Threads, processes, asyncio | [concurrency-in-python](../software-engineering/concurrency-in-python/README.md) | deep-learning/mlops |
+| Docker, CI/CD | [docker-deployment-and-ci-cd](../software-engineering/docker-deployment-and-ci-cd/README.md) | deep-learning/mlops |
 | Train/validation/test split, cross-validation, metrics | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | every later ML and DL topic |
 | Bias-variance trade-off | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | machine-learning/regularization-and-hyperparameter-tuning |
 | Regularization (L1, L2, weight decay) | [regularization-and-hyperparameter-tuning](../machine-learning/regularization-and-hyperparameter-tuning/README.md) | deep-learning/regularization |

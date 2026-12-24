@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COURSES = ["getting-started", "math/linear-algebra", "math/calculus-and-optimization",
-           "math/probability-and-statistics", "machine-learning", "deep-learning"]
+           "math/probability-and-statistics", "software-engineering",
+           "machine-learning", "deep-learning"]
 REQUIRED = ["README.md", "resources.md"]
 FORBIDDEN = {".pdf", ".docx", ".pptx", ".epub"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

@@ -20,4 +20,4 @@ See [resources.md](resources.md).
 
 ---
 
-[← Previous: Markov Chains and Sampling](../markov-chains-and-sampling/README.md) | [Next: What Is Machine Learning →](../../../machine-learning/what-is-machine-learning/README.md)
+[← Previous: Markov Chains and Sampling](../markov-chains-and-sampling/README.md) | [Next: Python Beyond the Basics →](../../../software-engineering/python-beyond-the-basics/README.md)
