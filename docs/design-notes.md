@@ -70,11 +70,12 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Estimators, bias, MSE, maximum likelihood (MLE), Fisher information | [estimation-and-mle](../math/probability-and-statistics/estimation-and-mle/README.md) | machine-learning/linear-regression, deep-learning/neural-network-basics (loss functions) |
 | Markov chains | [markov-chains-and-sampling](../math/probability-and-statistics/markov-chains-and-sampling/README.md) | machine-learning/reinforcement-learning-intro |
 | Monte Carlo, multivariate Gaussian, importance sampling, MCMC, Gibbs sampling | [markov-chains-and-sampling](../math/probability-and-statistics/markov-chains-and-sampling/README.md) | machine-learning/density-estimation-and-gmm, deep-learning/generative-models |
-| Files, exceptions, comprehensions, generators, modules and packages | [python-beyond-the-basics](../software-engineering/python-beyond-the-basics/README.md) | every later software-engineering topic |
+| Mutability, sets, comprehensions, generators, type hints, files, CSV and JSON, exceptions, modules and packages | [python-beyond-the-basics](../software-engineering/python-beyond-the-basics/README.md) | every later software-engineering topic |
 | Git, branches, pull requests | [git-and-github](../software-engineering/git-and-github/README.md) | software-engineering/docker-deployment-and-ci-cd |
-| Classes, inheritance, composition | [object-oriented-programming](../software-engineering/object-oriented-programming/README.md) | software-engineering/software-design-and-patterns |
-| Code smells, refactoring | [clean-code-and-refactoring](../software-engineering/clean-code-and-refactoring/README.md) | software-engineering/software-design-and-patterns |
-| Unit tests, pytest, the debugger | [testing-and-debugging](../software-engineering/testing-and-debugging/README.md) | software-engineering/docker-deployment-and-ci-cd, deep-learning/mlops |
+| Classes, properties, special methods, dataclasses, inheritance, composition, polymorphism | [object-oriented-programming](../software-engineering/object-oriented-programming/README.md) | software-engineering/software-design-and-patterns |
+| Naming, function design, style tools, code smells, refactoring, technical debt, code review | [clean-code-and-refactoring](../software-engineering/clean-code-and-refactoring/README.md) | software-engineering/software-design-and-patterns |
+| Unit tests, pytest, coverage, debugging method, the debugger, logging levels, git bisect | [testing-and-debugging](../software-engineering/testing-and-debugging/README.md) | software-engineering/docker-deployment-and-ci-cd, deep-learning/mlops |
+| Coupling, layers, SOLID, dependency injection, function decorators, design patterns | [software-design-and-patterns](../software-engineering/software-design-and-patterns/README.md) | later software-engineering topics |
 | SQL and relational databases | [databases-and-sql](../software-engineering/databases-and-sql/README.md) | machine-learning/data-cleaning |
 | HTTP, REST APIs | [apis-and-web-services](../software-engineering/apis-and-web-services/README.md) | deep-learning/mlops |
 | Threads, processes, asyncio | [concurrency-in-python](../software-engineering/concurrency-in-python/README.md) | deep-learning/mlops |
