@@ -86,7 +86,10 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Train/validation/test split, cross-validation, data leakage, metrics | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | every later ML and DL topic |
 | Linear regression as a model, R squared, reading coefficients, residual plots, polynomial and interaction features | [linear-regression](../machine-learning/linear-regression/README.md) | machine-learning/regularization-and-hyperparameter-tuning, machine-learning/feature-engineering-and-scaling |
 | Bias-variance trade-off | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | machine-learning/regularization-and-hyperparameter-tuning |
-| Regularization (L1, L2, weight decay) | [regularization-and-hyperparameter-tuning](../machine-learning/regularization-and-hyperparameter-tuning/README.md) | deep-learning/regularization |
+| Regularization (L1, L2, weight decay), validation and learning curves, hyperparameter search | [regularization-and-hyperparameter-tuning](../machine-learning/regularization-and-hyperparameter-tuning/README.md) | deep-learning/regularization |
+| Messy types, duplicates, validation rules, missing values and imputation, outliers, encoding categories | [data-cleaning](../machine-learning/data-cleaning/README.md) | machine-learning/feature-engineering-and-scaling, deep-learning/mlops |
+| Building features, scaling, power transforms, feature selection | [feature-engineering-and-scaling](../machine-learning/feature-engineering-and-scaling/README.md) | machine-learning/support-vector-machines, deep-learning/neural-network-basics |
+| Choosing charts, perception, colour, error bars, misleading charts, Simpson's paradox | [data-visualization](../machine-learning/data-visualization/README.md) | machine-learning/explainability-and-error-analysis |
 | Data augmentation | [regularization](../deep-learning/regularization/README.md) | deep-learning/augmentation-and-self-supervised-learning |
 | PCA | [dimensionality-reduction](../machine-learning/dimensionality-reduction/README.md) | deep-learning/text-representations |
 | Explainability (SHAP, LIME, error analysis) | [explainability-and-error-analysis](../machine-learning/explainability-and-error-analysis/README.md) | deep-learning/alignment-and-responsible-ai |

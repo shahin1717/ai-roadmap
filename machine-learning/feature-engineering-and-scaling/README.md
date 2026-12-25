@@ -148,7 +148,7 @@ print(log.to_string(index=False))
 2026-03-12 Birch  12       2         2.0      12.0      13.0  12.0
 ```
 
-Read the row of 16 March. `past` is $(50 + 60)/2 = 55$, known before the van arrives. `no_shift` is $(60 + 90)/2 = 75$ and contains the answer, which is [leakage](../knn-and-model-evaluation/README.md#6-data-leakage). The first delivery of each hotel has no past, so it gets `NaN`: a real state that you have to [fill or flag](../data-cleaning/README.md). `shift` moves by rows, so if one hotel can deliver twice in a day and you predict in the morning, aggregate per day first.
+Read the row of 16 March. `past` is $(50 + 60)/2 = 55$, known before the van arrives. `no_shift` is $(60 + 90)/2 = 75$ and contains the answer, which is [leakage](../knn-and-model-evaluation/README.md#6-data-leakage). The first delivery of each hotel has no past, so it gets `NaN`: a real state that you have to [fill or flag](../data-cleaning/README.md#6-filling-the-gaps). `shift` moves by rows, so if one hotel can deliver twice in a day and you predict in the morning, aggregate per day first.
 
 **Check yourself:** (1) What is `past` for the Birch delivery of 12 March? (2) Why is `transform("mean")` wrong even if you exclude the current row from it?
 
