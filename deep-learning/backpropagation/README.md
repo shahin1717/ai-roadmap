@@ -444,7 +444,7 @@ ReLU, weights x1.5  layer 1 9e+01   layer 10 1e+02   layer 20 3e+02
 
 *With sigmoid the early layers learn far more slowly than the late ones. With ReLU the starting scale moves all layers together.*
 
-The sigmoid's slope is at most $`\frac14`$, and here layer 20 gets a gradient hundreds of millions of times larger than layer 2. ReLU has slope 1 where a unit is on, so layers stay comparable, but badly scaled weights still make every gradient enormous or tiny. The exact values change with the seed, while the pattern stays. Remedies, covered in later topics, include ReLU-like activations, careful [initialization](../optimization/README.md), [gradient clipping](../optimization/README.md) against explosions, [normalization layers](../regularization/README.md), and [residual connections](../cnn-architectures-and-transfer-learning/README.md).
+The sigmoid's slope is at most $`\frac14`$, and here layer 20 gets a gradient hundreds of millions of times larger than layer 2. ReLU has slope 1 where a unit is on, so layers stay comparable, but badly scaled weights still make every gradient enormous or tiny. The exact values change with the seed, while the pattern stays. Remedies, covered in later topics, include ReLU-like activations, careful [initialization](../optimization/README.md#2-initialization-keep-the-signal-alive), [gradient clipping](../optimization/README.md#6-clipping-accumulation-and-mixed-precision) against explosions, [normalization layers](../regularization/README.md), and [residual connections](../cnn-architectures-and-transfer-learning/README.md).
 
 **Check yourself:** (1) If each of 10 layers multiplies the gradient by 0.25, what is left? (2) Does a larger learning rate cure vanishing gradients?
 
