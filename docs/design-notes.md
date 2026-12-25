@@ -80,7 +80,11 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | HTTP, status codes, REST, API clients, FastAPI and request validation, API keys and tokens | [apis-and-web-services](../software-engineering/apis-and-web-services/README.md) | deep-learning/mlops |
 | Threads, processes, the GIL, locks, race conditions, deadlock, queues, executors, asyncio | [concurrency-in-python](../software-engineering/concurrency-in-python/README.md) | deep-learning/mlops |
 | Images, containers, Dockerfiles, Compose, GitHub Actions, CI/CD, release strategies, health checks, rollback | [docker-deployment-and-ci-cd](../software-engineering/docker-deployment-and-ci-cd/README.md) | deep-learning/mlops |
-| Train/validation/test split, cross-validation, metrics | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | every later ML and DL topic |
+| Rules versus learning, kinds of learning, regression versus classification, problem framing, baselines, project workflow | [what-is-machine-learning](../machine-learning/what-is-machine-learning/README.md) | every later ML and DL topic |
+| pandas tables, first exploratory plots, the scikit-learn estimator interface, `Pipeline` and `ColumnTransformer` | [data-science-stack](../machine-learning/data-science-stack/README.md) | every later ML topic |
+| Nearest neighbours, distance measures | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | machine-learning/clustering, machine-learning/dimensionality-reduction |
+| Train/validation/test split, cross-validation, data leakage, metrics | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | every later ML and DL topic |
+| Linear regression as a model, R squared, reading coefficients, residual plots, polynomial and interaction features | [linear-regression](../machine-learning/linear-regression/README.md) | machine-learning/regularization-and-hyperparameter-tuning, machine-learning/feature-engineering-and-scaling |
 | Bias-variance trade-off | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | machine-learning/regularization-and-hyperparameter-tuning |
 | Regularization (L1, L2, weight decay) | [regularization-and-hyperparameter-tuning](../machine-learning/regularization-and-hyperparameter-tuning/README.md) | deep-learning/regularization |
 | Data augmentation | [regularization](../deep-learning/regularization/README.md) | deep-learning/augmentation-and-self-supervised-learning |

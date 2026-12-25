@@ -1,8 +1,14 @@
 # Machine Learning
 
-> **Status:** planned. Topics are being written one at a time.
+> **Status:** in progress. Topics are written in study order. A topic page that starts with "Status: planned" has not been written yet.
+
+How models learn from data, how to tell whether they work, and how to prepare the data they need, with NumPy, pandas and scikit-learn.
 
 ## Prerequisites
+
+- [Python Basics](../getting-started/python-basics/README.md) and a working [setup](../getting-started/setup/README.md).
+- [Linear algebra](../math/linear-algebra/README.md) up to least squares, [gradient descent](../math/calculus-and-optimization/gradient-descent-and-its-variants/README.md), and [probability and statistics](../math/probability-and-statistics/README.md) up to estimation. Each topic links to the exact sections it uses.
+- From [Software Engineering](../software-engineering/README.md), Python beyond the basics and testing help most.
 
 ## Study order
 

@@ -357,7 +357,7 @@ Adding `boxes` makes the volume weight about nine times less certain, although p
 
 A single score hides where a model goes wrong. Plot the residuals against the predictions, and against each feature. A healthy plot is a level band around zero with no shape.
 
-![Three residual plots: a level band, a curved arch, and a funnel that widens to the right.](assets/residual-patterns.png)
+![Three residual plots: a level band, a U-shaped curve, and a funnel that widens to the right.](assets/residual-patterns.png)
 
 *Left: nothing left to explain. Middle: a curve, so a term is missing. Right: a funnel, so the noise grows with the prediction.*
 
