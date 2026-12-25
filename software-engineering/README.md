@@ -1,6 +1,6 @@
 # Software Engineering
 
-> **Status:** in progress. Topics are written one at a time, in study order. A topic page that starts with "Status: planned" has not been written yet.
+> **Status:** all ten topics are written.
 
 How to write, share, test and ship code, with examples aimed at machine learning work.
 

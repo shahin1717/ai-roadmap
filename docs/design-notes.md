@@ -79,7 +79,7 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Relational tables, SQL, keys, joins, transactions, indexes, normalization, SQL injection | [databases-and-sql](../software-engineering/databases-and-sql/README.md) | machine-learning/data-cleaning |
 | HTTP, status codes, REST, API clients, FastAPI and request validation, API keys and tokens | [apis-and-web-services](../software-engineering/apis-and-web-services/README.md) | deep-learning/mlops |
 | Threads, processes, the GIL, locks, race conditions, deadlock, queues, executors, asyncio | [concurrency-in-python](../software-engineering/concurrency-in-python/README.md) | deep-learning/mlops |
-| Docker, CI/CD | [docker-deployment-and-ci-cd](../software-engineering/docker-deployment-and-ci-cd/README.md) | deep-learning/mlops |
+| Images, containers, Dockerfiles, Compose, GitHub Actions, CI/CD, release strategies, health checks, rollback | [docker-deployment-and-ci-cd](../software-engineering/docker-deployment-and-ci-cd/README.md) | deep-learning/mlops |
 | Train/validation/test split, cross-validation, metrics | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | every later ML and DL topic |
 | Bias-variance trade-off | [knn-and-model-evaluation](../machine-learning/knn-and-model-evaluation/README.md) | machine-learning/regularization-and-hyperparameter-tuning |
 | Regularization (L1, L2, weight decay) | [regularization-and-hyperparameter-tuning](../machine-learning/regularization-and-hyperparameter-tuning/README.md) | deep-learning/regularization |
