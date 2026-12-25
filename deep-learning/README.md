@@ -1,8 +1,14 @@
 # Deep Learning
 
-> **Status:** planned. Topics are being written one at a time.
+> **Status:** in progress. Topics are written in study order. A topic page that starts with "Status: planned" has not been written yet.
+
+How neural networks work and how to train them, from one neuron to language models, with NumPy and PyTorch.
 
 ## Prerequisites
+
+- [Machine Learning](../machine-learning/README.md), at least up to [Logistic Regression and Naive Bayes](../machine-learning/logistic-regression-and-naive-bayes/README.md), plus [Feature Engineering and Scaling](../machine-learning/feature-engineering-and-scaling/README.md).
+- [Matrix products](../math/linear-algebra/vectors-and-matrices/README.md), the [chain rule in several variables](../math/calculus-and-optimization/multivariable-calculus/README.md) and [gradient descent](../math/calculus-and-optimization/gradient-descent-and-its-variants/README.md). Each topic links to the exact sections it uses.
+- PyTorch in your [environment](../getting-started/setup/README.md).
 
 ## Study order
 

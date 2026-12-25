@@ -176,7 +176,7 @@ For $z = (1, 3, 0)$ and true class 0, $p = (0.114, 0.844, 0.042)$ and the gradie
 
 ### 5. The backward pass in NumPy
 
-This is the full backward pass for any number of ReLU layers with a softmax output. The data: a bakery notes proofing time in hours and kitchen temperature, and labels each dough underproofed (0), ready (1) or overproofed (2). The two inputs are standardized with the training mean and standard deviation.
+This is the full backward pass for any number of ReLU layers with a softmax output. The data is a second invented set about proofing bread, with a different rule from the one in [Neural Network Basics](../neural-network-basics/README.md#8-the-first-training-loop): a bakery notes proofing time in hours and kitchen temperature, and labels each dough underproofed (0), ready (1) or overproofed (2). The two inputs are standardized with the training mean and standard deviation.
 
 ```python
 import numpy as np

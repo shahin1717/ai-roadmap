@@ -92,6 +92,7 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Building features, scaling, power transforms, feature selection | [feature-engineering-and-scaling](../machine-learning/feature-engineering-and-scaling/README.md) | machine-learning/support-vector-machines, deep-learning/neural-network-basics |
 | Choosing charts, perception, colour, error bars, misleading charts, Simpson's paradox | [data-visualization](../machine-learning/data-visualization/README.md) | machine-learning/explainability-and-error-analysis |
 | Resampling, SMOTE, class weights, threshold moving for rare classes, probability correction | [imbalanced-data](../machine-learning/imbalanced-data/README.md) | machine-learning/gradient-boosting, machine-learning/explainability-and-error-analysis |
+| Neurons and MLPs, activation functions, output layers and losses on logits, tensors and `nn.Module`, the training loop | [neural-network-basics](../deep-learning/neural-network-basics/README.md) | every later DL topic |
 | Backpropagation, computational graphs, gradient checking in practice, autograd, vanishing and exploding gradients | [backpropagation](../deep-learning/backpropagation/README.md) | deep-learning/optimization, deep-learning/convolutional-networks, deep-learning/recurrent-networks |
 | Data augmentation | [regularization](../deep-learning/regularization/README.md) | deep-learning/augmentation-and-self-supervised-learning |
 | PCA | [dimensionality-reduction](../machine-learning/dimensionality-reduction/README.md) | deep-learning/text-representations |
