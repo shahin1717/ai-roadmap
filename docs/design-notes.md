@@ -109,4 +109,5 @@ The owner topic teaches the concept fully. Later topics give a short recap, link
 | Explainability (SHAP, LIME, error analysis) | [explainability-and-error-analysis](../machine-learning/explainability-and-error-analysis/README.md) | deep-learning/alignment-and-responsible-ai |
 | Attention | [attention-and-seq2seq](../deep-learning/attention-and-seq2seq/README.md) | deep-learning/transformers, deep-learning/vision-transformers-and-multimodal |
 | Transfer learning and fine-tuning | [cnn-architectures-and-transfer-learning](../deep-learning/cnn-architectures-and-transfer-learning/README.md) | deep-learning/pretrained-language-models, deep-learning/gpt-and-efficient-llms |
+| Boxes and IoU, non-maximum suppression, average precision and mAP, focal loss, segmentation masks, mean IoU and Dice, keypoint heatmaps, PCK and OKS | [detection-segmentation-and-pose](../deep-learning/detection-segmentation-and-pose/README.md) | deep-learning/vision-transformers-and-multimodal |
 | Embeddings | [text-representations](../deep-learning/text-representations/README.md) | deep-learning/retrieval-augmented-generation, deep-learning/vision-transformers-and-multimodal |
